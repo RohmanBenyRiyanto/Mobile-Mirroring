@@ -65,6 +65,7 @@ if(s.variant==='b'||s.variant==='c')d.setAttribute('data-variant',s.variant);d.c
       <img class="l l-right" data-layer="right" src="assets/img/icon-a-right.webp" alt="" width="720" height="720">
     </div>
   </div>
+  <p class="beta-pill" data-beta hidden></p>
   <h1>Benz Mirror</h1>
   <p class="tagline"><span lang="id">Android Anda. <em>Di Mac.</em></span><span lang="en">Your Android. <em>On your Mac.</em></span></p>
   <p class="sub"><span lang="id">Aplikasi macOS native untuk mencerminkan dan mengendalikan ponsel Android, bermain dengan keyboard, streaming ke OBS, dan membantu kerja developer.</span><span lang="en">A native macOS app to mirror and control an Android phone, play with your keyboard, stream to OBS and help with developer work.</span></p>
@@ -72,7 +73,7 @@ if(s.variant==='b'||s.variant==='c')d.setAttribute('data-variant',s.variant);d.c
     <a class="btn big" data-dl href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-dl-label><span lang="id">Unduh untuk Mac</span><span lang="en">Download for Mac</span></span></a>
     <a class="btn big ghost" href="#install"><span lang="id">Cara install</span><span lang="en">How to install</span></a>
   </div>
-  <p class="meta" aria-live="polite"><span data-dl-meta></span><span>macOS 14+</span><span>Android 5.0+</span></p>
+  <p class="meta" aria-live="polite"><span data-dl-meta></span><span>macOS 14+</span><span>Apple Silicon</span><span>Android 5.0+</span></p>
   <div class="variants" role="radiogroup" data-label-id="Warna ikon" data-label-en="Icon colour">
     <button type="button" role="radio" aria-checked="true" data-v="a"><img src="assets/img/icon-a-256.webp" alt="" width="34" height="34"><span>Dark Blue</span></button>
     <button type="button" role="radio" aria-checked="false" data-v="b"><img src="assets/img/icon-b-256.webp" alt="" width="34" height="34"><span>Clear Blue</span></button>
@@ -331,7 +332,7 @@ if(s.variant==='b'||s.variant==='c')d.setAttribute('data-variant',s.variant);d.c
 <section class="download dark" id="download">
   <div class="wrap narrow center">
     <img class="dl-icon reveal" data-icon src="assets/img/icon-a-256.webp" alt="" width="128" height="128">
-    <h2 class="head reveal"><span lang="id">Unduh Benz Mirror.</span><span lang="en">Download Benz Mirror.</span></h2>
+    <h2 class="head reveal"><span lang="id">Unduh Benz Mirror<span data-beta-tag hidden> beta</span>.</span><span lang="en">Download Benz Mirror<span data-beta-tag hidden> beta</span>.</span></h2>
     <div class="dl-card reveal" id="dlCard" aria-live="polite">
       <div class="dl-state" id="dlState">
         <p><span lang="id">Memeriksa rilis terbaru…</span><span lang="en">Checking for the latest release…</span></p>
@@ -341,7 +342,7 @@ if(s.variant==='b'||s.variant==='c')d.setAttribute('data-variant',s.variant);d.c
     <noscript><p><a class="btn big" href="https://github.com/RohmanBenyRiyanto/Mobile-Mirroring/releases">Download from GitHub Releases</a></p></noscript>
     <details class="older reveal" id="older" hidden><summary><span lang="id">Versi lainnya</span><span lang="en">Other versions</span></summary><ul id="olderList"></ul></details>
     <ul class="req reveal">
-      <li><b>Mac</b><span><span lang="id">macOS 14 atau lebih baru. Tampilan Liquid Glass penuh di macOS 26 ke atas.</span><span lang="en">macOS 14 or later. The full Liquid Glass look needs macOS 26 or later.</span></span></li>
+      <li><b>Mac</b><span><span lang="id">macOS 14 atau lebih baru, di Mac Apple Silicon (M1 atau lebih baru). Tampilan Liquid Glass penuh di macOS 26 ke atas.</span><span lang="en">macOS 14 or later, on an Apple Silicon Mac (M1 or later). The full Liquid Glass look needs macOS 26 or later.</span></span></li>
       <li><b><span lang="id">Ponsel</span><span lang="en">Phone</span></b><span><span lang="id">Android 5.0 atau lebih baru dengan USB debugging. Suara perlu Android 11+.</span><span lang="en">Android 5.0 or later with USB debugging. Audio needs Android 11+.</span></span></li>
       <li><b>adb</b><span><span lang="id">Android platform-tools terpasang di Mac.</span><span lang="en">Android platform-tools installed on the Mac.</span></span></li>
     </ul>
