@@ -603,7 +603,7 @@
       $$('[data-dl]').forEach(function (a) {
         a.href = v ? v.url : '#download';
         var label = $('[data-dl-label]', a);
-        label.textContent = data && data.state === 'empty' ? t('Segera hadir', 'Coming soon') : t('Unduh untuk Mac', 'Download for Mac');
+        label.textContent = v && v.pre ? t('Unduh beta', 'Download beta') : data && data.state === 'empty' ? t('Lihat rilis', 'See releases') : t('Unduh untuk Mac', 'Download for Mac');
       });
       $('[data-dl-meta]').textContent = v ? t('Versi ', 'Version ') + v.version + (size(v.size) ? ' · ' + size(v.size) : '') : '';
       var file = v ? v.file : 'Benz-Mirror-<' + t('versi', 'version') + '>.dmg';
