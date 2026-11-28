@@ -13,7 +13,7 @@ Website: <https://rohmanbenyriyanto.github.io/Mobile-Mirroring/>
 3. The first time, macOS blocks the app because it is not notarized. Try to open it once, then go to System Settings → Privacy & Security and choose **Open Anyway** (on macOS 14 you can also right-click the app → **Open**). This is needed only once.
 4. Turn on USB debugging on the phone and plug it in. The welcome screen walks you through it.
 
-Needs macOS 14 or later (the full Liquid Glass look needs macOS 26 or later) and an Android phone with Android 5.0 or later (sound needs Android 11 or later).
+Needs a Mac with Apple Silicon (M1 or later) running macOS 14 or later (the full Liquid Glass look needs macOS 26 or later) and an Android phone with Android 5.0 or later (sound needs Android 11 or later).
 
 ## What it does
 
