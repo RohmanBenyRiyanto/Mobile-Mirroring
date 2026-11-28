@@ -605,6 +605,9 @@
         var label = $('[data-dl-label]', a);
         label.textContent = v && v.pre ? t('Unduh beta', 'Download beta') : data && data.state === 'empty' ? t('Lihat rilis', 'See releases') : t('Unduh untuk Mac', 'Download for Mac');
       });
+      var pill = $('[data-beta]');
+      if (pill) { pill.hidden = !(v && v.pre); pill.textContent = v && v.pre ? 'Beta · ' + v.version : ''; }
+      $$('[data-beta-tag]').forEach(function (n) { n.hidden = !(v && v.pre); });
       $('[data-dl-meta]').textContent = v ? t('Versi ', 'Version ') + v.version + (size(v.size) ? ' · ' + size(v.size) : '') : '';
       var file = v ? v.file : 'Benz-Mirror-<' + t('versi', 'version') + '>.dmg';
       $$('[data-file]').forEach(function (n) { n.textContent = file; });
