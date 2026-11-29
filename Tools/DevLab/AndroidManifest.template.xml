@@ -25,5 +25,7 @@
         <activity android:name="dev.benz.devlab.TouchLabActivity" android:exported="true" android:windowSoftInputMode="adjustResize"/>
         <activity android:name="dev.benz.devlab.EnvLabActivity" android:exported="true"/>
         <activity android:name="dev.benz.devlab.ProbeActivity" android:exported="true"/>
+        <activity android:name="dev.benz.devlab.WebViewLabActivity" android:exported="true"/>
+        <activity android:name="dev.benz.devlab.CanvasLabActivity" android:exported="true"/>
     </application>
 </manifest>

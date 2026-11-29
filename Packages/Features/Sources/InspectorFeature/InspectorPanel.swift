@@ -59,6 +59,7 @@ public struct InspectorPanel: View {
             Text(verbatim: node.shortClassName).font(Theme.Font.mono).lineLimit(1)
             if !node.resourceID.isEmpty { Text(verbatim: "#" + node.shortResourceID).font(Theme.Font.monoCaption).foregroundStyle(.secondary).lineLimit(1) }
             if !node.text.isEmpty { Text(verbatim: "“\(node.text)”").font(Theme.Font.monoCaption).foregroundStyle(.secondary).lineLimit(1) }
+            if !node.contentDescription.isEmpty { Text(verbatim: "[\(node.contentDescription)]").font(Theme.Font.monoCaption).foregroundStyle(.secondary).lineLimit(1) }
         }
         .padding(.leading, CGFloat(min(node.depth, 12)) * 10)
         .frame(maxWidth: .infinity, alignment: .leading)

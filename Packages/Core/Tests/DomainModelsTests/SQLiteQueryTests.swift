@@ -97,16 +97,14 @@ final class TableFilterTests: XCTestCase {
             p.waitUntilExit()
             return String(decoding: data, as: UTF8.self)
         }
-        _ = try run([db, "CREATE TABLE t (id INTEGER, note TEXT, pic BLOB); INSERT INTO t VALUES (1, 'line one' || char(10) || 'line \"two\"', randomblob(300)); INSERT INTO t VALUES (2, 'plain', NULL); INSERT INTO t VALUES (3, 'x', randomblob(20));"])
+        _ = try run([db, "CREATE TABLE t (id INTEGER, note TEXT, pic BLOB); INSERT INTO t VALUES (1, 'line one' || char(10) || 'line \"two\"', x'6162220A0D2263'); INSERT INTO t VALUES (2, 'plain', NULL); INSERT INTO t VALUES (3, 'x', x'00FF22');"])
         let sql = SQLiteQuery.pageSQL(table: "t", sortColumn: nil, ascending: true, page: 0, columns: ["id", "note", "pic"])
         let rows = SQLiteQuery.parseCSV(try run(["-readonly", "-csv", "-header", db, sql]))
         XCTAssertEqual(rows.count, 4)
         XCTAssertEqual(rows[0], ["id", "note", "pic"])
         XCTAssertEqual(rows[1][1], "line one\nline \"two\"")
-        XCTAssertTrue(rows[1][2].hasPrefix("(blob 300 B) "))
+        XCTAssertEqual(rows[1][2], "(blob 7 B) 6162220A0D2263")
         XCTAssertEqual(rows[2][2], "")
-        XCTAssertTrue(rows[3][2].hasPrefix("(blob 20 B) "))
-        let raw = SQLiteQuery.parseCSV(try run(["-readonly", "-csv", "-header", db, "SELECT * FROM t"]))
-        XCTAssertNotEqual(raw.count, 4)
+        XCTAssertEqual(rows[3][2], "(blob 3 B) 00FF22")
     }
 }

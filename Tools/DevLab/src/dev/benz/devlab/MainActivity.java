@@ -36,6 +36,8 @@ public final class MainActivity extends LabActivity {
         lab("Performance", PerfLabActivity.class);
         lab("Touch, scroll and keyboard", TouchLabActivity.class);
         lab("Location, network and settings", EnvLabActivity.class);
+        lab("WebView: a web page inside the app", WebViewLabActivity.class);
+        lab("Canvas: UI drawn by the app itself", CanvasLabActivity.class);
         lab("Probe: disposable screen", ProbeActivity.class);
     }
 
