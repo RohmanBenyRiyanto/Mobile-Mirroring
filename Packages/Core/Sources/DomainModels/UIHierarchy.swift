@@ -39,6 +39,31 @@ public struct UIHierarchy: Equatable {
 
     public var screenSize: CGSize? { nodes.first.map { $0.bounds.size } }
 
+    public enum Insight: Equatable {
+        case drawsItself
+        case webPageNotRead
+    }
+
+    private static let selfDrawingClasses: Set<String> = [
+        "io.flutter.embedding.android.FlutterView", "io.flutter.embedding.android.FlutterSurfaceView",
+        "io.flutter.embedding.android.FlutterTextureView", "io.flutter.embedding.android.FlutterImageView", "io.flutter.view.FlutterView",
+        "com.unity3d.player.UnityPlayer", "org.cocos2dx.lib.Cocos2dxGLSurfaceView",
+    ]
+    private static let surfaceClasses: Set<String> = ["android.view.SurfaceView", "android.view.TextureView", "android.opengl.GLSurfaceView"]
+
+    public var insight: Insight? {
+        if nodes.indices.contains(where: { isEmptyWebView(at: $0) }) { return .webPageNotRead }
+        let classes = nodes.map(\.className)
+        if classes.contains(where: { Self.selfDrawingClasses.contains($0) }) { return .drawsItself }
+        if classes.contains(where: { Self.surfaceClasses.contains($0) }), nodes.filter({ !$0.text.isEmpty || !$0.contentDescription.isEmpty }).count <= 3 { return .drawsItself }
+        return nil
+    }
+
+    private func isEmptyWebView(at index: Int) -> Bool {
+        guard nodes[index].className == "android.webkit.WebView" else { return false }
+        return index + 1 >= nodes.count || nodes[index + 1].depth <= nodes[index].depth
+    }
+
     public func filtered(by query: String) -> [UINode] {
         let words = query.lowercased().split(separator: " ").map(String.init)
         guard !words.isEmpty else { return nodes }

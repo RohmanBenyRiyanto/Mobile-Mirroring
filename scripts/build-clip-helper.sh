@@ -13,7 +13,7 @@ for candidate in $(ls -d "$SDK"/build-tools/* | sort -V); do [[ -x "$candidate/d
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/classes"
-javac -source 8 -target 8 -cp "$PLATFORM/android.jar" -d "$WORK/classes" "$ROOT/Tools/ClipHelper/ClipHelper.java" 2>&1 | grep -v "^warning\|^Note" || true
+javac -source 8 -target 8 -cp "$PLATFORM/android.jar" -d "$WORK/classes" "$ROOT/Tools/ClipHelper/ClipHelper.java" 2>&1 | { grep -v "^warning\|^Note" || true; }
 "$D8" --min-api 26 --output "$WORK" "$WORK"/classes/dev/benz/mirror/*.class
 cp "$WORK/classes.dex" "$ROOT/Resources/ClipHelper.dex"
 echo "Built Resources/ClipHelper.dex ($(wc -c < "$ROOT/Resources/ClipHelper.dex") bytes)"

@@ -33,9 +33,17 @@ public enum InstalledApps {
     public static func displayName(for package: String) -> String {
         let generic: Set<String> = ["com", "org", "net", "io", "android", "app", "apps", "mobile", "gp", "google", "sec", "samsung", "main", "client", "release", "prod"]
         let parts = package.split(separator: ".").map(String.init)
+        let qualifiers: Set<String> = ["debug", "staging", "stage", "dev", "beta", "alpha", "qa", "test", "canary", "internal", "nightly", "preview", "snapshot"]
         let meaningful = parts.filter { !generic.contains($0.lowercased()) }
         let word = meaningful.last ?? parts.last ?? package
-        return word.prefix(1).uppercased() + word.dropFirst()
+        if qualifiers.contains(word.lowercased()), meaningful.count > 1 {
+            return capitalised(meaningful[meaningful.count - 2]) + " " + capitalised(word)
+        }
+        return capitalised(word)
+    }
+
+    private static func capitalised(_ word: String) -> String {
+        word.prefix(1).uppercased() + word.dropFirst()
     }
 
     public static func filter(_ apps: [AppChoice], query: String) -> [AppChoice] {

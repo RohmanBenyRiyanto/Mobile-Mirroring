@@ -94,12 +94,116 @@ final class PerformanceSamplingTests: XCTestCase {
         XCTAssertEqual(h.samples.first?.framesPerSecond, 10)
         let lines = h.csv().split(separator: "\n")
         XCTAssertEqual(lines.count, PerformanceHistory.capacity + 1)
-        XCTAssertTrue(lines[1].hasSuffix(",1.0,,,"))
+        XCTAssertTrue(lines[1].hasSuffix(",1.0,,,,"))
         h.reset()
         XCTAssertTrue(h.samples.isEmpty)
     }
 
     func testCommandRejectsUnsafePackageName() {
-        XCTAssertTrue(PerformanceProbe.command(package: "com.a.b").contains("pidof com.a.b"))
+        XCTAssertTrue(PerformanceProbe.command(package: "com.a.b").contains("pgrep -f '^com\\.a\\.b(:|$)'"))
+    }
+
+    func testParsesSurfaceLayersPhoneClockAndCPUTemperature() {
+        let output = first + """
+
+        ##SF
+        117601.82 501843.81
+        ##SFL
+        -
+        #13676
+        frame=18606
+        #13676
+        frame=18606
+        #13677
+        #13700
+        frame=44
+        ##THERM
+        \tTemperature{mValue=51.0, mType=0, mName=AP, mStatus=0}
+        """
+        let r = PerformanceProbe.parse(output)
+        XCTAssertEqual(r.surfaceLayers, [13676: 18606, 13700: 44])
+        XCTAssertEqual(r.phoneUptimeCentis, 11760182)
+        XCTAssertEqual(r.cpuTenthsCelsius, 510)
+    }
+
+    func testSurfaceDumpThatFoundNothingIsEmptyNotMissing() {
+        XCTAssertEqual(PerformanceProbe.parse(first + "\n##SF\n117601.82 1\n##SFL\n-\n").surfaceLayers, [:])
+    }
+
+    func testNoSurfaceDumpLeavesLayersNil() {
+        let r = PerformanceProbe.parse(first + "\n##SF\n117601.82 501843.81\n")
+        XCTAssertNil(r.surfaceLayers)
+        XCTAssertEqual(r.phoneUptimeCentis, 11760182)
+    }
+
+    func testGameFrameRateComesFromTheBusiestLayerNotTheStaleUICounter() {
+        let a = PerformanceReading(totalFrames: 3, jankyFrames: 3, surfaceLayers: [1: 18606, 2: 900], phoneUptimeCentis: 100)
+        let b = PerformanceReading(totalFrames: 3, jankyFrames: 3, surfaceLayers: [1: 18679, 2: 900], phoneUptimeCentis: 221)
+        let s = PerformanceSample.between(a, b, seconds: 5)
+        XCTAssertEqual(s.framesPerSecond ?? 0, 60.33, accuracy: 0.01)
+        XCTAssertNil(s.jankPercent)
+    }
+
+    func testAStaticLayerWithBiggerCounterDoesNotHideTheActiveOne() {
+        let a = PerformanceReading(surfaceLayers: [1: 50000, 2: 100], phoneUptimeCentis: 0)
+        let b = PerformanceReading(surfaceLayers: [1: 50000, 2: 160], phoneUptimeCentis: 100)
+        XCTAssertEqual(PerformanceSample.between(a, b, seconds: 1).framesPerSecond ?? 0, 60, accuracy: 0.01)
+    }
+
+    func testNoLayersAndNoUIFramesIsUnknownNotZero() {
+        let a = PerformanceReading(totalFrames: 8, surfaceLayers: [:], phoneUptimeCentis: 0)
+        let b = PerformanceReading(totalFrames: 8, surfaceLayers: [:], phoneUptimeCentis: 100)
+        XCTAssertNil(PerformanceSample.between(a, b, seconds: 1).framesPerSecond)
+    }
+
+    func testAnIdleScreenWithALayerIsStillZero() {
+        let a = PerformanceReading(totalFrames: 8, surfaceLayers: [1: 500], phoneUptimeCentis: 0)
+        let b = PerformanceReading(totalFrames: 8, surfaceLayers: [1: 500], phoneUptimeCentis: 100)
+        XCTAssertEqual(PerformanceSample.between(a, b, seconds: 1).framesPerSecond, 0)
+    }
+
+    func testAnAppWithoutASurfaceKeepsTheUICounter() {
+        let a = PerformanceReading(totalFrames: 100, jankyFrames: 5, phoneUptimeCentis: 100)
+        let b = PerformanceReading(totalFrames: 160, jankyFrames: 11, phoneUptimeCentis: 200)
+        let s = PerformanceSample.between(a, b, seconds: 3)
+        XCTAssertEqual(s.framesPerSecond ?? 0, 60, accuracy: 0.01)
+        XCTAssertEqual(s.jankPercent ?? 0, 10, accuracy: 0.01)
+    }
+
+    func testIntervalUsesThePhoneClockWhenBothReadingsHaveIt() {
+        let a = PerformanceReading(totalFrames: 0, phoneUptimeCentis: 1000)
+        let b = PerformanceReading(totalFrames: 60, phoneUptimeCentis: 1100)
+        XCTAssertEqual(PerformanceSample.between(a, b, seconds: 1.5).framesPerSecond ?? 0, 60, accuracy: 0.01)
+    }
+
+    func testCommandCanLeaveOutTheSurfaceDump() {
+        XCTAssertTrue(PerformanceProbe.command(package: "com.example.game").contains("dumpsys SurfaceFlinger"))
+        XCTAssertFalse(PerformanceProbe.command(package: "com.example.game", includeSurface: false).contains("dumpsys SurfaceFlinger"))
+        XCTAssertTrue(PerformanceProbe.command(package: "com.example.game").contains("com\\.example\\.game/"))
+    }
+
+    func testProcessesOfOnePackageAreAddedTogether() {
+        let output = """
+        ##PROC
+        4311 (.mobilechess.gp) S 2246 2246 0 0 -1 1077936448 14752 2508 4548 1 169 163 1 3 20 0 33
+        1753349 20334 14873 2 0 274274 0
+        4638 (gp:UnityKillsMe) S 2246 2246 0 0 -1 1077936448 10936504 2632 131757 7 155992 53065 1
+        3280896 125436 39159 2 0 793372 0
+        """
+        let r = PerformanceProbe.parse(output)
+        XCTAssertEqual(r.appCPUTicks, 169 + 163 + 155992 + 53065)
+        XCTAssertEqual(r.appMemoryKB, (20334 + 125436) * 4)
+    }
+
+    func testNoProcessLeavesAppFiguresNil() {
+        let r = PerformanceProbe.parse("##PROC\n##MEM\nMemTotal: 1000 kB\n")
+        XCTAssertNil(r.appCPUTicks)
+        XCTAssertNil(r.appMemoryKB)
+    }
+
+    func testCommandFindsEveryProcessOfThePackage() {
+        let command = PerformanceProbe.command(package: "com.example.game")
+        XCTAssertTrue(command.contains("pgrep -f '^com\\.example\\.game(:|$)'"))
+        XCTAssertFalse(command.contains("pidof"))
     }
 }

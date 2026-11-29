@@ -14,17 +14,34 @@ public final class PerformanceMonitor: ObservableObject {
 
     private var task: Task<Void, Never>?
     private var previous: (reading: PerformanceReading, at: ContinuousClock.Instant)?
+    private var watchers = Set<String>()
+    private var surfaceSkips = 0
+    private var surfaceMisses = 0
+    private var source: (package: @MainActor () -> String?, fetch: @Sendable (String, Bool) throws -> String)?
 
     public init() {}
 
-    public func start(package: @escaping @MainActor () -> String?, fetch: @escaping @Sendable (String) throws -> String) {
-        stop()
+    public var isWatched: Bool { !watchers.isEmpty }
+
+    public func configure(package: @escaping @MainActor () -> String?, fetch: @escaping @Sendable (String, Bool) throws -> String) {
+        source = (package, fetch)
+    }
+
+    public func setWatching(_ id: String, _ on: Bool) {
+        if on { watchers.insert(id) } else { watchers.remove(id) }
+        if watchers.isEmpty { stop() } else if task == nil { run() }
+    }
+
+    private func run() {
+        guard let source else { return }
         task = Task { [weak self] in
             while !Task.isCancelled {
-                if let self, let name = package() {
-                    let output = await Task.detached { try? fetch(name) }.value
+                guard let self, isWatched else { return }
+                if let name = source.package() {
+                    let withSurface = surfaceSkips == 0
+                    let output = await Task.detached { try? source.fetch(name, withSurface) }.value
                     if Task.isCancelled { return }
-                    if let output { self.ingest(PerformanceProbe.parse(output), package: name) }
+                    if let output { ingest(PerformanceProbe.parse(output), package: name, probedSurface: withSurface) }
                 }
                 try? await Task.sleep(for: .seconds(1))
             }
@@ -43,8 +60,14 @@ public final class PerformanceMonitor: ObservableObject {
         previous = nil
     }
 
-    func ingest(_ reading: PerformanceReading, package name: String, now: ContinuousClock.Instant = .now) {
-        if name != package { reset(); package = name }
+    func ingest(_ reading: PerformanceReading, package name: String, probedSurface: Bool = false, now: ContinuousClock.Instant = .now) {
+        if name != package { reset(); package = name; surfaceSkips = 0; surfaceMisses = 0 }
+        if probedSurface {
+            surfaceMisses = (reading.surfaceLayers?.isEmpty ?? true) ? surfaceMisses + 1 : 0
+            if surfaceMisses >= 3 { surfaceSkips = 10; surfaceMisses = 0 }
+        } else if surfaceSkips > 0 {
+            surfaceSkips -= 1
+        }
         if let previous {
             let seconds = Double((now - previous.at).components.seconds) + Double((now - previous.at).components.attoseconds) / 1e18
             let sample = PerformanceSample.between(previous.reading, reading, seconds: seconds)
@@ -92,6 +115,7 @@ struct PerformancePanel: View {
                     metric("Phone CPU", value: monitor.latest.map { String(format: "%.0f%%", $0.systemCPUPercent) }, series: monitor.history.samples.map { $0.systemCPUPercent }, ceiling: 100)
                     LabeledContent("App memory") { number(monitor.latest?.appMemoryMB.map { String(format: "%.0f MB", $0) }) }
                     LabeledContent("Memory in use") { number(monitor.latest?.memoryUsedPercent.map { String(format: "%.0f%%", $0) }) }
+                    LabeledContent("CPU temperature") { number(monitor.latest?.cpuTemperatureCelsius.map { String(format: "%.1f °C", $0) }) }
                     LabeledContent("Battery temperature") { number(monitor.latest?.temperatureCelsius.map { String(format: "%.1f °C", $0) }) }
                 } footer: {
                     Text("Frame rate and jank come from the app in front. Games that draw on their own may show none.")
@@ -105,8 +129,8 @@ struct PerformancePanel: View {
             .padding(Theme.Space.s3)
         }
         .frame(width: Self.width)
-        .onAppear { model.startPerformanceMonitoring() }
-        .onDisappear { monitor.stop() }
+        .onAppear { model.startPerformanceMonitoring(); monitor.setWatching("panel", true) }
+        .onDisappear { monitor.setWatching("panel", false) }
     }
 
     private var warnings: [PerformanceWarning] { monitor.latest.map(PerformanceWarning.warnings(for:)) ?? [] }

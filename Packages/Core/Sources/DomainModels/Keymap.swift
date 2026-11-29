@@ -102,17 +102,29 @@ public struct KeymapElement: Codable, Equatable, Identifiable {
     }
 }
 
+public struct KeymapScroll: Codable, Equatable, Sendable {
+    public var behavior: GameScroll
+    public var profile: ScrollProfile
+
+    public init(behavior: GameScroll = .normal, profile: ScrollProfile = .gaming) {
+        self.behavior = behavior
+        self.profile = profile
+    }
+}
+
 public struct Keymap: Codable, Equatable {
     public static let maxElements = 200
 
     public var package: String?
     public var elements: [KeymapElement] = []
     public var gamepad: [String: UInt16]?
+    public var scroll: KeymapScroll?
 
-    public init(package: String? = nil, elements: [KeymapElement] = [], gamepad: [String: UInt16]? = nil) {
+    public init(package: String? = nil, elements: [KeymapElement] = [], gamepad: [String: UInt16]? = nil, scroll: KeymapScroll? = nil) {
         self.package = package
         self.elements = elements
         self.gamepad = gamepad
+        self.scroll = scroll
     }
 
     public enum Problem: LocalizedError, Equatable {

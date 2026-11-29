@@ -20,11 +20,17 @@ public struct MirrorView: NSViewRepresentable {
     public var onEscape: () -> Bool = { false }
     public var isStreamMode: () -> Bool = { false }
     public var onExitStreamMode: () -> Void = {}
+    public var scrollOptions: () -> ScrollOptions = { ScrollOptions() }
+    public var onStreamPeek: () -> Void = {}
+    public var onHoldToEdit: () -> Void = {}
 
     public init(session: ScrcpySession, keymap: KeymapController, inspector: InspectorModel, design: DesignModel, videoSize: CGSize, flexibleDisplay: Bool = false, maxDisplayEdge: Int = 1920, initialLandscape: Bool = false,
                 onDrag: @escaping (DropSummary?) -> Void = { _ in }, onDrop: @escaping ([URL]) -> Void = { _ in },
                 onEscape: @escaping () -> Bool = { false}, isStreamMode: @escaping () -> Bool = { false },
-                onExitStreamMode: @escaping () -> Void = {}) {
+                onExitStreamMode: @escaping () -> Void = {}, scrollOptions: @escaping () -> ScrollOptions = { ScrollOptions() }, onStreamPeek: @escaping () -> Void = {}, onHoldToEdit: @escaping () -> Void = {}) {
+        self.scrollOptions = scrollOptions
+        self.onHoldToEdit = onHoldToEdit
+        self.onStreamPeek = onStreamPeek
         self.session = session
         self.keymap = keymap
         self.inspector = inspector
@@ -54,6 +60,20 @@ public struct MirrorView: NSViewRepresentable {
         view.onEscape = onEscape
         view.isStreamMode = isStreamMode
         view.onExitStreamMode = onExitStreamMode
+        view.scrollOptions = scrollOptions
+        view.onStreamPeek = onStreamPeek
+        view.onHoldToEdit = onHoldToEdit
+    }
+}
+
+public struct ScrollOptions {
+    public var profile = ScrollProfile.normal
+    public var inGames = GameScroll.ignore
+    public var pointer = PointerTuning()
+    public init(profile: ScrollProfile = .normal, inGames: GameScroll = .ignore, pointer: PointerTuning = PointerTuning()) {
+        self.profile = profile
+        self.inGames = inGames
+        self.pointer = pointer
     }
 }
 
@@ -64,6 +84,16 @@ public final class MirrorNSView: NSView {
     var onEscape: () -> Bool = { false }
     var isStreamMode: () -> Bool = { false }
     var onExitStreamMode: () -> Void = {}
+    var scrollOptions: () -> ScrollOptions = { ScrollOptions() }
+    var onStreamPeek: () -> Void = {}
+    var onHoldToEdit: () -> Void = {}
+    private var holdPosition: TouchPosition?
+    private var holdFired = false
+    private var holdTimer: Timer?
+    private var holdStart: CGPoint?
+    private var scrollEndTimer: Timer?
+    private var scrollPinch: PinchGesture?
+    private var scrollPinchTimer: Timer?
     private var swallowsRightButtonUp = false
     private let session: ScrcpySession
     private let keymap: KeymapController
@@ -77,6 +107,9 @@ public final class MirrorNSView: NSView {
     var lastDisplaySize: (width: UInt16, height: UInt16)?
     private var resizeTimer: Timer?
     private var stroke = ScrollStroke()
+    private var lastScrollTime = 0.0
+    private var tapSlop = TapSlop()
+    private var downPosition: TouchPosition?
     private var heldArrow: HeldArrow?
     private var arrowTimer: Timer?
 
@@ -119,6 +152,7 @@ public final class MirrorNSView: NSView {
     private var isInspecting: Bool { inspector.isOn || design.capturesPointer }
 
     public override var acceptsFirstResponder: Bool { true }
+    public override var mouseDownCanMoveWindow: Bool { false }
     public override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
     deinit {
@@ -167,30 +201,75 @@ public final class MirrorNSView: NSView {
     // MARK: Pointer → touch
 
     public override func mouseDown(with event: NSEvent) {
+        if isStreamMode(), event.modifierFlags.contains(.command) {
+            window?.performDrag(with: event)
+            return
+        }
         if isInspecting {
             if inspector.isOn { inspector.copyHovered() } else { design.copyColor() }
             return
         }
+        holdFired = false
         if keymap.mouseDown(button: 0) { return }
         isMirroredPinch = event.modifierFlags.contains(.option)
+        tapSlop.begin(at: convert(event.locationInWindow, from: nil))
+        downPosition = devicePosition(of: event)
         sendTouch(.down, event)
+        beginHoldToEdit(event)
+    }
+
+    private func beginHoldToEdit(_ event: NSEvent) {
+        cancelHoldToEdit()
+        guard keymap.isEnabled, keymap.hasKeymap, !keymap.isAiming else { return }
+        guard !isMirroredPinch else { return }
+        holdStart = convert(event.locationInWindow, from: nil)
+        holdPosition = devicePosition(of: event)
+        holdTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.holdTimer = nil
+                self.holdFired = true
+                if let position = self.holdPosition { self.session.send(.touch(.up, position, pressure: 0)) }
+                self.onHoldToEdit()
+            }
+        }
+    }
+
+    private func cancelHoldToEdit() {
+        holdTimer?.invalidate()
+        holdTimer = nil
+        holdStart = nil
+        holdPosition = nil
     }
 
     public override func mouseDragged(with event: NSEvent) {
         reportPointer(event)
-        if isInspecting { return }
+        if isInspecting || holdFired { return }
         if keymap.mouseMoved(deltaX: event.deltaX, deltaY: event.deltaY) { return }
+        if let start = holdStart {
+            let now = convert(event.locationInWindow, from: nil)
+            if hypot(now.x - start.x, now.y - start.y) > 8 { cancelHoldToEdit() }
+        }
+        if !isMirroredPinch, !tapSlop.allowsMove(to: convert(event.locationInWindow, from: nil), tolerance: scrollOptions().pointer.tapTolerance) { return }
         sendTouch(.move, event)
     }
 
     public override func mouseUp(with event: NSEvent) {
+        cancelHoldToEdit()
+        if holdFired { holdFired = false; isMirroredPinch = false; return }
         if isInspecting { return }
         if keymap.mouseUp(button: 0) { return }
-        sendTouch(.up, event)
+        if !isMirroredPinch, tapSlop.end(), let position = downPosition {
+            session.send(.touch(.up, position, pressure: 0))
+        } else {
+            sendTouch(.up, event)
+        }
+        downPosition = nil
         isMirroredPinch = false
     }
 
     public override func mouseMoved(with event: NSEvent) {
+        if isStreamMode(), bounds.height - convert(event.locationInWindow, from: nil).y < 64 { onStreamPeek() }
         reportPointer(event)
         _ = keymap.mouseMoved(deltaX: event.deltaX, deltaY: event.deltaY)
     }
@@ -215,7 +294,7 @@ public final class MirrorNSView: NSView {
             sendFingers(.down, gesture.fingers)
         case .changed:
             guard var gesture = trackpadPinch else { return }
-            gesture.scale(by: 1 + event.magnification)
+            gesture.scale(by: 1 + event.magnification * scrollOptions().pointer.pinchSensitivity)
             trackpadPinch = gesture
             sendFingers(.move, gesture.fingers)
         case .ended, .cancelled:
@@ -267,31 +346,85 @@ public final class MirrorNSView: NSView {
     }
 
     public override func scrollWheel(with event: NSEvent) {
+        var options = scrollOptions()
+        if keymap.isEnabled, keymap.hasKeymap {
+            if let custom = keymap.loadedKeymap?.scroll {
+                options.inGames = custom.behavior
+                options.profile = custom.profile
+            }
+            switch options.inGames {
+            case .ignore: return
+            case .zoom: zoomScroll(event, options); return
+            case .normal: break
+            }
+        }
+        let direction: CGFloat = options.profile.reversed ? -1 : 1
+        let interval = max(event.timestamp - lastScrollTime, 0.004)
+        lastScrollTime = event.timestamp
         if event.hasPreciseScrollingDeltas, !event.phase.isEmpty || !event.momentumPhase.isEmpty {
-            smoothScroll(event)
+            let delta = Double(max(abs(event.scrollingDeltaX), abs(event.scrollingDeltaY)))
+            let handsOffToPhone = !(keymap.isEnabled && keymap.hasKeymap)
+            smoothScroll(event, speed: CGFloat(ScrollCurve.gain(options.profile, delta: delta, interval: interval)) * direction, liftsAtRelease: handsOffToPhone)
             return
         }
         guard let position = devicePosition(of: event) else { return }
-        let scale: CGFloat = event.hasPreciseScrollingDeltas ? 0.1 : 1
+        let notch = event.hasPreciseScrollingDeltas ? 0.1 : ScrollCurve.wheelNotch * options.pointer.wheelBoost
+        let delta = Double(max(abs(event.scrollingDeltaX), abs(event.scrollingDeltaY))) * 40
+        let scale = CGFloat(notch * ScrollCurve.gain(options.profile, delta: delta, interval: interval)) * direction
         session.send(.scroll(position,
                              horizontal: Float(event.scrollingDeltaX * scale),
                              vertical: Float(event.scrollingDeltaY * scale)))
     }
 
-    private func smoothScroll(_ event: NSEvent) {
-        guard event.momentumPhase.isEmpty else { return }
+    private func smoothScroll(_ event: NSEvent, speed: CGFloat, liftsAtRelease: Bool) {
+        scrollEndTimer?.invalidate()
+        if liftsAtRelease, !event.momentumPhase.isEmpty { return }
         let mapper = CoordinateMapper(viewSize: bounds.size, frameSize: videoSize)
         let origin = mapper.viewPoint(forRatio: .zero), corner = mapper.viewPoint(forRatio: CGPoint(x: 1, y: 1))
         let shown = CGSize(width: max(corner.x - origin.x, 1), height: max(corner.y - origin.y, 1))
 
-        if event.phase.contains(.began) || (event.phase.contains(.changed) && !stroke.isDown) {
+        let moving = event.phase.contains(.began) || event.phase.contains(.changed)
+            || event.momentumPhase.contains(.began) || event.momentumPhase.contains(.changed)
+        if moving, !stroke.isDown {
             let point = convert(event.locationInWindow, from: nil)
             if let ratio = mapper.ratio(forViewPoint: CGPoint(x: point.x, y: bounds.height - point.y)) { send(stroke.begin(at: ratio)) }
         }
-        if event.phase.contains(.changed) || event.phase.contains(.began) {
-            send(stroke.move(by: CGVector(dx: event.scrollingDeltaX / shown.width, dy: event.scrollingDeltaY / shown.height)))
+        if moving {
+            send(stroke.move(by: CGVector(dx: event.scrollingDeltaX * speed / shown.width, dy: event.scrollingDeltaY * speed / shown.height)))
         }
-        if event.phase.contains(.ended) || event.phase.contains(.cancelled) { send(stroke.end()) }
+        let finished = event.phase.contains(.cancelled) || event.momentumPhase.contains(.ended) || event.momentumPhase.contains(.cancelled)
+            || (liftsAtRelease && event.phase.contains(.ended))
+        if finished {
+            send(stroke.end())
+        } else {
+            let wait = event.phase.contains(.ended) ? 0.09 : 0.3
+            scrollEndTimer = Timer.scheduledTimer(withTimeInterval: wait, repeats: false) { [weak self] _ in
+                MainActor.assumeIsolated { guard let self else { return }; self.send(self.stroke.end()) }
+            }
+        }
+    }
+
+    private func zoomScroll(_ event: NSEvent, _ options: ScrollOptions) {
+        guard event.momentumPhase.isEmpty else { return }
+        scrollPinchTimer?.invalidate()
+        if scrollPinch == nil {
+            guard let center = devicePosition(of: event) else { return }
+            let gesture = PinchGesture(center: center)
+            scrollPinch = gesture
+            sendFingers(.down, gesture.fingers)
+        }
+        guard var gesture = scrollPinch else { return }
+        let step = event.scrollingDeltaY * (event.hasPreciseScrollingDeltas ? 0.012 : 0.1) * options.profile.speed * (options.profile.reversed ? -1 : 1)
+        gesture.scale(by: 1 + step)
+        scrollPinch = gesture
+        sendFingers(.move, gesture.fingers)
+        scrollPinchTimer = Timer.scheduledTimer(withTimeInterval: 0.18, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, let gesture = self.scrollPinch else { return }
+                self.sendFingers(.up, gesture.fingers)
+                self.scrollPinch = nil
+            }
+        }
     }
 
     private func send(_ outputs: [ScrollStroke.Output]) {
@@ -318,7 +451,8 @@ public final class MirrorNSView: NSView {
     ]
 
     private func startArrowScroll(_ event: NSEvent) -> Bool {
-        guard let direction = Self.arrowDirections[event.keyCode],
+        let inGame = keymap.isEnabled && keymap.hasKeymap
+        guard let direction = Self.arrowDirections[event.keyCode], !inGame || scrollOptions().inGames == .normal,
               event.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty else { return false }
         if event.isARepeat { return true }
         guard heldArrow == nil else { return true }

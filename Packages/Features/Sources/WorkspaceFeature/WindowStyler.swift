@@ -37,6 +37,24 @@ public struct WindowStyler: NSViewRepresentable {
     public final class Coordinator {
         var memory = WindowSizeMemory()
         var frameBeforeStreamMode: CGRect?
+        var connectFrame: CGRect?
+        var wasLandscape = false
+        var reapply: (() -> Void)?
+        private var observers: [NSObjectProtocol] = []
+        private weak var observed: NSWindow?
+
+        func watch(_ window: NSWindow) {
+            guard observed !== window else { return }
+            observers.forEach(NotificationCenter.default.removeObserver)
+            observed = window
+            observers = [NSWindow.didExitFullScreenNotification, NSWindow.didEnterFullScreenNotification].map { name in
+                NotificationCenter.default.addObserver(forName: name, object: window, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.reapply?() }
+                }
+            }
+        }
+
+        deinit { observers.forEach(NotificationCenter.default.removeObserver) }
     }
 
     public func updateNSView(_ view: NSView, context: Context) {
@@ -44,13 +62,31 @@ public struct WindowStyler: NSViewRepresentable {
         DispatchQueue.main.async {
             guard let window = view.window else { return }
             host?.window = window
-            window.level = alwaysOnTop ? .floating : .normal
+            let level: NSWindow.Level = alwaysOnTop ? .floating : .normal
+            if window.level != level { window.level = level }
+            coordinator.watch(window)
+            coordinator.reapply = { [self, weak window, weak coordinator] in if let window, let coordinator { applyChrome(to: window, coordinator: coordinator) } }
             applyChrome(to: window, coordinator: coordinator)
         }
     }
 
     @MainActor
+    private func snapToPicture(_ window: NSWindow) {
+        let ratio = videoSize.width / videoSize.height
+        var size = window.frame.size
+        let visible = (window.screen ?? NSScreen.main)?.visibleFrame
+        size.height = size.width / ratio
+        if let visible, size.height > visible.height { size = NSSize(width: visible.height * ratio, height: visible.height) }
+        guard abs(size.height - window.frame.height) > 0.5 || abs(size.width - window.frame.width) > 0.5 else { return }
+        var frame = window.frame
+        frame.origin.y = frame.maxY - size.height
+        frame.size = size
+        window.setFrame(frame, display: true, animate: false)
+    }
+
+    @MainActor
     private func applyChrome(to window: NSWindow, coordinator: Coordinator) {
+        if window.styleMask.contains(.fullScreen) { return }
         if isStreamMode, coordinator.frameBeforeStreamMode == nil { coordinator.frameBeforeStreamMode = window.frame }
         let restoredFrame = (!isStreamMode) ? coordinator.frameBeforeStreamMode : nil
         if !isStreamMode { coordinator.frameBeforeStreamMode = nil }
@@ -71,17 +107,40 @@ public struct WindowStyler: NSViewRepresentable {
         let locked = (isStreamMode || locksAspect) && !isFlexible && validVideo
         let phoneShaped = (isStreamMode || locksAspect || isMirror) && validVideo
         let fit: WindowSizeMemory.PictureFit = locked ? .locked : (isFlexible ? .orientation : .free)
-        let current = window.contentLayoutRect.size
+        let current = isStreamMode ? window.frame.size : window.contentLayoutRect.size
         let available = window.screen?.visibleFrame.height ?? 900
         let availableWidth = window.screen?.visibleFrame.width ?? 1600
+        let wasPhone = coordinator.memory.isPhoneShaped
+        if phoneShaped, !wasPhone, let saved = WindowFrameStore.mirror(landscape: videoSize.width > videoSize.height) {
+            coordinator.memory.seedPhoneHeight(window.contentRect(forFrameRect: saved).height)
+        }
         let target = coordinator.memory.update(isPhoneShaped: phoneShaped, currentContentSize: current, availableHeight: available, availableWidth: availableWidth, panelWidth: panelWidth,
                                                pictureRatio: phoneShaped ? videoSize.width / videoSize.height : nil, fit: fit)
         if locked {
             window.contentAspectRatio = videoSize
+            if isStreamMode { snapToPicture(window) }
         } else {
             window.resizeIncrements = NSSize(width: 1, height: 1)
         }
-        if let target { resize(window, toContent: target) }
+        if let target {
+            let landscape = videoSize.width > videoSize.height
+            if phoneShaped, !wasPhone {
+                coordinator.connectFrame = window.frame
+                coordinator.wasLandscape = landscape
+                place(window, toContent: target, anchoredAt: WindowFrameStore.mirror(landscape: landscape), around: window.frame)
+            } else if !phoneShaped, wasPhone {
+                WindowFrameStore.saveMirror(window.frame, landscape: coordinator.wasLandscape)
+                if let connect = coordinator.connectFrame {
+                    let visible = (window.screen ?? NSScreen.main)?.visibleFrame
+                    window.setFrame(visible.map { WindowPlacement.fitted(connect, in: $0) } ?? connect, display: true, animate: false)
+                } else {
+                    resize(window, toContent: target)
+                }
+            } else {
+                coordinator.wasLandscape = landscape
+                resize(window, toContent: target, aroundCenter: true)
+            }
+        }
         else if panelWidth > 0, isMirror, !isStreamMode, validVideo, !window.styleMask.contains(.fullScreen) {
             let content = window.contentLayoutRect.size
             let wanted = content.height * videoSize.width / videoSize.height
@@ -95,9 +154,24 @@ public struct WindowStyler: NSViewRepresentable {
         }
     }
 
-    private func resize(_ window: NSWindow, toContent size: CGSize) {
+    private func resize(_ window: NSWindow, toContent size: CGSize, aroundCenter: Bool = false) {
         let outer = window.frameRect(forContentRect: NSRect(origin: .zero, size: size)).size
-        let frame = WindowPlacement.resized(window.frame, to: outer, in: (window.screen ?? NSScreen.main)?.visibleFrame)
+        let visible = (window.screen ?? NSScreen.main)?.visibleFrame
+        let frame = aroundCenter ? WindowPlacement.resizedAroundCenter(window.frame, to: outer, in: visible)
+                                 : WindowPlacement.resized(window.frame, to: outer, in: visible)
+        window.setFrame(frame, display: true, animate: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
+    }
+
+    private func place(_ window: NSWindow, toContent size: CGSize, anchoredAt saved: CGRect?, around old: CGRect) {
+        let outer = window.frameRect(forContentRect: NSRect(origin: .zero, size: size)).size
+        let visible = (window.screen ?? NSScreen.main)?.visibleFrame
+        var frame: CGRect
+        if let saved, NSScreen.screens.contains(where: { $0.visibleFrame.intersects(saved) }) {
+            frame = CGRect(x: saved.minX, y: saved.maxY - outer.height, width: outer.width, height: outer.height)
+        } else {
+            frame = CGRect(x: old.midX - outer.width / 2, y: old.midY - outer.height / 2, width: outer.width, height: outer.height)
+        }
+        if let visible { frame = WindowPlacement.fitted(frame, in: visible) }
         window.setFrame(frame, display: true, animate: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
     }
 }
@@ -109,6 +183,11 @@ struct WindowSizeMemory: Equatable {
     private(set) var connectSize: CGSize?
     private(set) var phoneHeight: CGFloat?
     private var wasPhoneShaped = false
+    var isPhoneShaped: Bool { wasPhoneShaped }
+
+    mutating func seedPhoneHeight(_ height: CGFloat) {
+        if phoneHeight == nil, height > 200 { phoneHeight = height }
+    }
     private var lastPanelWidth: CGFloat = 0
     private var hasSeenAWindow = false
 
@@ -163,9 +242,29 @@ enum WindowPlacement {
         return result
     }
 
+    static func resizedAroundCenter(_ old: CGRect, to size: CGSize, in visible: CGRect?) -> CGRect {
+        let frame = CGRect(x: old.midX - size.width / 2, y: old.maxY - size.height, width: size.width, height: size.height)
+        return visible.map { fitted(frame, in: $0) } ?? frame
+    }
+
     static func resized(_ old: CGRect, to size: CGSize, in visible: CGRect?) -> CGRect {
         let frame = CGRect(x: old.minX, y: old.maxY - size.height, width: size.width, height: size.height)
         return visible.map { fitted(frame, in: $0) } ?? frame
+    }
+}
+
+enum WindowFrameStore {
+    private static func key(_ landscape: Bool) -> String { landscape ? "mirrorFrame.landscape" : "mirrorFrame.portrait" }
+
+    static func mirror(landscape: Bool, defaults: UserDefaults = .standard) -> CGRect? {
+        guard let text = defaults.string(forKey: key(landscape)) else { return nil }
+        let rect = NSRectFromString(text)
+        return rect.width > 100 && rect.height > 100 ? rect : nil
+    }
+
+    static func saveMirror(_ frame: CGRect, landscape: Bool, defaults: UserDefaults = .standard) {
+        guard frame.width > 100, frame.height > 100 else { return }
+        defaults.set(NSStringFromRect(frame), forKey: key(landscape))
     }
 }
 

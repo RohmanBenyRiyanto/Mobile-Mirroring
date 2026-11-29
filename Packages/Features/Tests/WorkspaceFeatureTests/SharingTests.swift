@@ -27,14 +27,14 @@ final class KeymapSummaryTests: XCTestCase {
         let s = summary(Keymap(elements: [button(), button(14), stick, aim]))
         XCTAssertEqual(s.counts.map(\.kind), ["Buttons", "Joysticks", "Free-look"])
         XCTAssertEqual(s.counts.map(\.count), [2, 1, 1])
-        XCTAssertTrue(s.message.contains("2 buttons, 1 joysticks, 1 free-look"))
+        XCTAssertEqual(ImportPrompt.text(for: s).components(separatedBy: "\n\n").first, "Buttons: 2, Joysticks: 1, Free-look: 1")
     }
 
     func testAPlainKeymapHasNoWarnings() {
         let s = summary(Keymap(elements: [button()]))
         XCTAssertEqual(s.warnings, [])
-        XCTAssertEqual(s.message, "1 buttons.")
-        XCTAssertTrue(summary(Keymap()).message.contains("No elements"))
+        XCTAssertEqual(ImportPrompt.text(for: s), "Buttons: 1")
+        XCTAssertEqual(ImportPrompt.text(for: summary(Keymap())), "No elements.")
     }
 
     func testMacrosAreCalledOutWithTheirSizeBecauseTheyReplayTouches() {
@@ -42,23 +42,25 @@ final class KeymapSummaryTests: XCTestCase {
         XCTAssertEqual(s.macroCount, 2)
         XCTAssertEqual(s.macroSteps, 50)
         XCTAssertEqual(s.macroSeconds, 2.0, accuracy: 1e-9)
-        XCTAssertTrue(s.warnings.contains { $0.contains("2 macros") && $0.contains("50 recorded touches") && $0.contains("replay on your phone") })
+        XCTAssertEqual(s.warnings, [.macros(steps: 50, seconds: 2.0)])
+        XCTAssertTrue(ImportPrompt.text(for: s).contains("50 recorded touches"))
     }
 
     func testAGamePackageWarnsThatTheKeymapSwitchesItselfOn() {
         let s = summary(Keymap(package: "com.tencent.ig", elements: [button()]))
-        XCTAssertTrue(s.warnings.contains { $0.contains("com.tencent.ig") && $0.contains("by itself") })
+        XCTAssertEqual(s.warnings, [.switchesOnItsOwn(package: "com.tencent.ig")])
     }
 
     func testFreeLookWarnsAboutThePointer() {
         let aim = KeymapElement(position: NormalizedPoint(x: 0.7, y: 0.5), action: .aim(toggleKey: 50, sensitivity: 2, radius: 0.1))
-        XCTAssertTrue(summary(Keymap(elements: [aim])).warnings.contains { $0.contains("pointer") })
+        XCTAssertEqual(summary(Keymap(elements: [aim])).warnings, [.freeLook])
     }
 
     func testANameThatIsTakenIsSavedAsACopy() {
         let s = summary(Keymap(), id: "pubg", existing: ["pubg", "pubg-2"])
         XCTAssertEqual(s.savedAs, "pubg-3")
-        XCTAssertTrue(s.warnings.contains { $0.contains("pubg-3") && $0.contains("nothing is replaced") })
+        XCTAssertEqual(s.warnings, [.savedAsCopy("pubg-3")])
+        XCTAssertTrue(ImportPrompt.text(for: s).contains("“pubg-3”"))
         XCTAssertNil(summary(Keymap(), id: "fresh", existing: ["pubg"]).savedAs)
     }
 

@@ -19,7 +19,7 @@ public struct DropSummary: Equatable {
         }
         if files.count > 1 { return DropSummary(action: action, detail: String(localized: "\(files.count) files")) }
         let size = (try? first.resourceValues(forKeys: [.fileSizeKey]).fileSize).flatMap { $0 }
-        let sizeText = size.map { ByteCountFormatter.string(fromByteCount: Int64($0), countStyle: .file) }
+        let sizeText = size.map { ByteText.string(Int64($0)) }
         return DropSummary(action: action, detail: [first.lastPathComponent, sizeText].compactMap { $0 }.joined(separator: " · "))
     }
 }

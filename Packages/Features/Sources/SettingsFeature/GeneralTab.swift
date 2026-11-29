@@ -13,6 +13,23 @@ struct GeneralTab: View {
     @State private var loginError: String?
 
     @State private var chosenLanguage = AppLanguage.chosen()
+    @State private var scrollMode = WorkspaceMode.normal
+
+    private var profile: Binding<ScrollProfile> {
+        switch scrollMode {
+        case .normal: return $model.settings.normalScroll
+        case .developer: return $model.settings.developerScroll
+        case .gaming: return $model.settings.gamingScroll
+        }
+    }
+
+    private static func defaultProfile(for mode: WorkspaceMode) -> ScrollProfile {
+        switch mode {
+        case .normal: return .normal
+        case .developer: return .developer
+        case .gaming: return .gaming
+        }
+    }
 
     private var languageBinding: Binding<String> {
         Binding(get: { chosenLanguage?.code ?? "system" }, set: { code in
@@ -67,11 +84,74 @@ struct GeneralTab: View {
         }
 
         SettingsCard {
+            SettingsRow("Scroll profile", detail: "Each mode keeps its own scroll feel") {
+                Picker("Scroll profile", selection: $scrollMode) {
+                    ForEach(WorkspaceMode.allCases) { Text($0.title).tag($0) }
+                }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .frame(width: 230)
+            }
+            SettingsRow("Scroll speed", detail: "How far the picture moves for each scroll or trackpad swipe") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: profile.speed, in: ScrollProfile.speedRange).frame(width: 150)
+                    Text(verbatim: String(format: "%.1f×", profile.wrappedValue.speed)).monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Scroll acceleration", detail: "A fast swipe goes further than a slow one. 0 keeps the speed the same.") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: profile.acceleration, in: ScrollProfile.accelerationRange).frame(width: 150)
+                    Text(verbatim: String(format: "%.0f%%", profile.wrappedValue.acceleration * 100)).monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Reverse scroll direction") {
+                Toggle("Reverse scroll direction", isOn: profile.reversed).labelsHidden().toggleStyle(.switch)
+            }
+            SettingsRow("Reset scroll profile") {
+                Button("Reset") { profile.wrappedValue = Self.defaultProfile(for: scrollMode) }
+            }
+            SettingsRow("Scrolling while a game keymap is on", detail: "Scrolling can drop stray touches into a game. Zoom turns the wheel or two fingers into a pinch.") {
+                Picker("Scrolling while a game keymap is on", selection: $model.settings.scrollInGames) {
+                    Text("Ignore").tag(GameScroll.ignore)
+                    Text("Scroll as usual").tag(GameScroll.normal)
+                    Text("Zoom").tag(GameScroll.zoom)
+                }
+                .labelsHidden()
+                .frame(width: 150)
+            }
+        }
+
+        SettingsCard {
+            SettingsRow("Tap tolerance", detail: "How far the pointer can wobble during a click before it counts as a drag. Raise it if taps turn into tiny drags.") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: $model.settings.pointer.tapTolerance, in: PointerTuning.tapToleranceRange).frame(width: 150)
+                    Text(verbatim: String(format: "%.0f pt", model.settings.pointer.tapTolerance)).monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Pinch sensitivity", detail: "How much a trackpad pinch zooms the phone") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: $model.settings.pointer.pinchSensitivity, in: PointerTuning.pinchRange).frame(width: 150)
+                    Text(verbatim: String(format: "%.1f×", model.settings.pointer.pinchSensitivity)).monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Mouse wheel speed", detail: "On top of the scroll profile. Trackpads are not affected.") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: $model.settings.pointer.wheelBoost, in: PointerTuning.wheelRange).frame(width: 150)
+                    Text(verbatim: String(format: "%.1f×", model.settings.pointer.wheelBoost)).monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Reset touchpad and mouse") {
+                Button("Reset") { model.settings.pointer = PointerTuning() }
+            }
+        }
+
+        SettingsCard {
             folderRow("Screenshots", path: $model.settings.screenshotFolder, fallback: .picturesDirectory)
             folderRow("Recordings", path: $model.settings.recordingFolder, fallback: .moviesDirectory)
         }
 
         AppearanceCard(appearance: appearance)
+        GamingAppearanceCard(model: model)
     }
 
     private func setLogin(_ on: Bool) {
@@ -136,6 +216,43 @@ struct AppearanceCard: View {
                     }
                     .labelsHidden().frame(width: 120)
                 }
+            }
+        }
+    }
+}
+
+struct GamingAppearanceCard: View {
+    @ObservedObject var model: AppModel
+
+    private static let presets: [(LocalizedStringKey, Double)] = [("Off", 0), ("Faint", 0.25), ("Medium", 0.55), ("Strong", 0.85), ("Solid", 1)]
+
+    private var preset: Binding<Double> {
+        Binding(get: { Self.presets.min { abs($0.1 - model.settings.keyHintsOpacity) < abs($1.1 - model.settings.keyHintsOpacity) }?.1 ?? 0.55 },
+                set: { model.settings.keyHintsOpacity = $0 })
+    }
+
+    var body: some View {
+        SettingsCard("Gaming mode") {
+            SettingsRow("Key labels on the picture", detail: "Shows where each keymap control sits while you play. Off hides them.") {
+                Picker("Key labels on the picture", selection: preset) {
+                    ForEach(Array(Self.presets.enumerated()), id: \.offset) { _, item in Text(item.0).tag(item.1) }
+                }
+                .labelsHidden().frame(width: 140)
+            }
+            SettingsRow("Label opacity", detail: "Also adjustable from the game panel while you play") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: $model.settings.keyHintsOpacity, in: 0...1).frame(width: 150)
+                    Text(verbatim: "\(Int((model.settings.keyHintsOpacity * 100).rounded()))%").monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Game panel opacity", detail: "How see-through the game panel and its small badge are until you point at them") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: $model.settings.gameHudOpacity, in: MirrorSettings.gameHudOpacityRange).frame(width: 150)
+                    Text(verbatim: "\(Int((model.settings.gameHudOpacity * 100).rounded()))%").monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Pause the keymap while the phone's keyboard is open", detail: "Turns the keymap off while the phone shows its on-screen keyboard so you can type, then back on when it closes.") {
+                Toggle("Pause the keymap while the phone's keyboard is open", isOn: $model.settings.pauseKeymapForKeyboard).labelsHidden().toggleStyle(.switch)
             }
         }
     }

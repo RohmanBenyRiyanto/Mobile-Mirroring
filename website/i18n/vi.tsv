@@ -1,0 +1,190 @@
+0	Chuyển đến nội dung
+1	Dùng thử
+2	Tính năng
+3	Cài đặt
+4	Tác giả
+6	Tải về
+7	Android của bạn. <em>Trên Mac của bạn.</em>
+8	Ứng dụng macOS gốc để phản chiếu và điều khiển điện thoại Android, chơi game bằng bàn phím, phát lên OBS và hỗ trợ phát triển.
+9	Tải cho Mac
+10	Cách cài đặt
+11	Ba biểu tượng này cũng có thể chọn trong Cài đặt của ứng dụng.
+12	Từ cáp USB<br>đến phát trực tiếp.
+13	Cắm vào và chọn điện thoại
+14	Bật gỡ lỗi USB, kết nối rồi nhấp <b>Bắt đầu phản chiếu</b>. Không có ứng dụng nào được cài lên điện thoại.
+15	Màn hình hiện trên Mac của bạn
+16	Hình ảnh được giải mã bằng phần cứng và hiển thị ngay khi khung hình đến. Nhấp chuột thành chạm, gõ phím đi thẳng vào điện thoại.
+17	Nhấn <kbd>⇧</kbd><kbd>⌘</kbd><kbd>B</kbd>. Cửa sổ trở thành khung gọn, khóa tỉ lệ, sẵn sàng để OBS ghi hình.
+18	Hoặc gửi thẳng tới OBS
+19	Luồng cục bộ không mã hóa lại, chỉ trên máy tính của bạn (<code>127.0.0.1</code>).
+20	Dùng thử.
+21	Nhấp vào màn hình bên dưới, di chuyển bằng <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> và bắn bằng <kbd>Space</kbd>. Trên màn hình cảm ứng, kéo để di chuyển.
+22	Nhấp để bắt đầu
+23	Đây là mô phỏng trong trình duyệt với nội dung mẫu, không phải ứng dụng thật. Số liệu thống kê lấy từ trình duyệt của bạn.
+24	Ba chế độ.<br>Một cửa sổ.
+25	Chuyển bằng <kbd>⌥</kbd><kbd>⌘</kbd><kbd>1</kbd>, <kbd>2</kbd> hoặc <kbd>3</kbd>. Mỗi chế độ giữ thanh điều khiển riêng.
+26	Cuộn mượt mà
+27	Bàn di chuột và phím mũi tên cuộn như ngón tay, nên bảng tin lướt rất tự nhiên.
+28	Âm thanh trên Mac
+29	Phát âm thanh của điện thoại trên Mac, hoặc dùng micro của điện thoại. Android 11+.
+30	Thả tệp <code>.apk</code> để cài đặt; các tệp khác vào Download. <kbd>⌘</kbd><kbd>V</kbd> dán tệp từ Finder vào ứng dụng trên điện thoại.
+31	Màn hình riêng
+32	Phản chiếu một ứng dụng trên màn hình có kích thước bằng cửa sổ, không có viền đen.
+33	Bản đồ phím cho game
+34	Bàn phím và chuột thành thao tác chạm. Vị trí lưu theo tỉ lệ màn hình nên vừa với mọi điện thoại.
+35	Tự động chuyển
+36	Bản đồ phím tự bật khi game mở và tắt khi bạn thoát.
+37	Nút tay cầm có thể gán cho phím của bản đồ.
+38	Chia sẻ
+39	Xuất tệp <code>.benzkeymap</code>. Khi nhập, bạn xem nội dung trước khi xác nhận.
+40	CPU, bộ nhớ, nhiệt độ pin và khung hình của ứng dụng đang mở.
+41	Trỏ vào một phần tử để xem cấu trúc của nó. Có lưới, tâm ngắm, thước và công cụ chọn màu.
+42	Chế độ tối, hoạt ảnh, vị trí con trỏ, Wi-Fi và dữ liệu, vị trí giả (Android 12+).
+43	Đọc cơ sở dữ liệu của ứng dụng debug, chạy truy vấn chỉ đọc, xuất CSV.
+44	Công cụ cho nhà phát triển.
+45	Theo dõi ứng dụng đang mở, có bộ lọc mức độ và văn bản. Sự cố và ANR được đánh dấu thành khối.
+46	Dòng mẫu.
+47	Mạng chậm
+48	Làm chậm lưu lượng của điện thoại để thử ứng dụng của bạn.
+49	Chọn màu
+50	Di chuyển con trỏ hoặc chạm vào vùng bên dưới.
+51	Sao chép
+52	Xem các cuộc gọi của điện thoại qua proxy trên Mac. Chi tiết HTTP đọc được; với HTTPS chỉ thấy máy chủ, không thấy nội dung.
+53	Quay màn hình &amp; GIF
+54	Bản ghi MP4 lưu video khi nó đến. Biến một đoạn thành GIF. Chụp màn hình bằng <kbd>⌘</kbd><kbd>S</kbd>.
+55	Nhiều điện thoại
+56	Mỗi điện thoại một thẻ, Mini Mirror nhỏ luôn nằm trên cùng, và kết nối không dây qua Wi-Fi.
+57	Xem trước.
+58	Màn hình từ chính ứng dụng, với dữ liệu mẫu. Màn hình điện thoại luôn là ảnh minh họa.
+59	Phím tắt
+60	Chọn một mức chất lượng và bật OBS.
+61	Trình chỉnh sửa bản đồ phím trên game ngang: kéo từng điều khiển rồi chọn phím.
+62	Cài đặt › Phím tắt
+63	Mọi phím tắt trong menu đều có thể đổi.
+64	Sự cố được đánh dấu bằng các khối dễ thấy.
+65	Chọn chất lượng.
+66	Độ phân giải
+67	Trong Nâng cao, bạn có thể lên tới 200 Mbps, 120 fps và 4096 px. Kết quả thực tế tùy điện thoại và kết nối.
+68	Vào OBS trong bốn bước
+69	Bật <b>Gửi hình ảnh tới OBS</b> trước khi bắt đầu.
+70	Bỏ chọn <b>Local File</b>, dán địa chỉ vào <b>Input</b>, đặt <b>Input Format</b> là <code>mpegts</code>.
+71	Đặt <b>Network Buffering</b> là <b>0 MB</b> để độ trễ thấp nhất.
+72	Có thể đổi cổng trong ứng dụng. Cách khác: Chế độ Stream, rồi <i>macOS Screen Capture → Window</i>.
+73	Tất cả từ bàn phím.
+74	Không có kết quả.
+75	Đây là mặc định. Mọi phím tắt trong menu có thể đổi trong Cài đặt.
+76	Tải Benz Mirror<span data-beta-tag hidden> beta</span>.
+77	Đang tìm bản mới nhất…
+78	Mở trang phát hành
+79	Các phiên bản khác
+80	macOS 14 trở lên, trên Mac Apple Silicon (M1 trở lên). Giao diện Liquid Glass đầy đủ cần macOS 26 trở lên.
+81	Điện thoại
+82	Android 5.0 trở lên có bật gỡ lỗi USB. Âm thanh cần Android 11+.
+83	Android platform-tools đã cài trên Mac.
+84	Cách cài đặt.
+85	Benz Mirror <b>chưa được Apple công chứng</b> vì được chia sẻ mà không có tài khoản Apple Developer trả phí. macOS chặn nó lần đầu. Chỉ cho phép nếu bạn tải từ trang này hoặc từ GitHub của Rohman Beny Riyanto.
+86	Đặt lại
+87	A. Cài ứng dụng
+88	macOS 15 đến 27 và mới hơn
+89	Tải tệp DMG
+90	Lấy <code data-file>Benz-Mirror.dmg</code> ở <a href="#download">mục tải về</a>.
+91	Kéo vào Applications
+92	Mở tệp DMG, rồi kéo <b>Benz Mirror</b> vào thư mục <b>Applications</b>.
+93	Mở một lần, rồi đóng cảnh báo
+94	Nhấp đúp vào ứng dụng. Cảnh báo cho biết Apple không thể xác minh nó. Chọn <b>Done</b>, đừng chọn <b>Move to Trash</b>.
+95	Nhấp Open Anyway
+96	Mở <b>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</b>, cuộn tới <b>Bảo mật</b> và nhấp <b>Open Anyway</b>. Xác nhận bằng mật khẩu hoặc Touch ID, rồi <b>Open</b>. Nút này chỉ có trong một lúc (khoảng một giờ) sau bước trước.
+97	Kéo Benz Mirror vào Applications.
+98	Trong Quyền riêng tư &amp; Bảo mật, nhấp Open Anyway.
+99	Xác nhận bằng Open Anyway.
+100	Từ macOS 15 đến bản mới nhất (gồm 26 và 27), nhấp chuột phải rồi Open không còn bỏ qua cảnh báo này. Hãy làm theo các bước ở trên.
+101	Control-nhấp và chọn Open
+102	Trong Applications, Control-nhấp vào <b>Benz Mirror</b> và chọn <b>Open</b>.
+103	Xác nhận Open
+104	Nhấp <b>Open</b> thêm một lần. Sau đó ứng dụng mở bình thường.
+105	B. Cài adb (một lần)
+106	Thủ công
+107	Một lệnh trong Terminal
+108	Chưa có Homebrew? Làm theo <a href="https://brew.sh" rel="noopener">brew.sh</a>.
+109	Tải từ Google
+110	Tải <a href="https://developer.android.com/tools/releases/platform-tools" rel="noopener">SDK Platform-Tools</a> cho Mac và đặt thư mục vào <code>~/Library/Android/sdk/platform-tools</code>. Nếu dùng Android Studio thì thường đã có sẵn. Có thể chọn vị trí khác trong Cài đặt của ứng dụng.
+111	C. Chuẩn bị điện thoại
+112	Mở Tùy chọn nhà phát triển
+113	Trong <b>Cài đặt → Giới thiệu điện thoại</b>, chạm <b>Số bản dựng</b> bảy lần. Tên menu khác nhau tùy hãng.
+114	Bật gỡ lỗi USB
+115	Cắm cáp USB, rồi chọn <b>Cho phép</b> trên thông báo của điện thoại.
+116	Bắt đầu phản chiếu
+117	Mở Benz Mirror, chọn điện thoại và nhấp <b>Bắt đầu phản chiếu</b>. Với không dây, dùng <b>Chuyển sang Wi-Fi</b> hoặc ghép nối (Android 11+).
+118	Nếu có sự cố
+119	“Benz Mirror bị hỏng và không thể mở”
+120	Hãy chắc rằng tệp đến từ nguồn chính thức ở trên (so sánh mã kiểm tra). Sau đó gỡ cờ cách ly trong Terminal:
+121	Cách kiểm tra tệp đã tải
+122	Chạy lệnh này và so sánh kết quả với SHA-256 ở mục tải về (nếu có):
+123	Không có nút Open Anyway
+124	Mở lại ứng dụng cho đến khi cảnh báo xuất hiện, đóng bằng <b>Done</b>, rồi quay ngay lại <b>Quyền riêng tư &amp; Bảo mật</b>. Mac của cơ quan hoặc trường học có thể cấm bước này.
+125	Điện thoại không hiện lên
+126	Dùng cáp dữ liệu, mở khóa điện thoại và chấp nhận thông báo gỡ lỗi USB. Nếu không có, chọn <b>Thu hồi quyền gỡ lỗi USB</b> trong Tùy chọn nhà phát triển rồi kết nối lại.
+127	“Không tìm thấy adb”
+128	Hoàn tất phần B. Nếu adb ở nơi khác, hãy chọn nó trong Cài đặt của ứng dụng.
+129	Xem ghi chú phát hành trên GitHub
+130	Câu hỏi.
+131	Có gì được cài lên điện thoại không?
+132	Không có ứng dụng nào được cài. Benz Mirror đẩy máy chủ scrcpy lên và chạy tạm thời qua adb. Mã kiểm tra của máy chủ được cố định và kiểm tra trước mỗi lần đẩy. Một số tệp phụ nhỏ cũng được đưa vào /data/local/tmp (trình hỗ trợ bộ nhớ tạm và, chỉ khi bạn dùng chế độ xem ứng dụng debug, các tệp profiler của Android Studio).
+133	Dữ liệu của tôi có rời khỏi máy tính không?
+134	Kết nối với điện thoại và luồng OBS chỉ lắng nghe trên <code>127.0.0.1</code>. Bộ nhớ tạm không bao giờ tự đồng bộ, chỉ khi bạn yêu cầu.
+135	Vì sao macOS hiện cảnh báo?
+136	Ứng dụng được ký ad-hoc thay vì bằng Developer ID và chưa được công chứng. Nghĩa là Apple chưa kiểm tra nó.
+137	Sau khi cập nhật có phải cho phép lại không?
+138	Có thể. macOS kiểm tra lại phiên bản mới tải, nên hãy lặp lại bước Open Anyway.
+139	USB hay Wi-Fi?
+140	USB cho các mức cao. Wi-Fi đủ cho Cân bằng và Chất lượng cao. Mac và điện thoại phải cùng mạng.
+141	Có những ngôn ngữ nào?
+142	Có 13: tiếng Anh, Indonesia, Tây Ban Nha, Pháp, Đức, Bồ Đào Nha (Brazil), Trung giản thể, Nhật, Hàn, Nga, Thổ Nhĩ Kỳ, Ý và Việt. Chọn trong Cài đặt › Chung; phần chưa dịch hiển thị bằng tiếng Anh.
+143	Tạo bởi
+144	Nhà thiết kế và phát triển Benz Mirror.
+145	Mã nguồn
+146	Báo lỗi
+147	Thành phần bên thứ ba: máy chủ <a href="https://github.com/Genymobile/scrcpy" rel="noopener">scrcpy</a> của Genymobile, giấy phép Apache 2.0.
+148	Mac và macOS là nhãn hiệu của Apple Inc. Android là nhãn hiệu của Google LLC. Benz Mirror không liên kết với bên nào.
+149	Lên đầu trang
+150	Đổi ngôn ngữ
+151	Chuyển giữa giao diện sáng và tối
+152	Menu
+153	Màu biểu tượng
+154	Mô phỏng màn hình điện thoại. Dùng WASD và Space.
+155	Thanh điều khiển
+156	Mức nhật ký
+157	Cấu hình mạng
+158	Sao chép mã màu
+159	Mức chất lượng
+160	Tìm phím tắt, ví dụ: chụp màn hình
+161	Tìm phím tắt
+162	Benz Mirror: phản chiếu và điều khiển Android từ Mac
+163	Đã sao chép
+164	Sao chép thất bại
+165	Điểm 
+166	mô phỏng trong trình duyệt
+167	Trong ứng dụng: lưu tại ~/Pictures/Benz Mirror
+168	Trong ứng dụng: lưu tại ~/Movies/Benz Mirror
+169	Chế độ Stream: nhấn lại cùng nút để thoát
+170	Không có dòng nào khớp.
+171	Đánh dấu hoàn thành: 
+172	Đã xong mọi bước
+173	bước
+174	Bạn đã là nhà phát triển ✓
+175	Luyện tập: Số bản dựng
+177	Tệp trong kho mã
+178	Đây là bản beta. Chủ yếu mới thử trên một điện thoại, nên một số phần có thể còn thô.
+179	Tải 
+180	Sau khi tải, làm theo các bước cài đặt
+181	Chưa có bản tải
+182	Chưa có DMG nào được phát hành. Hãy theo dõi trang phát hành, hoặc tự biên dịch từ mã nguồn bằng Xcode (hướng dẫn ở docs/developers).
+183	Trang phát hành
+184	Hướng dẫn biên dịch
+185	Hiện không tải được chi tiết bản phát hành (mạng hoặc giới hạn của GitHub). Hãy tải thẳng từ GitHub.
+186	Tải bản beta
+187	Xem các bản phát hành
+188	Phiên bản 
+189	phiên bản
+190	Tiếp
+191	Chưa phát hành

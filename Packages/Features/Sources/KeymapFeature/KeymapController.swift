@@ -10,8 +10,17 @@ public final class KeymapController: ObservableObject {
     @Published public private(set) var profile: ProfileSummary?
     @Published public private(set) var isAiming = false
     @Published public var isEditing = false {
-        didSet { if isEditing { isEnabled = false } }
+        didSet {
+            if isEditing, !oldValue {
+                wasEnabledBeforeEditing = isEnabled
+                isEnabled = false
+            } else if !isEditing, oldValue {
+                if wasEnabledBeforeEditing, hasKeymap { isEnabled = true }
+                wasEnabledBeforeEditing = false
+            }
+        }
     }
+    private var wasEnabledBeforeEditing = false
     @Published public var isEnabled = false {
         didSet { if !isEnabled { releaseAll() } }
     }
@@ -34,6 +43,7 @@ public final class KeymapController: ObservableObject {
     }
 
     public var hasKeymap: Bool { engine != nil }
+    public var loadedKeymap: Keymap? { keymap }
 
     public func load(_ keymap: Keymap, profile: ProfileSummary?) {
         releaseAll()

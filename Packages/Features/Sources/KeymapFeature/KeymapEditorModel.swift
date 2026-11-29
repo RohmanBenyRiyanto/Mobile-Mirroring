@@ -172,6 +172,15 @@ public final class KeymapEditorModel: ObservableObject {
         keymap.gamepad = bindings.isEmpty ? nil : bindings
     }
 
+    public var scroll: KeymapScroll? { keymap.scroll }
+
+    public func setScroll(_ scroll: KeymapScroll?) {
+        guard scroll != keymap.scroll else { return }
+        checkpoint()
+        keymap.scroll = scroll
+        isDirty = true
+    }
+
     public func gamepadKey(for input: GamepadInput) -> UInt16? { keymap.key(for: input) }
 
     public var usableKeys: [(key: UInt16, label: String)] {

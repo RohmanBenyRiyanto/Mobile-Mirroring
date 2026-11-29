@@ -21,6 +21,7 @@ public final class DeviceSession: ObservableObject {
     @Published public private(set) var state = State.connecting
     @Published public private(set) var deviceName = ""
     @Published public private(set) var videoSize = CGSize(width: 9, height: 16)
+    public var wantsStats = false
     @Published public private(set) var stats = StreamStatistics.Snapshot()
     @Published public private(set) var streamViewerCount = 0
     @Published public private(set) var deviceInfo: DeviceInfo?
@@ -60,6 +61,13 @@ public final class DeviceSession: ObservableObject {
     private var inspectorObserver: AnyCancellable?
     private var designObserver: AnyCancellable?
     private var autoEnabledKeymap = false
+    private var keyboardTask: Task<Void, Never>?
+    private var enabledObserver: AnyCancellable?
+    private var pausedForKeyboard = false
+    private var changingKeymapForKeyboard = false
+    public var pausesKeymapForKeyboard = true {
+        didSet { if pausesKeymapForKeyboard != oldValue { refreshKeyboardWatch(enabled: keymap.isEnabled) } }
+    }
     public private(set) var hasEnded = false
 
     public init(adb: ADB, serial: String, settings: MirrorSettings, cursorCapture: CursorCapturing, mode: WorkspaceMode = .normal) {
@@ -79,6 +87,7 @@ public final class DeviceSession: ObservableObject {
             Task { @MainActor in self?.handle(event) }
         }
         keymapObserver = keymap.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
+        enabledObserver = keymap.$isEnabled.removeDuplicates().sink { [weak self] on in self?.keymapEnabledChanged(on) }
         inspectorObserver = inspector.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
         designObserver = design.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
         foregroundObserver = foreground.$current.removeDuplicates().sink { [weak self] app in self?.foregroundChanged(app) }
@@ -151,6 +160,57 @@ public final class DeviceSession: ObservableObject {
         }
     }
 
+    private func keymapEnabledChanged(_ on: Bool) {
+        guard !changingKeymapForKeyboard else { return }
+        pausedForKeyboard = false
+        refreshKeyboardWatch(enabled: on)
+    }
+
+    private func refreshKeyboardWatch(enabled: Bool) {
+        let needed = pausesKeymapForKeyboard && !hasEnded && (enabled || pausedForKeyboard)
+        if needed {
+            guard keyboardTask == nil else { return }
+            keyboardTask = Task { [weak self] in await self?.watchKeyboard() }
+        } else {
+            keyboardTask?.cancel()
+            keyboardTask = nil
+        }
+    }
+
+    private func watchKeyboard() async {
+        let adb = self.adb, serial = self.serial
+        var unreadable = 0
+        while !Task.isCancelled {
+            let output = await Task.detached { try? adb.run(["-s", serial, "shell", KeyboardProbe.command], timeout: 3) }.value
+            if Task.isCancelled { return }
+            if let output, let shown = KeyboardProbe.isShown(String(decoding: output, as: UTF8.self)) {
+                unreadable = 0
+                keyboardChanged(shown)
+            } else {
+                unreadable += 1
+                if unreadable >= 5 { keyboardTask = nil; return }
+            }
+            try? await Task.sleep(for: .seconds(1))
+        }
+    }
+
+    private func keyboardChanged(_ shown: Bool) {
+        if shown, keymap.isEnabled, !keymap.isEditing {
+            pausedForKeyboard = true
+            changingKeymapForKeyboard = true
+            keymap.isEnabled = false
+            changingKeymapForKeyboard = false
+            onNotice?(String(localized: "Keymap paused while the phone's keyboard is open"))
+        } else if !shown, pausedForKeyboard {
+            pausedForKeyboard = false
+            guard keymap.hasKeymap, !keymap.isEditing else { return }
+            changingKeymapForKeyboard = true
+            keymap.isEnabled = true
+            changingKeymapForKeyboard = false
+            onNotice?(String(localized: "Keymap back on"))
+        }
+    }
+
     private func connectLedger() {
         let serial = self.serial
         developerTools.confirmNetworkOff = { [weak self] in self?.askBeforeNetworkOff() ?? true }
@@ -215,6 +275,7 @@ public final class DeviceSession: ObservableObject {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
                 guard let self else { return }
+                guard wantsStats else { continue }
                 stats = scrcpy.statistics.snapshot()
                 streamViewerCount = scrcpy.streamViewerCount
             }
@@ -228,6 +289,8 @@ public final class DeviceSession: ObservableObject {
         inspector.setOn(false)
         design.reset()
         statsTask?.cancel()
+        keyboardTask?.cancel()
+        keyboardTask = nil
         performance.stop()
         developerTools.restoreOnEnd()
         traffic.stopEverything()
@@ -245,8 +308,8 @@ public final class DeviceSession: ObservableObject {
 
     public func startPerformanceMonitoring() {
         let adb = self.adb, serial = self.serial
-        performance.start(package: { [weak self] in self?.foreground.current?.package },
-                          fetch: { try String(decoding: adb.run(["-s", serial, "shell", PerformanceProbe.command(package: $0)], timeout: 5), as: UTF8.self) })
+        performance.configure(package: { [weak self] in self?.foreground.current?.package },
+                          fetch: { name, surface in try String(decoding: adb.run(["-s", serial, "shell", PerformanceProbe.command(package: name, includeSurface: surface)], timeout: 5), as: UTF8.self) })
     }
 
     public func setMode(_ mode: WorkspaceMode) { modeState = modeState.chosen(mode) }

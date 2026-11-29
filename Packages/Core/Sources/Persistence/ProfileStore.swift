@@ -147,6 +147,15 @@ public final class ProfileStore<Payload: Codable & Equatable> {
         try files.removeItem(at: url)
     }
 
+    @discardableResult
+    public func moveToTrash(id: String) throws -> URL? {
+        let url = try fileURL(for: id)
+        guard files.fileExists(atPath: url.path) else { throw ProfileError.notFound(id) }
+        var trashed: NSURL?
+        try files.trashItem(at: url, resultingItemURL: &trashed)
+        return trashed as URL?
+    }
+
     // MARK: Sharing
 
     public func exportData(id: String) throws -> Data {

@@ -9,6 +9,18 @@ The website reads this file. One section per version, newest first:
 The number must match the release tag without "v" (tag v0.2.0 -> 0.2.0). Add the date when you release.
 -->
 
+## [0.1.0-beta.2] - 2026-11-30
+
+- Gaming mode: Armoury-style HUD with real frame rate, CPU temperature and per-game memory, opacity setting, and a keymap that pauses while the phone keyboard is open.
+- Delete a keymap profile (it goes to the Trash).
+- Scrolling: separate profiles for Normal, Developer and Gaming with speed, acceleration and reverse, custom scrolling per game, and a swipe on the trackpad now flips a whole page (for example in TikTok).
+- Touchpad and mouse tuning: tap tolerance, pinch sensitivity and mouse wheel speed.
+- Database: a code-style query editor with highlighting, autocomplete and Run Selected.
+- Inspector: hints when a WebView or a self-drawn screen cannot be read.
+- Quick Toggles ask before turning off the last phone connection only.
+- Indonesian text rewritten to sound natural.
+- Benz Dev Lab, a test app for Developer mode, in Tools/DevLab.
+
 ## [0.1.0-beta.1] - 2026-11-28
 
 First beta. Tried so far on one phone (Samsung Galaxy S23, Android 17); expect rough edges.

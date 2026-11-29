@@ -1,0 +1,190 @@
+0	Saltar al contenido
+1	Pruébalo
+2	Funciones
+3	Instalar
+4	Creador
+6	Descargar
+7	Tu Android. <em>En tu Mac.</em>
+8	Una app nativa de macOS para duplicar y controlar un teléfono Android, jugar con el teclado, transmitir a OBS y ayudar en el desarrollo.
+9	Descargar para Mac
+10	Cómo instalar
+11	Los mismos tres iconos se pueden elegir en los Ajustes de la app.
+12	Del cable USB<br>a la transmisión en vivo.
+13	Conecta y elige un teléfono
+14	Activa la depuración USB, conecta y pulsa <b>Iniciar duplicado</b>. No se instala ninguna app en el teléfono.
+15	La pantalla aparece en tu Mac
+16	La imagen se decodifica por hardware y se muestra al llegar cada fotograma. Los clics son toques y lo que escribes va al teléfono.
+17	Pulsa <kbd>⇧</kbd><kbd>⌘</kbd><kbd>B</kbd>. La ventana pasa a ser un marco limpio de proporción fija, lista para capturar con OBS.
+18	O envíalo directo a OBS
+19	Una transmisión local sin recodificar, solo en tu propio ordenador (<code>127.0.0.1</code>).
+20	Pruébalo.
+21	Haz clic en la pantalla de abajo, muévete con <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> y dispara con <kbd>Espacio</kbd>. En pantallas táctiles, arrastra para moverte.
+22	Clic para empezar
+23	Es una simulación en el navegador con contenido de ejemplo, no la app. Las estadísticas vienen de tu navegador.
+24	Tres modos.<br>Una ventana.
+25	Cambia con <kbd>⌥</kbd><kbd>⌘</kbd><kbd>1</kbd>, <kbd>2</kbd> o <kbd>3</kbd>. Cada modo conserva su propia barra de control.
+26	Desplazamiento fluido
+27	El trackpad y las flechas se desplazan como un dedo, así los feeds se deslizan con naturalidad.
+28	Sonido en tu Mac
+29	Reproduce el audio del teléfono en el Mac o usa el micrófono del teléfono. Android 11+.
+30	Suelta un <code>.apk</code> para instalarlo; otros archivos van a Descargas. <kbd>⌘</kbd><kbd>V</kbd> pega archivos del Finder en las apps del teléfono.
+31	Pantalla independiente
+32	Duplica una app en una pantalla del tamaño de la ventana, sin barras negras.
+33	Mapas de teclas para juegos
+34	El teclado y el ratón se convierten en toques. Las posiciones se guardan como fracciones de la pantalla, así que sirven en cualquier teléfono.
+35	Cambio automático
+36	Un mapa se activa al abrir su juego y se desactiva al salir.
+37	Los botones del mando se pueden asignar a teclas del mapa.
+38	Compartir
+39	Exporta un archivo <code>.benzkeymap</code>. Al importar, ves su contenido antes de confirmar.
+40	CPU, memoria, temperatura de la batería y fotogramas de la app en primer plano.
+41	Señala un elemento para ver su jerarquía. Incluye cuadrícula, mira, regla y selector de color.
+42	Modo oscuro, animaciones, ubicación del puntero, Wi-Fi y datos, ubicación simulada (Android 12+).
+43	Lee las bases de datos de una app de depuración, ejecuta consultas de solo lectura y exporta CSV.
+44	Herramientas para desarrolladores.
+45	Sigue la app en primer plano, con filtros de nivel y de texto. Los fallos y los ANR se resaltan como bloques.
+46	Líneas de ejemplo.
+47	Red lenta
+48	Ralentiza el tráfico del teléfono para probar tu app.
+49	Selector de color
+50	Mueve el puntero o toca el área de abajo.
+51	Copiar
+52	Mira las llamadas del teléfono a través de un proxy en el Mac. Los detalles HTTP son legibles; en HTTPS solo el host, nunca el contenido.
+53	Grabar y GIF
+54	La grabación MP4 guarda el vídeo según llega. Convierte una parte en GIF. Captura con <kbd>⌘</kbd><kbd>S</kbd>.
+55	Varios teléfonos
+56	Una pestaña por teléfono, un pequeño Mini Mirror siempre visible y conexión inalámbrica por Wi-Fi.
+57	Vista previa.
+58	Pantallas de la propia app, con datos de ejemplo. Las pantallas del teléfono son siempre imágenes de relleno.
+59	Atajos
+60	Elige un ajuste de calidad y activa OBS.
+61	El editor de mapas en un juego horizontal: arrastra cada control y elige su tecla.
+62	Ajustes › Atajos
+63	Se puede cambiar cualquier atajo del menú.
+64	Los fallos se marcan como bloques fáciles de ver.
+65	Elige tu calidad.
+66	Resolución
+67	En Avanzado puedes llegar a 200 Mbps, 120 fps y 4096 px. El resultado real depende del teléfono y de la conexión.
+68	A OBS en cuatro pasos
+69	Activa <b>Enviar imagen a OBS</b> antes de empezar.
+70	Desmarca <b>Local File</b>, pega la dirección en <b>Input</b> y pon <b>Input Format</b> en <code>mpegts</code>.
+71	Pon <b>Network Buffering</b> en <b>0 MB</b> para el menor retraso.
+72	El puerto se puede cambiar en la app. Alternativa: Modo Stream y luego <i>macOS Screen Capture → Window</i>.
+73	Todo desde el teclado.
+74	Nada coincide.
+75	Son los valores por defecto. Cualquier atajo del menú se puede cambiar en Ajustes.
+76	Descargar Benz Mirror<span data-beta-tag hidden> beta</span>.
+77	Buscando la última versión…
+78	Abrir la página de versiones
+79	Otras versiones
+80	macOS 14 o posterior, en un Mac con Apple Silicon (M1 o posterior). El aspecto Liquid Glass completo requiere macOS 26 o posterior.
+81	Teléfono
+82	Android 5.0 o posterior con depuración USB. El audio requiere Android 11+.
+83	Android platform-tools instalado en el Mac.
+84	Cómo instalar.
+85	Benz Mirror <b>no está notarizada por Apple</b> porque se comparte sin una cuenta de pago de Apple Developer. macOS la bloquea la primera vez. Permítela solo si la descargaste de esta página o del GitHub de Rohman Beny Riyanto.
+86	Restablecer
+87	A. Instala la app
+88	macOS 15 hasta 27 y posteriores
+89	Descarga el DMG
+90	Obtén <code data-file>Benz-Mirror.dmg</code> en la <a href="#download">sección de descarga</a>.
+91	Arrastra a Aplicaciones
+92	Abre el DMG y arrastra <b>Benz Mirror</b> a la carpeta <b>Aplicaciones</b>.
+93	Ábrela una vez y cierra el aviso
+94	Haz doble clic en la app. Un aviso dice que Apple no pudo verificarla. Elige <b>Done</b>, no <b>Move to Trash</b>.
+95	Pulsa Open Anyway
+96	Abre <b>Ajustes del Sistema → Privacidad y seguridad</b>, baja hasta <b>Seguridad</b> y pulsa <b>Open Anyway</b>. Confirma con tu contraseña o Touch ID y luego <b>Open</b>. El botón solo aparece un rato (una hora aprox.) tras el paso anterior.
+97	Arrastra Benz Mirror a Aplicaciones.
+98	En Privacidad y seguridad, pulsa Open Anyway.
+99	Confirma con Open Anyway.
+100	En macOS 15 hasta la más reciente (incluidas 26 y 27), clic derecho y Open ya no omite este aviso. Sigue los pasos de arriba.
+101	Control-clic y elige Abrir
+102	En Aplicaciones, haz Control-clic en <b>Benz Mirror</b> y elige <b>Abrir</b>.
+103	Confirma Abrir
+104	Pulsa <b>Abrir</b> una vez más. Después la app se abre con normalidad.
+105	B. Instala adb (una sola vez)
+106	Manual
+107	Un comando en Terminal
+108	¿Aún no tienes Homebrew? Sigue <a href="https://brew.sh" rel="noopener">brew.sh</a>.
+109	Descargar de Google
+110	Descarga <a href="https://developer.android.com/tools/releases/platform-tools" rel="noopener">SDK Platform-Tools</a> para Mac y coloca la carpeta en <code>~/Library/Android/sdk/platform-tools</code>. Si usas Android Studio, normalmente ya está ahí. Puedes elegir otra ubicación en los Ajustes de la app.
+111	C. Prepara el teléfono
+112	Abre las opciones de desarrollador
+113	En <b>Ajustes → Acerca del teléfono</b>, toca siete veces <b>Número de compilación</b>. Los nombres de los menús varían según la marca.
+114	Activa la depuración USB
+115	Conecta el cable USB y elige <b>Permitir</b> en el aviso del teléfono.
+116	Empieza a duplicar
+117	Abre Benz Mirror, elige el teléfono y pulsa <b>Iniciar duplicado</b>. Para inalámbrico, usa <b>Cambiar a Wi-Fi</b> o el emparejamiento (Android 11+).
+118	Si algo sale mal
+119	«Benz Mirror está dañada y no se puede abrir»
+120	Comprueba que el archivo viene de la fuente oficial de arriba (compara la suma de verificación). Luego quita la marca de cuarentena en Terminal:
+121	Cómo comprobar el archivo descargado
+122	Ejecuta esto y compara el resultado con el SHA-256 de la sección de descarga (si se muestra):
+123	No hay botón Open Anyway
+124	Abre la app de nuevo hasta que aparezca el aviso, ciérralo con <b>Done</b> y vuelve enseguida a <b>Privacidad y seguridad</b>. Un Mac de trabajo o escuela puede prohibir este paso.
+125	El teléfono no aparece
+126	Usa un cable de datos, desbloquea el teléfono y acepta el aviso de depuración USB. Si no aparece, elige <b>Revocar autorizaciones de depuración USB</b> en las opciones de desarrollador y vuelve a conectar.
+127	«No se encontró adb»
+128	Completa la parte B. Si adb está en otro sitio, elígelo en los Ajustes de la app.
+129	Ver las notas de la versión en GitHub
+130	Preguntas.
+131	¿Se instala algo en el teléfono?
+132	No se instala ninguna app. Benz Mirror envía el servidor scrcpy y lo ejecuta temporalmente con adb. La suma de verificación del servidor está fijada y se comprueba antes de cada envío. También se copian pequeños archivos auxiliares a /data/local/tmp (un asistente del portapapeles y, solo si usas la vista de app de depuración, archivos del profiler de Android Studio).
+133	¿Salen mis datos de mi ordenador?
+134	El enlace con el teléfono y la transmisión a OBS escuchan solo en <code>127.0.0.1</code>. El portapapeles nunca se sincroniza solo, únicamente cuando lo pides.
+135	¿Por qué macOS muestra un aviso?
+136	La app está firmada ad-hoc en lugar de con un Developer ID y no está notarizada. Eso significa que Apple no la ha revisado.
+137	¿Debo permitirla de nuevo tras una actualización?
+138	Probablemente. macOS vuelve a comprobar una versión recién descargada, así que repite el paso Open Anyway.
+139	¿USB o Wi-Fi?
+140	USB para los ajustes altos. Wi-Fi sirve para Equilibrado y Alta calidad. El Mac y el teléfono deben compartir red.
+141	¿Qué idiomas hay?
+142	Hay 13: inglés, indonesio, español, francés, alemán, portugués (Brasil), chino simplificado, japonés, coreano, ruso, turco, italiano y vietnamita. Elige uno en Ajustes › General; lo que no esté traducido se muestra en inglés.
+143	Creado por
+144	Diseñador y desarrollador de Benz Mirror.
+145	Código fuente
+146	Informar de un problema
+147	Componente de terceros: el servidor <a href="https://github.com/Genymobile/scrcpy" rel="noopener">scrcpy</a> de Genymobile, licencia Apache 2.0.
+148	Mac y macOS son marcas de Apple Inc. Android es una marca de Google LLC. Benz Mirror no está afiliada a ninguna de las dos.
+149	Volver arriba
+150	Cambiar de idioma
+151	Cambiar entre tema claro y oscuro
+152	Menú
+153	Color del icono
+154	Simulación de la pantalla del teléfono. Usa WASD y Espacio.
+155	Barra de control
+156	Nivel de registro
+157	Perfil de red
+158	Copiar código de color
+159	Ajuste de calidad
+160	Buscar atajos, p. ej. captura
+161	Buscar atajos
+162	Benz Mirror: duplica y controla Android desde tu Mac
+163	Copiado
+164	No se pudo copiar
+165	Puntos 
+166	simulación en el navegador
+167	En la app: se guarda en ~/Pictures/Benz Mirror
+168	En la app: se guarda en ~/Movies/Benz Mirror
+169	Modo Stream: pulsa el mismo botón para salir
+170	Sin líneas coincidentes.
+171	Marcar como hecho: 
+172	Todos los pasos hechos
+173	pasos
+174	Ya eres desarrollador ✓
+175	Práctica: Número de compilación
+177	Archivo en el repositorio
+178	Esto es una beta. Se ha probado sobre todo en un teléfono, así que algunas partes pueden estar sin pulir.
+179	Descargar 
+180	Tras descargar, sigue los pasos de instalación
+181	Aún no hay descarga
+182	Todavía no se ha publicado ningún DMG. Vigila la página de versiones o compílalo tú mismo desde el código con Xcode (la guía está en docs/developers).
+183	Página de versiones
+184	Guía de compilación
+185	No se pueden cargar los detalles de la versión ahora (red o límite de GitHub). Descarga directamente desde GitHub.
+186	Descargar beta
+187	Ver versiones
+188	Versión 
+189	versión
+190	Siguiente
+191	Aún no publicada
