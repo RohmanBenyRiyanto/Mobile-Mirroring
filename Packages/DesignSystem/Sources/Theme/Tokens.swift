@@ -108,7 +108,7 @@ public enum Theme {
 
     public enum Size {
         public static let connectWindow = CGSize(width: 760, height: 512)
-        public static let connectMinimum = CGSize(width: 360, height: 480)
+        public static let connectMinimum = CGSize(width: 640, height: 480)
         public static let sidebar: CGFloat = 208
         public static let rail: CGFloat = 52
         public static let railButton = CGSize(width: 40, height: 36)

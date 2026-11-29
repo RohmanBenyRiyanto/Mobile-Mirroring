@@ -69,21 +69,7 @@ private struct ElementMarker: View {
         }
     }
 
-    private var summary: (key: String, caption: String, symbol: String) {
-        func caption(_ fallback: String) -> String { element.label.isEmpty ? fallback : element.label }
-        switch element.action {
-        case let .button(key, mode):
-            let kind = mode == .tap ? "Tap" : mode == .hold ? "Hold" : "Toggle"
-            return (KeyNames.name(for: key), caption(kind), "hand.tap")
-        case let .joystick(up, left, down, right, _, _): return ([up, left, down, right].map(KeyNames.name).joined(), caption("Joystick"), "gamecontroller")
-        case let .aim(key, _, _): return (KeyNames.name(for: key), caption("Aim"), "scope")
-        case let .mouseButton(button, _): return (["L", "R", "M", "4", "5"][min(button, 4)], caption("Click"), "computermouse")
-        case let .skillShot(key, _, _, _, _): return (KeyNames.name(for: key), caption("Skill shot"), "target")
-        case let .turbo(key, rate): return (KeyNames.name(for: key), caption("Rapid") + " ×\(Int(rate))/s", "bolt")
-        case let .swipe(key, _, _): return (KeyNames.name(for: key), caption("Swipe"), "arrow.up.forward")
-        case let .macro(key, steps, _, _): return (KeyNames.name(for: key), caption("Macro") + " ×\(steps.count)", "play.circle")
-        }
-    }
+    private var summary: (key: String, caption: String, symbol: String) { ElementSummary.of(element) }
 
     private var drag: some Gesture {
         DragGesture(minimumDistance: 0, coordinateSpace: .named(space))
@@ -102,7 +88,57 @@ private struct ElementMarker: View {
     }
 }
 
-private struct KeyCapMarker: View {
+
+enum ElementSummary {
+    static func of(_ element: KeymapElement) -> (key: String, caption: String, symbol: String) {
+        func caption(_ fallback: String) -> String { element.label.isEmpty ? fallback : element.label }
+        switch element.action {
+        case let .button(key, mode):
+            let kind = mode == .tap ? "Tap" : mode == .hold ? "Hold" : "Toggle"
+            return (KeyNames.name(for: key), caption(kind), "hand.tap")
+        case let .joystick(up, left, down, right, _, _): return ([up, left, down, right].map(KeyNames.name).joined(), caption("Joystick"), "gamecontroller")
+        case let .aim(key, _, _): return (KeyNames.name(for: key), caption("Aim"), "scope")
+        case let .mouseButton(button, _): return (["L", "R", "M", "4", "5"][min(button, 4)], caption("Click"), "computermouse")
+        case let .skillShot(key, _, _, _, _): return (KeyNames.name(for: key), caption("Skill shot"), "target")
+        case let .turbo(key, rate): return (KeyNames.name(for: key), caption("Rapid") + " ×\(Int(rate))/s", "bolt")
+        case let .swipe(key, _, _): return (KeyNames.name(for: key), caption("Swipe"), "arrow.up.forward")
+        case let .macro(key, steps, _, _): return (KeyNames.name(for: key), caption("Macro") + " ×\(steps.count)", "play.circle")
+        }
+    }
+}
+
+public struct KeymapPlayOverlay: View {
+    @ObservedObject public var keymap: KeymapController
+    public let videoSize: CGSize
+    public let opacity: Double
+
+    public init(keymap: KeymapController, videoSize: CGSize, opacity: Double) {
+        self.keymap = keymap
+        self.videoSize = videoSize
+        self.opacity = opacity
+    }
+
+    public var body: some View {
+        GeometryReader { geometry in
+            if keymap.isEnabled, opacity > 0, let loaded = keymap.loadedKeymap {
+                let mapper = CoordinateMapper(viewSize: geometry.size, frameSize: videoSize)
+                ZStack {
+                    ForEach(loaded.elements) { element in
+                        let summary = ElementSummary.of(element)
+                        KeyCapMarker(key: summary.key, caption: summary.caption, symbol: summary.symbol, isSelected: false)
+                            .position(mapper.viewPoint(forRatio: element.position.cgPoint))
+                    }
+                }
+                .opacity(opacity)
+                .clipped()
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+struct KeyCapMarker: View {
     let key: String
     let caption: String
     let symbol: String

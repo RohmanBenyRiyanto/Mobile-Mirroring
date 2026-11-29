@@ -77,6 +77,30 @@ final class ProfileStoreTests: XCTestCase {
         XCTAssertThrowsError(try store.delete(id: "com.tencent.ig"))
     }
 
+    func testMovingToTheTrashRemovesTheProfileAndKeepsTheFileRecoverable() throws {
+        let store = try makeStore()
+        _ = try store.save(profile())
+        let trashed = try XCTUnwrap(try store.moveToTrash(id: "com.tencent.ig"))
+        defer { try? FileManager.default.removeItem(at: trashed) }
+        XCTAssertFalse(store.contains(id: "com.tencent.ig"))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: trashed.path))
+        XCTAssertTrue(try String(contentsOf: trashed, encoding: .utf8).contains("PUBG Mobile"))
+    }
+
+    func testMovingAMissingProfileToTheTrashFails() throws {
+        let store = try makeStore()
+        XCTAssertThrowsError(try store.moveToTrash(id: "nothing.here")) { XCTAssertEqual($0 as? ProfileError, .notFound("nothing.here")) }
+    }
+
+    func testMovingOneProfileToTheTrashLeavesTheOthers() throws {
+        let store = try makeStore()
+        _ = try store.save(profile("a.b", name: "A"))
+        _ = try store.save(profile("c.d", name: "C"))
+        let trashed = try XCTUnwrap(try store.moveToTrash(id: "a.b"))
+        defer { try? FileManager.default.removeItem(at: trashed) }
+        XCTAssertEqual(store.list().map(\.id), ["c.d"])
+    }
+
     func testNamesAreCleaned() throws {
         let saved = try makeStore().save(profile(name: "  Evil\u{1B}[31m\nName  "))
         XCTAssertEqual(saved.name, "Evil[31mName")

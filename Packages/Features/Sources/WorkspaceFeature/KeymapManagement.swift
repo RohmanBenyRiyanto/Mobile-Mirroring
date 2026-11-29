@@ -19,11 +19,57 @@ public enum KeymapFile {
 public enum ImportPrompt {
     public static func ask(_ summary: KeymapSummary) -> Bool {
         let alert = NSAlert()
-        alert.messageText = "Import the keymap “\(summary.name)”?"
-        alert.informativeText = summary.message
+        alert.messageText = String(localized: "Import the keymap “\(summary.name)”?")
+        alert.informativeText = text(for: summary)
         alert.alertStyle = summary.warnings.isEmpty ? .informational : .warning
-        alert.addButton(withTitle: "Import")
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: String(localized: "Import"))
+        alert.addButton(withTitle: String(localized: "Cancel"))
+        return alert.runModal() == .alertFirstButtonReturn
+    }
+
+    nonisolated static func text(for summary: KeymapSummary) -> String {
+        let contents = summary.counts.isEmpty
+            ? String(localized: "No elements.")
+            : summary.counts.map { "\(kindName($0.kind)): \($0.count)" }.joined(separator: ", ")
+        return ([contents] + summary.warnings.map { "• " + text(for: $0) }).joined(separator: "\n\n")
+    }
+
+    nonisolated static func kindName(_ kind: String) -> String {
+        switch kind {
+        case "Buttons": return String(localized: "Buttons")
+        case "Joysticks": return String(localized: "Joysticks")
+        case "Free-look": return String(localized: "Free-look")
+        case "Mouse buttons": return String(localized: "Mouse buttons")
+        case "Skill-shots": return String(localized: "Skill-shots")
+        case "Macros": return String(localized: "Macros")
+        default: return kind
+        }
+    }
+
+    nonisolated static func text(for warning: KeymapWarning) -> String {
+        switch warning {
+        case let .macros(steps, seconds):
+            let duration = String(format: "%.1f", seconds)
+            return String(localized: "Macros (\(steps) recorded touches, \(duration) s) replay on your phone when you press their key.")
+        case let .switchesOnItsOwn(package):
+            return String(localized: "It switches on by itself whenever \(package) is open on the phone, and then takes over its keys.")
+        case .freeLook:
+            return String(localized: "Free-look captures and hides your mouse pointer while it is on.")
+        case let .savedAsCopy(name):
+            return String(localized: "You already have a keymap with this name; this one is saved as “\(name)” and nothing is replaced.")
+        }
+    }
+}
+
+enum KeymapDeleteAsk {
+    @MainActor
+    static func ask(_ name: String) -> Bool {
+        let alert = NSAlert()
+        alert.messageText = String(localized: "Delete “\(name)”?")
+        alert.informativeText = String(localized: "It moves to the Trash, so you can put it back from there.")
+        alert.alertStyle = .warning
+        alert.addButton(withTitle: String(localized: "Move to Trash")).hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: "Cancel"))
         return alert.runModal() == .alertFirstButtonReturn
     }
 }
@@ -61,6 +107,20 @@ extension AppModel {
         keymap.isEnabled = enabled
         let keymapName = keymap.profile?.name ?? ""
         notice = enabled ? String(localized: "Keymap on: \(keymapName)") : String(localized: "Keymap off")
+    }
+
+    public func deleteKeymapProfile(id: String) {
+        guard let keymapStore, let summary = keymapProfiles.first(where: { $0.id == id }) else { return }
+        guard confirmDeleteKeymap(summary.name) else { return }
+        if editor?.profileID == id { closeEditor(save: false) }
+        for session in sessions where session.keymap.profile?.id == id { session.keymap.unload() }
+        do {
+            try keymapStore.moveToTrash(id: id)
+            refreshKeymaps()
+            notice = String(localized: "Moved “\(summary.name)” to the Trash")
+        } catch {
+            notice = String(localized: "Could not delete the keymap: \(error.localizedDescription)")
+        }
     }
 
     // MARK: Sharing
@@ -206,6 +266,28 @@ extension AppModel {
         editor = KeymapEditorModel(profile: profile)
     }
 
+    public func startQuickEdit() {
+        guard let active, editor == nil, active.keymap.hasKeymap, active.keymap.isEnabled else { return }
+        startEditingKeymap()
+        isQuickEdit = editor != nil
+    }
+
+    public func finishQuickEdit(save: Bool) {
+        guard isQuickEdit, let editor else { return }
+        if save {
+            guard editor.isDirty else { closeEditor(save: false); return }
+            let name = editor.name
+            let answer = Confirmation.ask(title: String(localized: "Save the new key positions?"),
+                                          message: String(localized: "\(name) is updated and stays on, so you can keep playing."),
+                                          confirm: String(localized: "Save"))
+            guard answer.confirmed else { return }
+            closeEditor(save: true)
+            if self.editor != nil, let message = editorMessage { notice = String(localized: "Could not save the keymap: \(message)") }
+        } else {
+            closeEditor(save: false)
+        }
+    }
+
     @discardableResult
     public func saveEditor() -> Bool {
         guard let editor, let keymapStore else { return false }
@@ -253,6 +335,7 @@ extension AppModel {
             guard answer.confirmed else { return }
         }
         editor = nil
+        isQuickEdit = false
         editorMessage = nil
         active?.keymap.isEditing = false
     }

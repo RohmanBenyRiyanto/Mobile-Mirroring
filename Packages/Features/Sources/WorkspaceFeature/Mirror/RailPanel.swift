@@ -9,6 +9,7 @@ final class RailPanelController: NSObject {
     private var observers: [NSObjectProtocol] = []
     private let tooltips = RailTooltipPresenter()
     private var isHorizontal = false
+    private var hasContent = false
     private static let gap: CGFloat = 12
 
     init(parent: NSWindow, content: AnyView) {
@@ -34,10 +35,10 @@ final class RailPanelController: NSObject {
             })
         }
         observers.append(center.addObserver(forName: NSWindow.didEnterFullScreenNotification, object: parent, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.setVisible(false) }
+            MainActor.assumeIsolated { self?.fullScreenChanged() }
         })
         observers.append(center.addObserver(forName: NSWindow.didExitFullScreenNotification, object: parent, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.setVisible(true) }
+            MainActor.assumeIsolated { self?.fullScreenChanged() }
         })
         observers.append(center.addObserver(forName: NSWindow.didMiniaturizeNotification, object: parent, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.setVisible(false) }
@@ -51,19 +52,85 @@ final class RailPanelController: NSObject {
 
     deinit { observers.forEach(NotificationCenter.default.removeObserver) }
 
-    func setVisible(_ visible: Bool) {
-        if visible, parent?.styleMask.contains(.fullScreen) != true, parent?.isMiniaturized != true {
-            if panel.parent == nil { parent?.addChildWindow(panel, ordered: .above) }
-            panel.orderFront(nil)
-            reposition()
-        } else {
+    private var wantsVisible = true
+    private var isStreamMode = false
+    private var idleTimer: Timer?
+    private var lastActivity = Date()
+    private var overlayShown = true
+    private static let idleSeconds: TimeInterval = 2.5
+    private static let edgeZone: CGFloat = 16
+
+    private var inFullScreen: Bool { parent?.styleMask.contains(.fullScreen) == true }
+
+    func setVisible(_ visible: Bool, isStreamMode: Bool = false) {
+        wantsVisible = visible
+        self.isStreamMode = isStreamMode
+        refresh()
+    }
+
+    private func fullScreenChanged() { refresh() }
+
+    private func refresh() {
+        let show = wantsVisible && parent?.isMiniaturized != true && (!isStreamMode || inFullScreen)
+        guard show else {
+            stopIdleWatch()
+            tooltips.hide()
             parent?.removeChildWindow(panel)
             panel.orderOut(nil)
+            return
+        }
+        if panel.parent == nil { parent?.addChildWindow(panel, ordered: .above) }
+        if !panel.isVisible { panel.orderFront(nil) }
+        reposition()
+        if inFullScreen { startIdleWatch() } else { stopIdleWatch() }
+    }
+
+    private func startIdleWatch() {
+        guard idleTimer == nil else { return }
+        lastActivity = Date()
+        setOverlay(shown: true)
+        let timer = Timer(timeInterval: 0.12, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.idleTick() } }
+        RunLoop.main.add(timer, forMode: .common)
+        idleTimer = timer
+    }
+
+    private func stopIdleWatch() {
+        idleTimer?.invalidate()
+        idleTimer = nil
+        setOverlay(shown: true)
+    }
+
+    private func idleTick() {
+        guard let screen = parent?.screen ?? NSScreen.main else { return }
+        let mouse = NSEvent.mouseLocation
+        let frame = screen.frame
+        let nearEdge = isHorizontal
+            ? (mouse.y < frame.minY + Self.edgeZone && mouse.x > frame.minX && mouse.x < frame.maxX)
+            : (mouse.x > frame.maxX - Self.edgeZone && mouse.y > frame.minY && mouse.y < frame.maxY)
+        let overRail = panel.frame.insetBy(dx: 10, dy: 10).contains(mouse)
+        if nearEdge || (overlayShown && overRail) {
+            lastActivity = Date()
+            if !overlayShown { setOverlay(shown: true) }
+        } else if overlayShown, Date().timeIntervalSince(lastActivity) > Self.idleSeconds {
+            setOverlay(shown: false)
+        }
+    }
+
+    private func setOverlay(shown: Bool) {
+        guard shown != overlayShown || panel.alphaValue != (shown ? 1 : 0) else { return }
+        overlayShown = shown
+        if !shown { tooltips.hide() }
+        panel.ignoresMouseEvents = !shown
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = 0.2
+            panel.animator().alphaValue = shown ? 1 : 0
         }
     }
 
     func update(content: AnyView, isHorizontal: Bool = false) {
+        guard isHorizontal != self.isHorizontal || !hasContent else { return }
         self.isHorizontal = isHorizontal
+        hasContent = true
         hosting.rootView = AnyView(content.environment(\.railTooltip, RailTooltipAction(show: { [weak self] tip, frame in self?.showTooltip(tip, frame) })))
         reposition()
     }
@@ -72,10 +139,11 @@ final class RailPanelController: NSObject {
         guard let content, frame != .zero else { tooltips.hide(); return }
         let panelFrame = panel.frame
         let screenRect = CGRect(x: panelFrame.minX + frame.minX, y: panelFrame.maxY - frame.maxY, width: frame.width, height: frame.height)
-        tooltips.show(content, besideButtonAt: screenRect, below: isHorizontal, parent: parent)
+        tooltips.show(content, besideButtonAt: screenRect, below: isHorizontal && !inFullScreen, above: isHorizontal && inFullScreen, parent: parent)
     }
 
     func detach() {
+        stopIdleWatch()
         tooltips.hide()
         observers.forEach(NotificationCenter.default.removeObserver)
         observers = []
@@ -89,6 +157,15 @@ final class RailPanelController: NSObject {
         let size = hosting.fittingSize
         guard size.width > 0, size.height > 0 else { return }
         let room: CGFloat = 20
+        if inFullScreen {
+            let screen = (parent.screen ?? NSScreen.main)?.frame ?? parent.frame
+            let origin = isHorizontal
+                ? CGPoint(x: screen.midX - size.width / 2, y: screen.minY + 6 - room)
+                : CGPoint(x: screen.maxX - size.width + room - 6, y: screen.midY - size.height / 2)
+            let frame = CGRect(origin: origin, size: size)
+            if panel.frame != frame { panel.setFrame(frame, display: true) }
+            return
+        }
         var origin = CGPoint(x: parent.frame.maxX + Self.gap - room, y: parent.frame.midY - size.height / 2)
         if isHorizontal {
             origin = CGPoint(x: parent.frame.midX - size.width / 2, y: parent.frame.maxY + Self.gap - room)
@@ -102,7 +179,8 @@ final class RailPanelController: NSObject {
             }
             origin.y = min(max(origin.y, visible.minY), visible.maxY - size.height)
         }
-        panel.setFrame(CGRect(origin: origin, size: size), display: true)
+        let frame = CGRect(origin: origin, size: size)
+        if panel.frame != frame { panel.setFrame(frame, display: true) }
     }
 }
 
@@ -112,13 +190,13 @@ final class RailTooltipPresenter {
     private var pending: Task<Void, Never>?
     private var isShowing = false
 
-    func show(_ content: RailTooltipContent, besideButtonAt button: CGRect, below: Bool = false, parent: NSWindow?) {
+    func show(_ content: RailTooltipContent, besideButtonAt button: CGRect, below: Bool = false, above: Bool = false, parent: NSWindow?) {
         pending?.cancel()
         let delay: Duration = isShowing ? .milliseconds(0) : .milliseconds(450)
         pending = Task { [weak self] in
             try? await Task.sleep(for: delay)
             guard !Task.isCancelled, let self else { return }
-            present(content, button: button, below: below, parent: parent)
+            present(content, button: button, below: below, above: above, parent: parent)
         }
     }
 
@@ -129,7 +207,7 @@ final class RailTooltipPresenter {
         panel?.orderOut(nil)
     }
 
-    private func present(_ content: RailTooltipContent, button: CGRect, below: Bool, parent: NSWindow?) {
+    private func present(_ content: RailTooltipContent, button: CGRect, below: Bool, above: Bool, parent: NSWindow?) {
         let hosting = NSHostingView(rootView: RailTooltipBubble(content: content))
         let size = hosting.fittingSize
         let panel = self.panel ?? {
@@ -139,7 +217,7 @@ final class RailTooltipPresenter {
             new.hasShadow = false
             new.ignoresMouseEvents = true
             new.isReleasedWhenClosed = false
-            new.level = .floating
+            new.level = .popUpMenu
             new.collectionBehavior = [.fullScreenAuxiliary, .moveToActiveSpace]
             return new
         }()
@@ -147,6 +225,7 @@ final class RailTooltipPresenter {
         panel.contentView = hosting
         var origin = CGPoint(x: button.minX - size.width - 18, y: button.midY - size.height / 2)
         if below { origin = CGPoint(x: button.midX - size.width / 2, y: button.minY - size.height - 6) }
+        if above { origin = CGPoint(x: button.midX - size.width / 2, y: button.maxY + 6) }
         if let visible = (parent?.screen ?? NSScreen.main)?.visibleFrame {
             origin.x = min(max(origin.x, visible.minX + 8), visible.maxX - size.width - 8)
             if below, origin.y < visible.minY { origin.y = button.maxY + 6 }
@@ -188,6 +267,7 @@ private final class RailPanel: NSPanel {
 
 struct RailPanelAttacher: NSViewRepresentable {
     let isVisible: Bool
+    var isStreamMode = false
     var isHorizontal = false
     let content: AnyView
 
@@ -197,13 +277,13 @@ struct RailPanelAttacher: NSViewRepresentable {
 
     func updateNSView(_ view: NSView, context: Context) {
         let coordinator = context.coordinator
-        DispatchQueue.main.async { [content, isVisible, isHorizontal] in
+        DispatchQueue.main.async { [content, isVisible, isHorizontal, isStreamMode] in
             guard let window = view.window else { return }
             if coordinator.controller == nil {
                 coordinator.controller = RailPanelController(parent: window, content: content)
             }
             coordinator.controller?.update(content: content, isHorizontal: isHorizontal)
-            coordinator.controller?.setVisible(isVisible)
+            coordinator.controller?.setVisible(isVisible, isStreamMode: isStreamMode)
         }
     }
 

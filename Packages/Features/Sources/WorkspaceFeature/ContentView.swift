@@ -15,15 +15,17 @@ public struct ContentView: View {
     @State private var widthWithoutPanels: CGFloat?
     @State private var syncedWindowWidth: CGFloat?
     @State private var syncedPanelWidth: CGFloat = 0
+    @State private var frameBeforePanels: CGRect?
     @State private var host = HostWindow()
 
     private var openPanelWidth: CGFloat {
         (model.showsPerformance ? PerformancePanel.width : 0) + (model.showsQuickToggles ? QuickTogglesPanel.width : 0)
-            + (model.showsInspectorPanel ? InspectorPanel.width : 0) + (model.editor != nil ? KeymapEditorPanel.width : 0)
+            + (model.showsInspectorPanel ? InspectorPanel.width : 0) + (model.editor != nil && !model.isQuickEdit ? KeymapEditorPanel.width : 0)
     }
 
     @MainActor private func syncWindowToPanels() {
-        guard let window = host.window else { return }
+        guard let window = host.window, !window.styleMask.contains(.fullScreen) else { return }
+        if openPanelWidth > 0, widthWithoutPanels == nil { frameBeforePanels = window.frame }
         if let synced = syncedWindowWidth, abs(window.frame.width - synced) > 1, widthWithoutPanels != nil { widthWithoutPanels = max(window.frame.width - syncedPanelWidth, 200) }
         if openPanelWidth > 0, widthWithoutPanels == nil { widthWithoutPanels = window.frame.width }
         let base = widthWithoutPanels ?? window.frame.width
@@ -31,6 +33,10 @@ public struct ContentView: View {
         window.resizeIncrements = NSSize(width: 1, height: 1)
         var frame = window.frame
         frame.size.width = max(base + openPanelWidth, window.minSize.width)
+        if openPanelWidth == 0, let before = frameBeforePanels {
+            if abs(frame.height - before.height) < 2 { frame.origin.x = before.origin.x }
+            frameBeforePanels = nil
+        }
         if let visible = (window.screen ?? NSScreen.main)?.visibleFrame { frame = WindowPlacement.fitted(frame, in: visible) }
         window.setFrame(frame, display: true, animate: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
         syncedWindowWidth = frame.width
@@ -51,8 +57,9 @@ public struct ContentView: View {
         }
         .frame(minWidth: isMirrorWindow ? 200 : Theme.Size.connectMinimum.width,
                minHeight: isMirrorWindow ? 360 : Theme.Size.connectMinimum.height)
+        .ignoresSafeArea(.container, edges: model.isStreamMode && isMirrorWindow ? .top : [])
         .background(WindowStyler(isStreamMode: model.isStreamMode, alwaysOnTop: model.alwaysOnTop, videoSize: model.videoSize,
-                                 locksAspect: isMirrorWindow && model.editor == nil && !model.showsPerformance && !model.showsQuickToggles && !model.showsInspectorPanel,
+                                 locksAspect: isMirrorWindow && (model.editor == nil || model.isQuickEdit) && !model.showsPerformance && !model.showsQuickToggles && !model.showsInspectorPanel,
                                  isMirror: isMirrorWindow, isFlexible: model.active?.usesVirtualDisplay == true, host: host, panelWidth: openPanelWidth))
         .overlay(alignment: .bottom) { NoticeToast().animated(value: model.notice) }
         .animated(value: isMirrorWindow)
@@ -80,6 +87,9 @@ private struct MirrorScreen: View {
     let design: DesignModel
     @State private var dropSummary: DropSummary?
     @State private var showsStreamHint = false
+    @State private var showsExitPill = false
+    @State private var exitPillHovered = false
+    @State private var exitPillTask: Task<Void, Never>?
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings
 
@@ -88,13 +98,22 @@ private struct MirrorScreen: View {
             if (model.sessions.count > 1 || model.devices.contains { $0.state == .offline && !model.sessions.map(\.serial).contains($0.serial) } && !model.sessions.isEmpty) && !model.isStreamMode { PhoneTabs() }
             content
         }
-        .navigationTitle(model.deviceName)
-        .background(RailPanelAttacher(isVisible: !model.isStreamMode && model.editor == nil,
+        .navigationTitle(model.isStreamMode ? "" : model.deviceName)
+        .ignoresSafeArea(.container, edges: model.isStreamMode ? .top : [])
+        .toolbarBackground(model.isStreamMode ? .hidden : .automatic, for: .windowToolbar)
+        .background(RailPanelAttacher(isVisible: model.editor == nil, isStreamMode: model.isStreamMode,
                                       isHorizontal: model.videoSize.width > model.videoSize.height,
                                       content: AnyView(RailView(model: model, isCollapsed: $model.isRailCollapsed, isHorizontal: model.videoSize.width > model.videoSize.height,
                                                                 openLogcat: { openWindow(id: "logcat") },
                                                                 customize: { model.showSettingsPane("rail"); openSettings() }).themed(model.appearance))))
         .overlay(alignment: .bottom) { if showsStreamHint { StreamHint().transition(.opacity.combined(with: .move(edge: .bottom))) } }
+        .overlay(alignment: .top) {
+            if model.isStreamMode, showsExitPill {
+                StreamExitPill { model.isStreamMode = false }
+                    .onHover { exitPillHovered = $0; if !$0 { peekedAtTop() } }
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
         .onChange(of: model.isStreamMode) { _, on in
             guard on else { showsStreamHint = false; return }
             withAnimation(Theme.Motion.smooth) { showsStreamHint = true }
@@ -105,13 +124,26 @@ private struct MirrorScreen: View {
         }
     }
 
+    private func peekedAtTop() {
+        guard model.isStreamMode else { return }
+        withAnimation(Theme.Motion.smooth) { showsExitPill = true }
+        exitPillTask?.cancel()
+        exitPillTask = Task {
+            try? await Task.sleep(for: .seconds(2.5))
+            guard !Task.isCancelled, !exitPillHovered else { return }
+            withAnimation(Theme.Motion.smooth) { showsExitPill = false }
+        }
+    }
+
     private var content: some View {
         HStack(spacing: 0) {
             MirrorView(session: session, keymap: keymap, inspector: inspector, design: design, videoSize: model.videoSize, flexibleDisplay: model.active?.usesVirtualDisplay == true,
                        maxDisplayEdge: VirtualDisplayMath.longestEdge(forMaxSize: model.active?.settings.quality.maxSize ?? 0),
                        initialLandscape: model.active?.settings.virtualDisplay.initialLandscape ?? false,
                        onDrag: { dropSummary = $0 }, onDrop: { model.handleDrop($0) }, onEscape: { model.handleEscape() },
-                       isStreamMode: { model.isStreamMode }, onExitStreamMode: { model.isStreamMode = false })
+                       isStreamMode: { model.isStreamMode }, onExitStreamMode: { model.isStreamMode = false },
+                       scrollOptions: { ScrollOptions(speed: model.settings.scrollSpeed, reversed: model.settings.reverseScroll, inGames: model.settings.scrollInGames) },
+                       onStreamPeek: { peekedAtTop() }, onHoldToEdit: { model.startQuickEdit() })
                 .aspectRatio(model.videoSize, contentMode: .fit)
                 .overlay(alignment: .topLeading) { if model.showsStats { StatsOverlay(foreground: model.foreground) } }
                 .overlay(alignment: .top) {
@@ -127,12 +159,17 @@ private struct MirrorScreen: View {
                     }
                 }
                 .overlay { if inspector.isOn { InspectorOverlay(inspector: inspector, videoSize: model.videoSize, densityScale: model.deviceInfo?.densityScale) } }
-                .overlay { if let editor = model.editor { KeymapEditorOverlay(editor: editor, videoSize: model.videoSize) } }
+                .overlay { if let editor = model.editor { KeymapEditorOverlay(editor: editor, videoSize: model.videoSize) } else { KeymapPlayOverlay(keymap: keymap, videoSize: model.videoSize, opacity: model.settings.keyHintsOpacity) } }
                 .overlay(alignment: .top) {
-                    if let editor = model.editor {
+                    if model.isQuickEdit, let editor = model.editor {
+                        QuickEditBar(name: editor.name, isDirty: editor.isDirty, onSave: { model.finishQuickEdit(save: true) }, onCancel: { model.finishQuickEdit(save: false) })
+                    } else if let editor = model.editor {
                         KeymapEditorToolbar(editor: editor, isRecordingMacro: model.isRecordingMacro, onMacro: { model.toggleMacroRecording() }, onDone: { model.closeEditor(save: true) })
-                    } else if let active = model.active, active.keymap.isEnabled, active.keymap.hasKeymap {
-                        PlayingPill(name: active.keymap.profile?.name ?? "").transition(.opacity)
+                    }
+                }
+                .overlay {
+                    if model.editor == nil, let active = model.active, active.keymap.isEnabled, active.keymap.hasKeymap {
+                        GameHUD(name: active.keymap.profile?.name ?? "", monitor: active.performance)
                     }
                 }
                 .overlay { if let summary = dropSummary { DropOverlay(summary: summary) } }
@@ -145,9 +182,9 @@ private struct MirrorScreen: View {
             if model.showsQuickToggles, let session = model.active {
                 QuickTogglesPanel(tools: session.developerTools, traffic: session.traffic).transition(.move(edge: .trailing).combined(with: .opacity))
             }
-            if let editor = model.editor {
+            if let editor = model.editor, !model.isQuickEdit {
                 KeymapEditorPanel(editor: editor, foreground: model.foreground, message: model.editorMessage, apps: model.appPickerItems, isLoadingApps: model.isLoadingApps, loadApps: { await model.loadInstalledApps() },
-                                  profiles: model.keymapProfiles, onSwitch: { model.switchEditor(toProfile: $0) }, onCreate: { model.createEditorProfile(package: $0, name: $1) },
+                                  profiles: model.keymapProfiles, onSwitch: { model.switchEditor(toProfile: $0) }, onDelete: { model.deleteKeymapProfile(id: $0) }, onCreate: { model.createEditorProfile(package: $0, name: $1) },
                                   onImport: { model.importKeymap() }, onExport: { model.exportEditedKeymap() },
                                   onSave: { _ = model.saveEditor() }, onClose: { model.closeEditor(save: $0) })
                     .transition(.move(edge: .trailing).combined(with: .opacity))

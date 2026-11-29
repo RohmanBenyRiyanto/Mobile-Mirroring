@@ -15,6 +15,7 @@ public struct KeymapEditorPanel: View {
     public let loadApps: () async -> Void
     public let profiles: [ProfileSummary]
     public let onSwitch: (String) -> Void
+    public let onDelete: (String) -> Void
     public let onCreate: (_ package: String, _ name: String) -> Void
     public let onImport: () -> Void
     public let onExport: () -> Void
@@ -22,10 +23,11 @@ public struct KeymapEditorPanel: View {
     public let onClose: (_ save: Bool) -> Void
 
     public init(editor: KeymapEditorModel, foreground: ForegroundAppDetector, message: String?, apps: [PickerItem] = [], isLoadingApps: Bool = false, loadApps: @escaping () async -> Void = {},
-                profiles: [ProfileSummary] = [], onSwitch: @escaping (String) -> Void = { _ in }, onCreate: @escaping (String, String) -> Void = { _, _ in },
+                profiles: [ProfileSummary] = [], onSwitch: @escaping (String) -> Void = { _ in }, onDelete: @escaping (String) -> Void = { _ in }, onCreate: @escaping (String, String) -> Void = { _, _ in },
                 onImport: @escaping () -> Void = {}, onExport: @escaping () -> Void = {}, onSave: @escaping () -> Void, onClose: @escaping (_ save: Bool) -> Void) {
         self.profiles = profiles
         self.onSwitch = onSwitch
+        self.onDelete = onDelete
         self.onCreate = onCreate
         self.onImport = onImport
         self.onExport = onExport
@@ -83,6 +85,8 @@ public struct KeymapEditorPanel: View {
             Button("Import", action: onImport).buttonStyle(.plain).foregroundStyle(Theme.Palette.accentText.color)
             Button("Export", action: onExport).buttonStyle(.plain).foregroundStyle(Theme.Palette.accentText.color)
                 .disabled(editor.profileID == nil)
+            Button("Delete") { if let id = editor.profileID { onDelete(id) } }.buttonStyle(.plain).foregroundStyle(.red)
+                .disabled(editor.profileID == nil)
         }
     }
 
@@ -126,6 +130,7 @@ public struct KeymapEditorPanel: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .contextMenu { Button("Delete Profile", role: .destructive) { onDelete(profile.id) } }
             }
             if editor.profileID == nil {
                 Text("\(editor.name) · not saved yet").font(Theme.Font.caption).foregroundStyle(.secondary).padding(.horizontal, 8)

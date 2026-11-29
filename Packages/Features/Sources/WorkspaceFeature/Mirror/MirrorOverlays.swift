@@ -1,4 +1,5 @@
 import AppKit
+import Components
 import SwiftUI
 import Theme
 
@@ -75,6 +76,50 @@ struct RecordingPill: View {
     }
 }
 
+struct QuickEditBar: View {
+    let name: String
+    let isDirty: Bool
+    let onSave: () -> Void
+    let onCancel: () -> Void
+
+    var body: some View {
+        HStack(spacing: Theme.Space.s3) {
+            Image(systemName: "hand.draw").font(.system(size: 13))
+            VStack(alignment: .leading, spacing: 0) {
+                Text(verbatim: name).font(Theme.Font.body.weight(.semibold)).lineLimit(1)
+                Text("Drag the keys where you want them, then Save").font(Theme.Font.caption).foregroundStyle(.secondary)
+            }
+            Button("Cancel", action: onCancel).secondaryAction()
+            Button("Save", action: onSave).prominentAction().disabled(!isDirty)
+        }
+        .padding(.horizontal, Theme.Space.s4)
+        .frame(height: 44)
+        .overVideo(in: Capsule())
+        .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
+        .padding(.top, Theme.Space.s3)
+    }
+}
+
+struct StreamExitPill: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: Theme.Space.s2) {
+                Image(systemName: "rectangle.on.rectangle.slash").font(.system(size: 11))
+                Text("Exit Stream Mode").font(Theme.Font.body.weight(.medium))
+                Text(verbatim: "⇧⌘B").font(Theme.Font.mono).foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, Theme.Space.s4)
+            .frame(height: 30)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .overVideo(in: Capsule())
+        .padding(.top, Theme.Space.s3)
+    }
+}
+
 struct StreamHint: View {
     var body: some View {
         HStack(spacing: Theme.Space.s2) {
@@ -91,20 +136,8 @@ struct StreamHint: View {
     }
 }
 
-struct PlayingPill: View {
-    let name: String
-
-    var body: some View {
-        HStack(spacing: Theme.Space.s2) {
-            Image(systemName: "gamecontroller.fill").font(.system(size: 11))
-            Text("Playing").font(Theme.Font.caption)
-            if !name.isEmpty { Text(verbatim: "· " + name).font(Theme.Font.caption).lineLimit(1) }
-            Text("⌘E to edit").font(Theme.Font.caption).foregroundStyle(.secondary)
-        }
-        .padding(.horizontal, Theme.Space.s3)
-        .frame(height: 24)
-        .overVideo(in: Capsule())
-        .padding(.top, Theme.Space.s3)
-        .accessibilityElement(children: .combine)
-    }
+struct HUDSizeKey: PreferenceKey {
+    static let defaultValue = CGSize.zero
+    static func reduce(value: inout CGSize, nextValue: () -> CGSize) { value = nextValue() }
 }
+

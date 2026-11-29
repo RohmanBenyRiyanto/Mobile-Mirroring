@@ -46,6 +46,7 @@ public final class AppModel: ObservableObject {
         didSet {
             SettingsStore.save(settings, to: defaults)
             if settings.audioVolume != oldValue.audioVolume { for session in sessions { session.scrcpy.setVolume(settings.audioVolume) } }
+            if settings.pauseKeymapForKeyboard != oldValue.pauseKeymapForKeyboard { for session in sessions { session.pausesKeymapForKeyboard = settings.pauseKeymapForKeyboard } }
             guard let serial = selectedSerial else { return }
             deviceSettings.record(settings, serial: serial)
             if let data = try? JSONEncoder().encode(deviceSettings) { defaults.set(data, forKey: "deviceSettings.v1") }
@@ -73,8 +74,9 @@ public final class AppModel: ObservableObject {
     @Published public private(set) var activeSerial: String?
     @Published public var isAddingDevice = false
     @Published public var isStreamMode = false
+    @Published public var isQuickEdit = false
     @Published public var alwaysOnTop = false
-    @Published public var showsStats = false
+    @Published public var showsStats = false { didSet { sessions.forEach { $0.wantsStats = showsStats } } }
     @Published public var showsOnboarding = false
     @Published public internal(set) var installedApps: [AppChoice] = []
     @Published public internal(set) var isLoadingApps = false
@@ -108,6 +110,7 @@ public final class AppModel: ObservableObject {
     public let keymapStore: ProfileStore<Keymap>?
     public var confirmKeymapImport: (KeymapSummary) -> Bool = { ImportPrompt.ask($0) }
     public var confirmQuitWhileRecording: () -> Bool = { QuitPrompt.ask() }
+    public var confirmDeleteKeymap: (String) -> Bool = { KeymapDeleteAsk.ask($0) }
     public private(set) var keymapPackageIndex: [String: String] = [:]
     private var pollTask: Task<Void, Never>?
     private var launchTask: Task<Void, Never>?
@@ -363,6 +366,8 @@ public final class AppModel: ObservableObject {
 
     private func add(_ session: DeviceSession) {
         guard !session.hasEnded else { return launch = .idle }
+        session.wantsStats = showsStats
+        session.pausesKeymapForKeyboard = settings.pauseKeymapForKeyboard
         sessions.append(session)
         observers[session.serial] = session.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
         activeSerial = session.serial

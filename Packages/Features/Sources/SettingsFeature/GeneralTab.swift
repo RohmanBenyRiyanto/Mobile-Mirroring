@@ -67,11 +67,33 @@ struct GeneralTab: View {
         }
 
         SettingsCard {
+            SettingsRow("Scroll speed", detail: "How far the picture moves for each scroll or trackpad swipe") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: $model.settings.scrollSpeed, in: MirrorSettings.scrollSpeedRange).frame(width: 150)
+                    Text(verbatim: String(format: "%.1f×", model.settings.scrollSpeed)).monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Reverse scroll direction") {
+                Toggle("Reverse scroll direction", isOn: $model.settings.reverseScroll).labelsHidden().toggleStyle(.switch)
+            }
+            SettingsRow("Scrolling while a game keymap is on", detail: "Scrolling can drop stray touches into a game. Zoom turns the wheel or two fingers into a pinch.") {
+                Picker("Scrolling while a game keymap is on", selection: $model.settings.scrollInGames) {
+                    Text("Ignore").tag(GameScroll.ignore)
+                    Text("Scroll as usual").tag(GameScroll.normal)
+                    Text("Zoom").tag(GameScroll.zoom)
+                }
+                .labelsHidden()
+                .frame(width: 150)
+            }
+        }
+
+        SettingsCard {
             folderRow("Screenshots", path: $model.settings.screenshotFolder, fallback: .picturesDirectory)
             folderRow("Recordings", path: $model.settings.recordingFolder, fallback: .moviesDirectory)
         }
 
         AppearanceCard(appearance: appearance)
+        GamingAppearanceCard(model: model)
     }
 
     private func setLogin(_ on: Bool) {
@@ -136,6 +158,43 @@ struct AppearanceCard: View {
                     }
                     .labelsHidden().frame(width: 120)
                 }
+            }
+        }
+    }
+}
+
+struct GamingAppearanceCard: View {
+    @ObservedObject var model: AppModel
+
+    private static let presets: [(LocalizedStringKey, Double)] = [("Off", 0), ("Faint", 0.25), ("Medium", 0.55), ("Strong", 0.85), ("Solid", 1)]
+
+    private var preset: Binding<Double> {
+        Binding(get: { Self.presets.min { abs($0.1 - model.settings.keyHintsOpacity) < abs($1.1 - model.settings.keyHintsOpacity) }?.1 ?? 0.55 },
+                set: { model.settings.keyHintsOpacity = $0 })
+    }
+
+    var body: some View {
+        SettingsCard("Gaming mode") {
+            SettingsRow("Key labels on the picture", detail: "Shows where each keymap control sits while you play. Off hides them.") {
+                Picker("Key labels on the picture", selection: preset) {
+                    ForEach(Array(Self.presets.enumerated()), id: \.offset) { _, item in Text(item.0).tag(item.1) }
+                }
+                .labelsHidden().frame(width: 140)
+            }
+            SettingsRow("Label opacity", detail: "Also adjustable from the game panel while you play") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: $model.settings.keyHintsOpacity, in: 0...1).frame(width: 150)
+                    Text(verbatim: "\(Int((model.settings.keyHintsOpacity * 100).rounded()))%").monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Game panel opacity", detail: "How see-through the game panel and its small badge are until you point at them") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: $model.settings.gameHudOpacity, in: MirrorSettings.gameHudOpacityRange).frame(width: 150)
+                    Text(verbatim: "\(Int((model.settings.gameHudOpacity * 100).rounded()))%").monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Pause the keymap while the phone's keyboard is open", detail: "Turns the keymap off while the phone shows its on-screen keyboard so you can type, then back on when it closes.") {
+                Toggle("Pause the keymap while the phone's keyboard is open", isOn: $model.settings.pauseKeymapForKeyboard).labelsHidden().toggleStyle(.switch)
             }
         }
     }

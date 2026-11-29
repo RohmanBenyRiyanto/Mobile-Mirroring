@@ -102,7 +102,13 @@ public struct VirtualDisplaySettings: Equatable, Codable, Sendable {
     }
 }
 
+public enum GameScroll: String, Codable, CaseIterable, Equatable {
+    case ignore, normal, zoom
+}
+
 public struct MirrorSettings: Equatable, Codable {
+    public static let scrollSpeedRange = 0.3...3.0
+    public static let gameHudOpacityRange = 0.2...1.0
     public static let streamPortRange = 1024...65535
 
     public var quality = VideoQuality()
@@ -130,6 +136,12 @@ public struct MirrorSettings: Equatable, Codable {
     public var obsStreamPort = 8765
     public var mirrorOnConnect = false
     public var autoGamingMode = false
+    public var scrollSpeed = 1.0
+    public var reverseScroll = false
+    public var scrollInGames = GameScroll.ignore
+    public var keyHintsOpacity = 0.55
+    public var gameHudOpacity = 1.0
+    public var pauseKeymapForKeyboard = true
     public var screenshotFolder: String?
     public var recordingFolder: String?
 
@@ -162,6 +174,12 @@ public struct MirrorSettings: Equatable, Codable {
         obsStreamPort = try values.decodeIfPresent(Int.self, forKey: .obsStreamPort) ?? defaults.obsStreamPort
         mirrorOnConnect = try values.decodeIfPresent(Bool.self, forKey: .mirrorOnConnect) ?? defaults.mirrorOnConnect
         autoGamingMode = try values.decodeIfPresent(Bool.self, forKey: .autoGamingMode) ?? defaults.autoGamingMode
+        scrollSpeed = min(max(try values.decodeIfPresent(Double.self, forKey: .scrollSpeed) ?? defaults.scrollSpeed, Self.scrollSpeedRange.lowerBound), Self.scrollSpeedRange.upperBound)
+        reverseScroll = try values.decodeIfPresent(Bool.self, forKey: .reverseScroll) ?? defaults.reverseScroll
+        scrollInGames = (try? values.decodeIfPresent(GameScroll.self, forKey: .scrollInGames)).flatMap { $0 } ?? defaults.scrollInGames
+        keyHintsOpacity = min(max(try values.decodeIfPresent(Double.self, forKey: .keyHintsOpacity) ?? defaults.keyHintsOpacity, 0), 1)
+        pauseKeymapForKeyboard = try values.decodeIfPresent(Bool.self, forKey: .pauseKeymapForKeyboard) ?? defaults.pauseKeymapForKeyboard
+        gameHudOpacity = min(max(try values.decodeIfPresent(Double.self, forKey: .gameHudOpacity) ?? defaults.gameHudOpacity, Self.gameHudOpacityRange.lowerBound), Self.gameHudOpacityRange.upperBound)
         screenshotFolder = try values.decodeIfPresent(String.self, forKey: .screenshotFolder)
         recordingFolder = try values.decodeIfPresent(String.self, forKey: .recordingFolder)
     }
