@@ -15,6 +15,7 @@ public struct KeymapEditorPanel: View {
     public let loadApps: () async -> Void
     public let profiles: [ProfileSummary]
     public let onSwitch: (String) -> Void
+    public let onDelete: (String) -> Void
     public let onCreate: (_ package: String, _ name: String) -> Void
     public let onImport: () -> Void
     public let onExport: () -> Void
@@ -22,10 +23,11 @@ public struct KeymapEditorPanel: View {
     public let onClose: (_ save: Bool) -> Void
 
     public init(editor: KeymapEditorModel, foreground: ForegroundAppDetector, message: String?, apps: [PickerItem] = [], isLoadingApps: Bool = false, loadApps: @escaping () async -> Void = {},
-                profiles: [ProfileSummary] = [], onSwitch: @escaping (String) -> Void = { _ in }, onCreate: @escaping (String, String) -> Void = { _, _ in },
+                profiles: [ProfileSummary] = [], onSwitch: @escaping (String) -> Void = { _ in }, onDelete: @escaping (String) -> Void = { _ in }, onCreate: @escaping (String, String) -> Void = { _, _ in },
                 onImport: @escaping () -> Void = {}, onExport: @escaping () -> Void = {}, onSave: @escaping () -> Void, onClose: @escaping (_ save: Bool) -> Void) {
         self.profiles = profiles
         self.onSwitch = onSwitch
+        self.onDelete = onDelete
         self.onCreate = onCreate
         self.onImport = onImport
         self.onExport = onExport
@@ -61,6 +63,7 @@ public struct KeymapEditorPanel: View {
                     toolbar
                     elementList
                     DisclosureGroup(isExpanded: $showsDetails) { details.padding(.top, Theme.Space.s1) } label: { Text("Keymap details").font(Theme.Font.emphasized) }
+                    scrollSection
                     controllerSection
                 }
                 .padding(Theme.Space.s4)
@@ -82,6 +85,8 @@ public struct KeymapEditorPanel: View {
             Spacer()
             Button("Import", action: onImport).buttonStyle(.plain).foregroundStyle(Theme.Palette.accentText.color)
             Button("Export", action: onExport).buttonStyle(.plain).foregroundStyle(Theme.Palette.accentText.color)
+                .disabled(editor.profileID == nil)
+            Button("Delete") { if let id = editor.profileID { onDelete(id) } }.buttonStyle(.plain).foregroundStyle(.red)
                 .disabled(editor.profileID == nil)
         }
     }
@@ -126,6 +131,7 @@ public struct KeymapEditorPanel: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .contextMenu { Button("Delete Profile", role: .destructive) { onDelete(profile.id) } }
             }
             if editor.profileID == nil {
                 Text("\(editor.name) · not saved yet").font(Theme.Font.caption).foregroundStyle(.secondary).padding(.horizontal, 8)
@@ -189,6 +195,47 @@ public struct KeymapEditorPanel: View {
     }
 
     @State private var showsController = false
+
+    @State private var showsScroll = false
+
+    private var scrollBinding: Binding<KeymapScroll> {
+        Binding(get: { editor.scroll ?? KeymapScroll() }, set: { editor.setScroll($0) })
+    }
+
+    private var scrollSection: some View {
+        DisclosureGroup(isExpanded: $showsScroll) {
+            VStack(alignment: .leading, spacing: Theme.Space.s2) {
+                Toggle("Custom scrolling for this game", isOn: Binding(get: { editor.scroll != nil }, set: { editor.setScroll($0 ? KeymapScroll() : nil) }))
+                    .toggleStyle(.switch).font(Theme.Font.caption)
+                if editor.scroll != nil {
+                    Picker("While the keymap is on", selection: scrollBinding.behavior) {
+                        Text("Ignore").tag(GameScroll.ignore)
+                        Text("Scroll as usual").tag(GameScroll.normal)
+                        Text("Zoom").tag(GameScroll.zoom)
+                    }
+                    .font(Theme.Font.caption)
+                    if scrollBinding.wrappedValue.behavior != .ignore {
+                        HStack {
+                            Text("Scroll speed").font(Theme.Font.caption)
+                            Slider(value: scrollBinding.profile.speed, in: ScrollProfile.speedRange)
+                            Text(verbatim: String(format: "%.1f×", scrollBinding.wrappedValue.profile.speed)).font(Theme.Font.caption).monospacedDigit().frame(width: 34, alignment: .trailing)
+                        }
+                        HStack {
+                            Text("Scroll acceleration").font(Theme.Font.caption)
+                            Slider(value: scrollBinding.profile.acceleration, in: ScrollProfile.accelerationRange)
+                            Text(verbatim: String(format: "%.0f%%", scrollBinding.wrappedValue.profile.acceleration * 100)).font(Theme.Font.caption).monospacedDigit().frame(width: 34, alignment: .trailing)
+                        }
+                        Toggle("Reverse scroll direction", isOn: scrollBinding.profile.reversed).toggleStyle(.switch).font(Theme.Font.caption)
+                    }
+                } else {
+                    Text("Off: this game follows the scrolling choices in Settings.").font(Theme.Font.caption).foregroundStyle(.secondary)
+                }
+            }
+            .padding(.top, Theme.Space.s1)
+        } label: {
+            Text("Scrolling").font(Theme.Font.emphasized)
+        }
+    }
 
     private var controllerSection: some View {
         DisclosureGroup(isExpanded: $showsController) {

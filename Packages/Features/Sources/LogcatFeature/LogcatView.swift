@@ -192,7 +192,7 @@ public struct LogRow: View {
     public var body: some View {
         HStack(spacing: Theme.Space.s2) {
             Rectangle().fill(entry.crashBlock == nil ? Color.clear : Color.red.opacity(0.7)).frame(width: 3)
-            if entry.pid != nil && entry.kind == .normal {
+            if entry.pid != nil {
                 Text(verbatim: entry.time).foregroundStyle(.secondary).frame(width: LogColumns.time, alignment: .leading)
                 Text(verbatim: entry.pid.map(String.init) ?? "").foregroundStyle(.secondary).frame(width: LogColumns.pid, alignment: .trailing)
                 Text(verbatim: String(entry.level.letter))
@@ -200,7 +200,7 @@ public struct LogRow: View {
                     .frame(width: LogColumns.level, height: 16)
                     .background(color.opacity(0.14), in: RoundedRectangle(cornerRadius: 4))
                 Text(verbatim: entry.tag).foregroundStyle(.secondary).lineLimit(1).truncationMode(.tail).frame(width: LogColumns.tag, alignment: .leading)
-                Text(verbatim: entry.message).foregroundStyle(color).textSelection(.enabled)
+                Text(verbatim: entry.message).fontWeight(weight).foregroundStyle(color).textSelection(.enabled)
             } else {
                 Text(verbatim: entry.text).fontWeight(weight).foregroundStyle(color).textSelection(.enabled)
             }

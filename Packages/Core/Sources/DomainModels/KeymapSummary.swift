@@ -54,25 +54,19 @@ public struct KeymapSummary: Equatable {
             && lhs.counts.map(\.count) == rhs.counts.map(\.count) && lhs.macroSteps == rhs.macroSteps && lhs.savedAs == rhs.savedAs
     }
 
-    public var warnings: [String] {
-        var list: [String] = []
-        if macroCount > 0 {
-            list.append("\(macroCount) macro\(macroCount == 1 ? "" : "s") (\(macroSteps) recorded touches, \(String(format: "%.1f", macroSeconds)) s) will replay on your phone when you press their key.")
-        }
-        if let package {
-            list.append("It switches on by itself whenever \(package) is open on the phone, and then takes over its keys.")
-        }
-        if usesFreeLook {
-            list.append("Free-look captures and hides your mouse pointer while it is on.")
-        }
-        if let savedAs {
-            list.append("You already have a keymap with this name; this one is saved as \"\(savedAs)\" and nothing is replaced.")
-        }
+    public var warnings: [KeymapWarning] {
+        var list: [KeymapWarning] = []
+        if macroCount > 0 { list.append(.macros(steps: macroSteps, seconds: macroSeconds)) }
+        if let package { list.append(.switchesOnItsOwn(package: package)) }
+        if usesFreeLook { list.append(.freeLook) }
+        if let savedAs { list.append(.savedAsCopy(savedAs)) }
         return list
     }
+}
 
-    public var message: String {
-        let contents = counts.isEmpty ? "No elements." : counts.map { "\($0.count) \($0.kind.lowercased())" }.joined(separator: ", ") + "."
-        return ([contents] + warnings.map { "• " + $0 }).joined(separator: "\n\n")
-    }
+public enum KeymapWarning: Equatable {
+    case macros(steps: Int, seconds: Double)
+    case switchesOnItsOwn(package: String)
+    case freeLook
+    case savedAsCopy(String)
 }

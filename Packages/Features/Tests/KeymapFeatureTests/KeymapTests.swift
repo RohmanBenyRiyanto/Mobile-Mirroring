@@ -213,6 +213,18 @@ private extension KeymapEngine.Action {
     }
 }
 
+final class KeymapScrollTests: XCTestCase {
+    func testAGamesOwnScrollSurvivesSaveAndOldKeymapsHaveNone() throws {
+        var keymap = Keymap(package: "com.example.game")
+        XCTAssertNil(keymap.scroll)
+        keymap.scroll = KeymapScroll(behavior: .zoom, profile: ScrollProfile(speed: 2.2, acceleration: 0.4, reversed: true))
+        let again = try JSONDecoder().decode(Keymap.self, from: JSONEncoder().encode(keymap.validated()))
+        XCTAssertEqual(again.scroll, keymap.scroll)
+        let old = try JSONDecoder().decode(Keymap.self, from: Data(#"{"package":"com.example.game","elements":[]}"#.utf8))
+        XCTAssertNil(old.scroll)
+    }
+}
+
 @MainActor
 final class KeymapControllerTests: XCTestCase {
     private final class Sent: @unchecked Sendable {

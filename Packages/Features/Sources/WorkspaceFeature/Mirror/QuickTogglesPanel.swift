@@ -45,7 +45,7 @@ public final class DeveloperToolsModel: ObservableObject {
     public func change(_ edit: (inout DeveloperState) -> Void) {
         var new = state
         edit(&new)
-        if (state.wifiOn && !new.wifiOn) || (state.mobileDataOn && !new.mobileDataOn), confirmNetworkOff?() == false {
+        if (state.wifiOn || state.mobileDataOn), !new.wifiOn, !new.mobileDataOn, confirmNetworkOff?() == false {
             objectWillChange.send()
             return
         }

@@ -117,7 +117,7 @@ struct RailView: View {
                 }
             }
             if !model.railLayout.items(for: model.mode).isEmpty { separator }
-            RailButton(title: "Disconnect", symbol: "eject", explanation: String(localized: "Stop mirroring and go back to the Connect screen")) { model.requestDisconnect() }
+            RailButton(title: "Disconnect", symbol: "iphone.slash", explanation: String(localized: "Stop mirroring and go back to the Connect screen")) { model.requestDisconnect() }
             Button { withAnimation(Theme.Motion.smooth) { isCollapsed = true } } label: {
                 Image(systemName: isHorizontal ? "chevron.down" : "chevron.right").font(.system(size: 10, weight: .semibold))
                     .foregroundStyle(Theme.Palette.textSecondary.color)

@@ -1,6 +1,6 @@
 # Benz Mirror
 
-> **Beta.** This is the first beta (0.1.0 beta 1). It has been tried mostly on one phone, so expect rough edges, and please report what you find.
+> **Beta.** This is a beta (0.1.0 beta 2). It has been tried mostly on one phone, so expect rough edges, and please report what you find.
 
 Benz Mirror shows your Android phone on your Mac and lets you control it with the mouse and keyboard. You can play games with keyboard mappings, record the screen, stream to OBS, and (for app developers) look at logs, databases and network calls. Nothing is installed as an app on the phone.
 

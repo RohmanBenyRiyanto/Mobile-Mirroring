@@ -229,6 +229,12 @@ public struct AppCommands: Commands {
             Button("Import Profile") { model.importKeymap() }
             Button("Export Profile") { if let id = model.currentKeymap?.id { model.exportKeymap(id: id) } }
                 .disabled(model.currentKeymap == nil)
+            Menu("Delete Profile") {
+                ForEach(model.keymapProfiles) { profile in
+                    Button(profile.name) { model.deleteKeymapProfile(id: profile.id) }
+                }
+            }
+            .disabled(model.keymapProfiles.isEmpty)
             Divider()
             Toggle("Keymap Enabled", isOn: Binding(get: { model.isKeymapEnabled }, set: { model.setKeymapEnabled($0) }))
                 .appShortcut("Keymap.Keymap Enabled", model: model)

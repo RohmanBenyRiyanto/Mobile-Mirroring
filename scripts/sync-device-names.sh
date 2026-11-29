@@ -11,7 +11,7 @@ STATE="$ROOT/Resources/DeviceNames.state.json"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-state_value() { [[ -f "$STATE" ]] && python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get(sys.argv[2],''))" "$STATE" "$1" 2>/dev/null; }
+state_value() { [[ -f "$STATE" ]] && python3 -c "import json, os,sys; print(json.load(open(sys.argv[1])).get(sys.argv[2],''))" "$STATE" "$1" 2>/dev/null; }
 
 etag="$(state_value etag)"
 modified="$(state_value lastModified)"
@@ -31,7 +31,7 @@ if [[ "$code" == "304" ]]; then echo "device names: not modified"; exit 0; fi
 if [[ "$code" != "200" ]]; then echo "note: device names not refreshed (HTTP $code); keeping the existing list"; exit 0; fi
 
 python3 - "$WORK/list.csv" "$WORK/headers" "$OUT" "$STATE" <<'PY' || { echo "note: device names could not be rebuilt; keeping the existing list"; exit 0; }
-import csv, hashlib, json, sys
+import csv, hashlib, json, os, sys
 
 csv_path, headers_path, out_path, state_path = sys.argv[1:5]
 raw = open(csv_path, "rb").read()
@@ -69,7 +69,10 @@ for row in rows:
 
 # A device code shared by different marketing names would give a wrong answer, so only unambiguous ones are kept.
 codes = {code: next(iter(names)) for code, names in devices.items() if len(names) == 1 and code}
-json.dump({"models": models, "devices": codes}, open(out_path, "w"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+tmp_path = out_path + ".tmp"
+with open(tmp_path, "w") as handle:
+    json.dump({"models": models, "devices": codes}, handle, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+os.replace(tmp_path, out_path)
 json.dump({"etag": headers.get("etag", ""), "lastModified": headers.get("last-modified", ""), "rows": len(rows), "sha256": digest},
           open(state_path, "w"), indent=2)
 print(f"device names: rebuilt from {len(rows)} rows")

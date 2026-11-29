@@ -186,6 +186,7 @@ private struct TabContent: View {
     @State private var filterColumn = ""
     @State private var filterOperation = TableFilter.Operation.contains
     @State private var filterValue = ""
+    @State private var selection = NSRange(location: 0, length: 0)
 
     @ViewBuilder private var filterBar: some View {
         if !tab.showsStructure, !tab.header.isEmpty {
@@ -224,21 +225,33 @@ private struct TabContent: View {
         return "\(first)–\(last)"
     }
 
+    private func templateTitle(_ title: String) -> String {
+        if title.hasPrefix("Count by ") { return String(localized: "Count by \(String(title.dropFirst("Count by ".count)))") }
+        if title.hasPrefix("Distinct ") { return String(localized: "Distinct \(String(title.dropFirst("Distinct ".count)))") }
+        return String(localized: String.LocalizationValue(title))
+    }
+
     private var queryEditor: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s2) {
-            TextEditor(text: Binding(get: { tab.sql }, set: { model.setSQL($0, for: tab.id) }))
-                .font(Theme.Font.mono).frame(height: 92).scrollContentBackground(.hidden)
-                .padding(Theme.Space.s2).background(Theme.Palette.control.color.opacity(0.5), in: RoundedRectangle(cornerRadius: Theme.Radius.field))
+            SQLEditor(text: Binding(get: { tab.sql }, set: { model.setSQL($0, for: tab.id) }), selection: $selection,
+                      schema: SQLSchema(tables: model.tables(in: tab.file).filter { !$0.isSystem }.map(\.name), columns: model.columnNames[tab.file] ?? []))
+                .frame(height: 120)
+                .background(Theme.Palette.control.color.opacity(0.5), in: RoundedRectangle(cornerRadius: Theme.Radius.field))
+                .task(id: tab.file) { await model.loadColumnNames(for: tab.file) }
             HStack(spacing: Theme.Space.s2) {
-                Button("Run") { Task { await model.refresh(tab.id) } }.prominentAction().keyboardShortcut(.return, modifiers: .command)
-                    .disabled(tab.sql.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                Menu("Templates") {
+                Button(LocalizedStringKey(selection.length > 0 ? "Run Selected" : "Run")) {
+                    Task { await model.run(tab.id, selectionLocation: selection.location, selectionLength: selection.length) }
+                }
+                .prominentAction().keyboardShortcut(.return, modifiers: .command).fixedSize()
+                .disabled(SQLEditing.target(in: tab.sql, selectionLocation: selection.location, selectionLength: selection.length) == .nothing)
+                .help("Runs the selected text, or the statement at the cursor (⌘↩)")
+                Menu("Templates", systemImage: "text.badge.plus") {
                     ForEach(SQLiteQuery.templates(table: model.tables(in: tab.file).first { !$0.isSystem }?.name, columns: []), id: \.title) { template in
-                        Button(LocalizedStringKey(template.title)) { model.insert(template.sql, into: tab.id, replacing: true) }
+                        Button(templateTitle(template.title)) { model.insert(template.sql, into: tab.id, replacing: true) }
                     }
                 }
-                .fixedSize()
-                Menu("Insert") {
+                .labelStyle(.iconOnly).help("Templates").fixedSize()
+                Menu("Insert", systemImage: "curlybraces") {
                     Section("Tables") {
                         ForEach(model.tables(in: tab.file)) { table in Button(table.name) { model.insert(SQLiteQuery.quoted(table.name), into: tab.id) } }
                     }
@@ -248,19 +261,22 @@ private struct TabContent: View {
                         }
                     }
                 }
-                .fixedSize()
-                Menu("History") {
+                .labelStyle(.iconOnly).help("Insert").fixedSize()
+                Menu("History", systemImage: "clock.arrow.circlepath") {
                     if model.history.isEmpty { Text("Nothing yet") }
                     ForEach(model.history, id: \.self) { sql in Button(sql.replacingOccurrences(of: "\n", with: " ")) { model.setSQL(sql, for: tab.id) } }
                 }
-                .fixedSize()
-                Menu("Database") {
+                .labelStyle(.iconOnly).help("History").fixedSize()
+                Menu("Database", systemImage: "cylinder") {
                     ForEach(model.databases) { database in Button(database.file) { model.moveQuery(tab.id, to: database.file) } }
                 }
-                .fixedSize()
+                .labelStyle(.iconOnly).help("Database").fixedSize()
                 Spacer()
-                Text("Read-only: only SELECT, WITH, EXPLAIN and table info run here.").font(Theme.Font.caption).foregroundStyle(.secondary)
-                Button("Export CSV", action: export).disabled(tab.result.isEmpty)
+                ViewThatFits(in: .horizontal) {
+                    Text("Read-only: only SELECT, WITH, EXPLAIN and table info run here.").font(Theme.Font.caption).foregroundStyle(.secondary).lineLimit(1)
+                    EmptyView()
+                }
+                Button("Export CSV", action: export).disabled(tab.result.isEmpty).fixedSize()
             }
         }
         .padding(Theme.Space.s3)

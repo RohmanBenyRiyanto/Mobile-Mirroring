@@ -75,6 +75,13 @@ public final class InspectorModel: ObservableObject {
                 hierarchy = parsed
                 status = .ready
                 hovered = lastRatio.flatMap { parsed.node(atRatio: $0) }
+                if parsed.insight == .webPageNotRead {
+                    try? await Task.sleep(for: .seconds(1))
+                    if !Task.isCancelled, isOn, let data = try? await fetch(), let again = UIHierarchyParser.parse(data), !Task.isCancelled, isOn {
+                        hierarchy = again
+                        hovered = lastRatio.flatMap { again.node(atRatio: $0) }
+                    }
+                }
             case let .failure(error):
                 status = .failed(error.localizedDescription)
             }

@@ -1,0 +1,190 @@
+0	İçeriğe geç
+1	Dene
+2	Özellikler
+3	Kur
+4	Geliştirici
+6	İndir
+7	Android'in. <em>Mac'inde.</em>
+8	Bir Android telefonu yansıtmak ve denetlemek, klavyeyle oyun oynamak, OBS'e yayın yapmak ve geliştirmeye yardımcı olmak için yerel bir macOS uygulaması.
+9	Mac için indir
+10	Nasıl kurulur
+11	Aynı üç simge uygulamanın Ayarlar'ından seçilebilir.
+12	USB kablosundan<br>canlı yayına.
+13	Takın ve bir telefon seçin
+14	USB hata ayıklamayı açın, bağlayın ve <b>Yansıtmayı Başlat</b>'a tıklayın. Telefona hiçbir uygulama kurulmaz.
+15	Ekran Mac'inizde görünür
+16	Görüntü donanımla çözülür ve kareler geldikçe gösterilir. Tıklamalar dokunuşa dönüşür, yazdıklarınız telefona gider.
+17	<kbd>⇧</kbd><kbd>⌘</kbd><kbd>B</kbd> tuşlarına basın. Pencere, OBS'in yakalamasına hazır, en boy oranı sabit temiz bir çerçeveye dönüşür.
+18	Ya da doğrudan OBS'e gönderin
+19	Yeniden kodlama olmadan yerel bir akış, yalnızca kendi bilgisayarınızda (<code>127.0.0.1</code>).
+20	Dene.
+21	Aşağıdaki ekrana tıklayın, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ile hareket edin ve <kbd>Boşluk</kbd> ile ateş edin. Dokunmatik ekranlarda sürükleyerek hareket edin.
+22	Başlamak için tıklayın
+23	Bu, örnek içerikli bir tarayıcı simülasyonudur, uygulamanın kendisi değildir. İstatistikler tarayıcınızdan gelir.
+24	Üç mod.<br>Tek pencere.
+25	<kbd>⌥</kbd><kbd>⌘</kbd><kbd>1</kbd>, <kbd>2</kbd> veya <kbd>3</kbd> ile geçin. Her mod kendi denetim çubuğunu korur.
+26	Akıcı kaydırma
+27	İz yüzeyi ve ok tuşları parmak gibi kaydırır, akışlar doğal biçimde kayar.
+28	Mac'inizde ses
+29	Telefonun sesini Mac'te çalın veya telefonun mikrofonunu kullanın. Android 11+.
+30	Kurmak için bir <code>.apk</code> bırakın; diğer dosyalar İndirilenler'e gider. <kbd>⌘</kbd><kbd>V</kbd> Finder dosyalarını telefon uygulamalarına yapıştırır.
+31	Ayrı ekran
+32	Bir uygulamayı pencere boyutunda bir ekranda, siyah çubuk olmadan yansıtın.
+33	Oyunlar için tuş haritaları
+34	Klavye ve fare dokunuşa dönüşür. Konumlar ekranın kesirleri olarak saklanır, bu yüzden her telefona uyar.
+35	Otomatik geçiş
+36	Bir harita, oyunu açılınca devreye girer, çıkınca kapanır.
+37	Oyun kolu düğmeleri harita tuşlarına bağlanabilir.
+38	Paylaş
+39	Bir <code>.benzkeymap</code> dosyası dışa aktarın. İçe aktarırken onaylamadan önce içeriğini görürsünüz.
+40	Öndeki uygulamanın CPU, bellek, pil sıcaklığı ve kare bilgisi.
+41	Hiyerarşisini görmek için bir öğeyi gösterin. Izgara, artı imleç, cetvel ve renk seçici içerir.
+42	Koyu mod, animasyonlar, işaretçi konumu, Wi-Fi ve veri, sahte konum (Android 12+).
+43	Bir hata ayıklama uygulamasının veritabanlarını okuyun, salt okunur sorgular çalıştırın, CSV'ye aktarın.
+44	Geliştiriciler için araçlar.
+45	Öndeki uygulamayı izler, düzey ve metin süzgeçleriyle. Çökmeler ve ANR'ler blok olarak vurgulanır.
+46	Örnek satırlar.
+47	Yavaş ağ
+48	Uygulamanızı sınamak için telefonun trafiğini yavaşlatın.
+49	Renk seçici
+50	İşaretçiyi hareket ettirin veya aşağıdaki alana dokunun.
+51	Kopyala
+52	Telefonun çağrılarını Mac'teki bir vekil üzerinden görün. HTTP ayrıntıları okunur; HTTPS'te yalnızca sunucu adı, içerik asla.
+53	Kayıt ve GIF
+54	MP4 kaydı videoyu geldikçe saklar. Bir bölümünü GIF'e çevirin. <kbd>⌘</kbd><kbd>S</kbd> ile ekran görüntüsü.
+55	Birden çok telefon
+56	Telefon başına bir sekme, her zaman üstte duran küçük bir Mini Mirror ve Wi-Fi ile kablosuz bağlantı.
+57	Önizleme.
+58	Uygulamanın kendisinden, örnek verili ekranlar. Telefon ekranları her zaman yer tutucu görsellerdir.
+59	Kısayollar
+60	Bir kalite ön ayarı seçin ve OBS'i açın.
+61	Yatay bir oyunda tuş haritası düzenleyicisi: her denetimi sürükleyin, sonra tuşunu seçin.
+62	Ayarlar › Kısayollar
+63	Her menü kısayolu değiştirilebilir.
+64	Çökmeler kolay fark edilen bloklarla işaretlenir.
+65	Kaliteni seç.
+66	Çözünürlük
+67	Gelişmiş altında 200 Mbps, 120 fps ve 4096 px'e kadar çıkabilirsiniz. Gerçek sonuçlar telefona ve bağlantıya bağlıdır.
+68	Dört adımda OBS'e
+69	Başlamadan önce <b>Görüntüyü OBS'e gönder</b>'i açın.
+70	<b>Local File</b> işaretini kaldırın, adresi <b>Input</b>'a yapıştırın, <b>Input Format</b>'ı <code>mpegts</code> yapın.
+71	En düşük gecikme için <b>Network Buffering</b>'i <b>0 MB</b> yapın.
+72	Bağlantı noktası uygulamada değiştirilebilir. Alternatif: Yayın Modu, sonra <i>macOS Screen Capture → Window</i>.
+73	Her şey klavyeden.
+74	Eşleşen yok.
+75	Bunlar varsayılanlardır. Her menü kısayolu Ayarlar'dan değiştirilebilir.
+76	Benz Mirror<span data-beta-tag hidden> beta</span> indir.
+77	En son sürüm denetleniyor…
+78	Sürümler sayfasını aç
+79	Diğer sürümler
+80	Apple Silicon'lu bir Mac'te (M1 veya üstü) macOS 14 veya üstü. Tam Liquid Glass görünümü macOS 26 veya üstünü gerektirir.
+81	Telefon
+82	USB hata ayıklamalı Android 5.0 veya üstü. Ses için Android 11+ gerekir.
+83	Mac'te kurulu Android platform-tools.
+84	Nasıl kurulur.
+85	Benz Mirror, ücretli bir Apple Developer hesabı olmadan paylaşıldığı için <b>Apple tarafından noter onaylı değildir</b>. macOS ilk seferde engeller. Yalnızca bu sayfadan veya Rohman Beny Riyanto'nun GitHub'ından indirdiyseniz izin verin.
+86	Sıfırla
+87	A. Uygulamayı kur
+88	macOS 15'ten 27'ye ve daha yenisi
+89	DMG'yi indir
+90	<code data-file>Benz-Mirror.dmg</code> dosyasını <a href="#download">indirme bölümünden</a> alın.
+91	Uygulamalar'a sürükle
+92	DMG'yi açın, sonra <b>Benz Mirror</b>'ı <b>Uygulamalar</b> klasörüne sürükleyin.
+93	Bir kez aç, sonra uyarıyı kapat
+94	Uygulamaya çift tıklayın. Bir uyarı, Apple'ın doğrulayamadığını söyler. <b>Move to Trash</b> değil, <b>Done</b> seçin.
+95	Open Anyway'e tıklayın
+96	<b>Sistem Ayarları → Gizlilik ve Güvenlik</b>'i açın, <b>Güvenlik</b>'e inin ve <b>Open Anyway</b>'e tıklayın. Parolanız veya Touch ID ile onaylayın, sonra <b>Open</b>. Düğme önceki adımdan sonra yalnızca bir süre (yaklaşık bir saat) görünür.
+97	Benz Mirror'ı Uygulamalar'a sürükleyin.
+98	Gizlilik ve Güvenlik'te Open Anyway'e tıklayın.
+99	Open Anyway ile onaylayın.
+100	macOS 15'ten en yeniye kadar (26 ve 27 dahil), sağ tıklayıp Aç demek artık bu uyarıyı atlatmaz. Yukarıdaki adımları izleyin.
+101	Control-tıklayıp Aç'ı seçin
+102	Uygulamalar'da <b>Benz Mirror</b>'a Control-tıklayın ve <b>Aç</b>'ı seçin.
+103	Aç'ı onaylayın
+104	<b>Aç</b>'a bir kez daha tıklayın. Sonra uygulama normal şekilde açılır.
+105	B. adb kur (bir kez)
+106	Elle
+107	Terminal'de tek komut
+108	Homebrew yok mu? <a href="https://brew.sh" rel="noopener">brew.sh</a>'i izleyin.
+109	Google'dan indir
+110	Mac için <a href="https://developer.android.com/tools/releases/platform-tools" rel="noopener">SDK Platform-Tools</a>'u indirin ve klasörü <code>~/Library/Android/sdk/platform-tools</code> konumuna koyun. Android Studio kullanıyorsanız genelde zaten oradadır. Başka bir konum uygulamanın Ayarlar'ından seçilebilir.
+111	C. Telefonu hazırla
+112	Geliştirici seçeneklerini aç
+113	<b>Ayarlar → Telefon hakkında</b> altında <b>Derleme numarası</b>'na yedi kez dokunun. Menü adları markaya göre değişir.
+114	USB hata ayıklamayı aç
+115	USB kablosunu takın, sonra telefondaki istemde <b>İzin ver</b>'i seçin.
+116	Yansıtmayı başlat
+117	Benz Mirror'ı açın, telefonu seçin ve <b>Yansıtmayı Başlat</b>'a tıklayın. Kablosuz için <b>Wi-Fi'ye geç</b> veya eşleştirmeyi kullanın (Android 11+).
+118	Bir şey ters giderse
+119	“Benz Mirror hasarlı ve açılamıyor”
+120	Dosyanın yukarıdaki resmî kaynaktan geldiğinden emin olun (sağlama toplamını karşılaştırın). Sonra Terminal'de karantina bayrağını kaldırın:
+121	İndirilen dosya nasıl denetlenir
+122	Bunu çalıştırın ve sonucu indirme bölümündeki SHA-256 ile karşılaştırın (gösteriliyorsa):
+123	Open Anyway düğmesi yok
+124	Uyarı görünene kadar uygulamayı yeniden açın, <b>Done</b> ile kapatın ve hemen <b>Gizlilik ve Güvenlik</b>'e dönün. İş veya okul Mac'i bu adımı yasaklayabilir.
+125	Telefon görünmüyor
+126	Veri kablosu kullanın, telefonun kilidini açın ve USB hata ayıklama istemini kabul edin. Hiç istem çıkmazsa Geliştirici seçenekleri'nde <b>USB hata ayıklama yetkilerini iptal et</b>'i seçin ve yeniden bağlayın.
+127	“adb bulunamadı”
+128	B bölümünü bitirin. adb başka yerdeyse uygulamanın Ayarlar'ından seçin.
+129	GitHub'da sürüm notlarına bakın
+130	Sorular.
+131	Telefona bir şey kuruluyor mu?
+132	Hiçbir uygulama kurulmaz. Benz Mirror scrcpy sunucusunu gönderir ve adb ile geçici olarak çalıştırır. Sunucunun sağlama toplamı sabitlenmiştir ve her gönderimden önce denetlenir. /data/local/tmp'ye küçük yardımcı dosyalar da konur (bir pano yardımcısı ve yalnızca hata ayıklama uygulaması görünümünü kullanırsanız Android Studio profil oluşturucu dosyaları).
+133	Verilerim bilgisayarımdan çıkıyor mu?
+134	Telefon bağlantısı ve OBS akışı yalnızca <code>127.0.0.1</code> üzerinde dinler. Pano kendiliğinden eşitlenmez, yalnızca siz isteyince.
+135	macOS neden uyarı gösteriyor?
+136	Uygulama bir Developer ID yerine ad-hoc imzalıdır ve noter onaylı değildir. Yani Apple onu denetlememiştir.
+137	Güncellemeden sonra yeniden izin vermem gerekir mi?
+138	Muhtemelen. macOS yeni indirilen sürümü yeniden denetler, bu yüzden Open Anyway adımını yineleyin.
+139	USB mi Wi-Fi mı?
+140	Yüksek ön ayarlar için USB. Wi-Fi, Dengeli ve Yüksek kalite için yeterlidir. Mac ve telefon aynı ağda olmalı.
+141	Hangi diller?
+142	13 dil var: İngilizce, Endonezce, İspanyolca, Fransızca, Almanca, Portekizce (Brezilya), Basitleştirilmiş Çince, Japonca, Korece, Rusça, Türkçe, İtalyanca ve Vietnamca. Ayarlar › Genel'den birini seçin; çevrilmemiş olanlar İngilizce görünür.
+143	Geliştiren
+144	Benz Mirror'ın tasarımcısı ve geliştiricisi.
+145	Kaynak kod
+146	Sorun bildir
+147	Üçüncü taraf bileşen: Genymobile'ın <a href="https://github.com/Genymobile/scrcpy" rel="noopener">scrcpy</a> sunucusu, Apache Lisansı 2.0.
+148	Mac ve macOS, Apple Inc.'in ticari markalarıdır. Android, Google LLC'nin ticari markasıdır. Benz Mirror ikisiyle de bağlantılı değildir.
+149	Başa dön
+150	Dili değiştir
+151	Açık ve koyu tema arasında geç
+152	Menü
+153	Simge rengi
+154	Telefon ekranı simülasyonu. WASD ve Boşluk kullanın.
+155	Denetim çubuğu
+156	Günlük düzeyi
+157	Ağ profili
+158	Renk kodunu kopyala
+159	Kalite ön ayarı
+160	Kısayol ara, örn. ekran görüntüsü
+161	Kısayol ara
+162	Benz Mirror: Android'i Mac'inizden yansıtın ve denetleyin
+163	Kopyalandı
+164	Kopyalanamadı
+165	Skor 
+166	tarayıcı simülasyonu
+167	Uygulamada: ~/Pictures/Benz Mirror konumuna kaydedilir
+168	Uygulamada: ~/Movies/Benz Mirror konumuna kaydedilir
+169	Yayın Modu: çıkmak için aynı düğmeye basın
+170	Eşleşen satır yok.
+171	Yapıldı olarak işaretle: 
+172	Tüm adımlar tamam
+173	adım
+174	Artık bir geliştiricisiniz ✓
+175	Alıştırma: Derleme numarası
+177	Depodaki dosya
+178	Bu bir beta. Çoğunlukla tek bir telefonda denendi, bu yüzden bazı yerler hâlâ pürüzlü olabilir.
+179	İndir 
+180	İndirdikten sonra kurulum adımlarını izleyin
+181	Henüz indirme yok
+182	Henüz bir DMG yayımlanmadı. Sürümler sayfasını izleyin ya da kaynaktan Xcode ile kendiniz derleyin (kılavuz docs/developers içinde).
+183	Sürümler sayfası
+184	Derleme kılavuzu
+185	Sürüm ayrıntıları şu anda yüklenemiyor (ağ veya GitHub sınırı). Doğrudan GitHub'dan indirin.
+186	Betayı indir
+187	Sürümlere bak
+188	Sürüm 
+189	sürüm
+190	Sonraki
+191	Henüz yayımlanmadı

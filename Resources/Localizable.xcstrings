@@ -1756,7 +1756,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tambah Tahan"
+            "value": "Tambah Hold"
           }
         },
         "es": {
@@ -1922,7 +1922,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tambah Ketuk Cepat"
+            "value": "Tambah Tap Cepat"
           }
         },
         "es": {
@@ -2171,7 +2171,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tambah Ketuk"
+            "value": "Tambah Tap"
           }
         },
         "es": {
@@ -3001,7 +3001,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Android menyembunyikan pengaturan ini sampai Anda memintanya."
+            "value": "Android menyembunyikan pengaturan ini sampai kamu memintanya."
           }
         },
         "es": {
@@ -3499,7 +3499,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikon app"
+            "value": "Ikon aplikasi"
           }
         },
         "es": {
@@ -3582,7 +3582,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Level log app"
+            "value": "Level log aplikasi"
           }
         },
         "es": {
@@ -3748,7 +3748,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paket aplikasi, misalnya com.example.app"
+            "value": "Paket aplikasi, misalnya com.example.aplikasi"
           }
         },
         "es": {
@@ -3914,7 +3914,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berlaku saat sambung berikutnya."
+            "value": "Berlaku di koneksi berikutnya."
           }
         },
         "es": {
@@ -3997,7 +3997,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi di ponsel kehilangan internet sampai Anda menyalakannya lagi. Koneksi dinyalakan kembali saat Anda memutus koneksi."
+            "value": "Aplikasi di ponsel kehilangan internet sampai kamu menyalakannya lagi. Koneksi dinyalakan kembali saat kamu memutus koneksi."
           }
         },
         "es": {
@@ -4246,7 +4246,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tanya sebelum memasang aplikasi yang di-drop"
+            "value": "Tanya sebelum memasang aplikasi yang diseret ke jendela"
           }
         },
         "es": {
@@ -4495,7 +4495,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bertanya sebelum ada yang dihapus"
+            "value": "Tanya dulu sebelum menghapus"
           }
         },
         "es": {
@@ -5823,7 +5823,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Isi"
+            "value": "Body"
           }
         },
         "es": {
@@ -7151,7 +7151,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hapus"
+            "value": "Clear"
           }
         },
         "es": {
@@ -8064,7 +8064,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hubungkan ponsel untuk melihat panggilan jaringannya."
+            "value": "Sambungkan ponsel untuk melihat request jaringannya."
           }
         },
         "es": {
@@ -8728,7 +8728,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rail Kontrol"
+            "value": "Panel Kontrol"
           }
         },
         "es": {
@@ -10222,7 +10222,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin ulang database tiap dua detik dan segarkan saat berubah"
+            "value": "Salin ulang database tiap 2 detik dan refresh kalau ada perubahan"
           }
         },
         "es": {
@@ -10471,7 +10471,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat menjangkau ponsel lewat Wi-Fi. Pastikan berada di jaringan yang sama."
+            "value": "Tidak bisa menjangkau ponsel lewat Wi-Fi. Pastikan berada di jaringan yang sama."
           }
         },
         "es": {
@@ -10554,7 +10554,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat tersambung lagi. Periksa kabel dan pastikan ponsel tidak terkunci."
+            "value": "Tidak bisa tersambung lagi. Periksa kabel dan pastikan ponsel tidak terkunci."
           }
         },
         "es": {
@@ -10637,7 +10637,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat menyimpan makro: %@"
+            "value": "Tidak bisa menyimpan makro: %@"
           }
         },
         "es": {
@@ -11052,7 +11052,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesuaikan Rail Kontrol"
+            "value": "Atur Panel Kontrol"
           }
         },
         "es": {
@@ -12297,7 +12297,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kepadatan"
+            "value": "Density"
           }
         },
         "es": {
@@ -14621,7 +14621,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setiap mode punya daftarnya sendiri. Disconnect dan tombol sembunyi selalu ada di rail."
+            "value": "Setiap mode punya daftarnya sendiri. Putuskan koneksi dan tombol sembunyi selalu ada di panel kontrol."
           }
         },
         "es": {
@@ -14953,7 +14953,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Semua yang tampil di ponsel direkam, termasuk notifikasi dan apa pun yang Anda ketik. %@ Video disimpan di %@."
+            "value": "Semua yang tampil di ponsel direkam, termasuk notifikasi dan apa pun yang kamu ketik. %@ Video disimpan di %@."
           }
         },
         "es": {
@@ -15783,7 +15783,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folder tidak dapat disalin ke ponsel"
+            "value": "Folder tidak bisa disalin ke ponsel"
           }
         },
         "es": {
@@ -15866,7 +15866,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mengikuti"
+            "value": "Live"
           }
         },
         "es": {
@@ -16115,7 +16115,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "GIF itu kecil dan pendek. Gambar akan diperkecil."
+            "value": "GIF berukuran kecil dan pendek. Gambar akan diperkecil agar muat."
           }
         },
         "es": {
@@ -17111,7 +17111,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panggilan HTTPS hanya menampilkan alamat. Isinya tetap terenkripsi."
+            "value": "Request HTTPS hanya menampilkan alamat. Isinya tetap terenkripsi."
           }
         },
         "es": {
@@ -17194,7 +17194,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dekode video perangkat keras"
+            "value": "Dekode video hardware"
           }
         },
         "es": {
@@ -17360,7 +17360,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sembunyikan Rail Kontrol"
+            "value": "Sembunyikan Panel Kontrol"
           }
         },
         "es": {
@@ -17775,7 +17775,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sembunyikan bingkai jendela untuk streaming atau tangkapan"
+            "value": "Sembunyikan bingkai jendela untuk streaming atau perekaman"
           }
         },
         "es": {
@@ -18024,7 +18024,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tahan tombol untuk terus mengetuk titik ini."
+            "value": "Tahan tombol untuk tap terus di titik ini."
           }
         },
         "es": {
@@ -18190,7 +18190,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jika tidak ada permintaan, buka Opsi pengembang lalu pilih Cabut otorisasi USB debugging."
+            "value": "Kalau tidak ada request, buka Opsi pengembang lalu pilih Cabut otorisasi USB debugging."
           }
         },
         "es": {
@@ -19352,7 +19352,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pasang Android platform tools, lalu buka ulang app: brew install android-platform-tools"
+            "value": "Pasang Android platform tools, lalu buka ulang aplikasi: brew install android-platform-tools"
           }
         },
         "es": {
@@ -19684,7 +19684,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dipasang di %@, menggantikan versi yang sudah ada jika ada. Pasang hanya aplikasi yang Anda percaya."
+            "value": "Dipasang di %@, menggantikan versi yang sudah ada jika ada. Pasang hanya aplikasi yang kamu percaya."
           }
         },
         "es": {
@@ -20431,7 +20431,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keymap disalin. Tempel di mana saja; orang lain bisa memakai Impor dari Papan Klip."
+            "value": "Keymap disalin. Tempel di mana saja; orang lain bisa memakai Impor dari Clipboard."
           }
         },
         "es": {
@@ -21261,7 +21261,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pustaka"
+            "value": "Library"
           }
         },
         "es": {
@@ -21593,7 +21593,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pembaruan langsung"
+            "value": "Live updates"
           }
         },
         "es": {
@@ -22091,7 +22091,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Makin rendah makin cepat. Naikkan jika suara pecah. Berlaku saat sambung berikutnya."
+            "value": "Makin rendah makin cepat. Naikkan kalau suara pecah. Berlaku di koneksi berikutnya."
           }
         },
         "es": {
@@ -23419,7 +23419,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cerminkan satu aplikasi di layar seukuran jendela"
+            "value": "Mirror satu aplikasi di layar seukuran jendela"
           }
         },
         "es": {
@@ -24166,7 +24166,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lebih dari satu ponsel terhubung. Pilih salah satu di daftar dulu."
+            "value": "Lebih dari satu ponsel tersambung. Pilih salah satu di daftar dulu."
           }
         },
         "es": {
@@ -24415,7 +24415,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bisukan"
+            "value": "Mute"
           }
         },
         "es": {
@@ -24498,7 +24498,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bisukan Audio"
+            "value": "Mute Audio"
           }
         },
         "es": {
@@ -24581,7 +24581,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bisukan speaker ponsel"
+            "value": "Mute speaker ponsel"
           }
         },
         "es": {
@@ -24664,7 +24664,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Asli"
+            "value": "Native"
           }
         },
         "es": {
@@ -24747,7 +24747,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perlu Android 12 atau lebih baru. Lokasi asli kembali saat Anda memilih Lokasi asli, menekan Reset Semua, atau memutus koneksi."
+            "value": "Perlu Android 12 atau lebih baru. Lokasi asli kembali saat kamu memilih Lokasi asli, menekan Reset Semua, atau memutus koneksi."
           }
         },
         "es": {
@@ -25162,7 +25162,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tanpa isi"
+            "value": "Tanpa body"
           }
         },
         "es": {
@@ -25245,7 +25245,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Belum ada panggilan"
+            "value": "Belum ada request"
           }
         },
         "es": {
@@ -25577,7 +25577,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada yang cocok"
+            "value": "Tidak ada hasil"
           }
         },
         "es": {
@@ -25743,7 +25743,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada ponsel yang terhubung."
+            "value": "Tidak ada ponsel yang tersambung."
           }
         },
         "es": {
@@ -25826,7 +25826,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada ponsel yang terhubung. Colokkan dan aktifkan USB debugging."
+            "value": "Tidak ada ponsel yang tersambung. Colokkan dan aktifkan USB debugging."
           }
         },
         "es": {
@@ -26573,7 +26573,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada yang menjawab di alamat itu. Periksa alamat dan pastikan Debugging nirkabel aktif."
+            "value": "Alamat itu tidak merespons. Cek alamatnya dan pastikan Debugging nirkabel aktif."
           }
         },
         "es": {
@@ -26739,7 +26739,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada yang direkam"
+            "value": "Belum ada yang terekam"
           }
         },
         "es": {
@@ -27735,7 +27735,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanya query baca yang diizinkan di sini."
+            "value": "Hanya query read-only yang diizinkan di sini."
           }
         },
         "es": {
@@ -29146,7 +29146,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikhtisar"
+            "value": "Ringkasan"
           }
         },
         "es": {
@@ -29229,7 +29229,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pasangkan"
+            "value": "Pairing"
           }
         },
         "es": {
@@ -29312,7 +29312,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pasangkan Perangkat Baru"
+            "value": "Pairing Perangkat Baru"
           }
         },
         "es": {
@@ -29395,7 +29395,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terpasang. Sekarang sambungkan dengan alamat di layar nirkabel utama."
+            "value": "Pairing berhasil. Sekarang sambungkan dengan alamat di layar nirkabel utama."
           }
         },
         "es": {
@@ -29478,7 +29478,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kode pemasangan"
+            "value": "Kode pairing"
           }
         },
         "es": {
@@ -31470,7 +31470,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Daya"
+            "value": "Tombol Daya"
           }
         },
         "es": {
@@ -32549,7 +32549,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketuk cepat"
+            "value": "Tap cepat"
           }
         },
         "es": {
@@ -33047,7 +33047,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terbaru"
+            "value": "Aplikasi Terbaru"
           }
         },
         "es": {
@@ -33960,7 +33960,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Segarkan"
+            "value": "Refresh"
           }
         },
         "es": {
@@ -34043,7 +34043,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Segarkan Inspector"
+            "value": "Refresh Inspector"
           }
         },
         "es": {
@@ -35371,7 +35371,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Putar"
+            "value": "Putar Layar"
           }
         },
         "es": {
@@ -35703,7 +35703,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Simpan gambar layar ke Mac Anda"
+            "value": "Simpan gambar layar ke Mac"
           }
         },
         "es": {
@@ -36201,7 +36201,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tangkapan Layar"
+            "value": "Screenshot"
           }
         },
         "es": {
@@ -36367,7 +36367,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tangkapan Layar"
+            "value": "Screenshot"
           }
         },
         "es": {
@@ -36865,7 +36865,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilih panggilan untuk melihat request dan response-nya."
+            "value": "Pilih request untuk melihat detail request dan response-nya."
           }
         },
         "es": {
@@ -37197,7 +37197,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kirim lalu lintas lewat Mac ini"
+            "value": "Kirim traffic lewat Mac ini"
           }
         },
         "es": {
@@ -37612,7 +37612,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diatur per app di Bahasa & Wilayah"
+            "value": "Diatur per aplikasi di Bahasa & Wilayah"
           }
         },
         "es": {
@@ -38110,7 +38110,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tampilkan Rail Kontrol"
+            "value": "Tampilkan Panel Kontrol"
           }
         },
         "es": {
@@ -39438,7 +39438,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tampil di Dock selama app berjalan"
+            "value": "Tampil di Dock selama aplikasi berjalan"
           }
         },
         "es": {
@@ -39521,7 +39521,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bisukan panggilan dan banner di ponsel saat Anda bermain"
+            "value": "Senyapkan panggilan dan notifikasi di ponsel saat main"
           }
         },
         "es": {
@@ -39604,7 +39604,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bisukan atau pulihkan suara ponsel di Mac ini"
+            "value": "Mute atau nyalakan lagi suara ponsel di Mac ini"
           }
         },
         "es": {
@@ -39687,7 +39687,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Membisukan panggilan dan banner saat Anda bermain. Dimatikan lagi saat Anda memutus koneksi."
+            "value": "Menyenyapkan panggilan dan notifikasi saat main. Dimatikan lagi saat koneksi diputus."
           }
         },
         "es": {
@@ -40268,7 +40268,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mulai Merekam"
+            "value": "Mulai Rekam"
           }
         },
         "es": {
@@ -43256,7 +43256,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketukan per detik"
+            "value": "Tap per detik"
           }
         },
         "es": {
@@ -43339,7 +43339,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Templat"
+            "value": "Template"
           }
         },
         "es": {
@@ -43588,7 +43588,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nama itu tidak dapat dipakai."
+            "value": "Nama itu tidak bisa dipakai."
           }
         },
         "es": {
@@ -44086,7 +44086,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi dibuka di layarnya sendiri yang mengikuti ukuran jendela, jadi tanpa bar hitam. Layar ponsel sendiri tidak dicerminkan selama ini aktif. Saat Anda memutus koneksi, aplikasi kembali ke ponsel."
+            "value": "Aplikasi dibuka di layarnya sendiri yang mengikuti ukuran jendela, jadi tanpa bar hitam. Layar ponsel sendiri tidak dicerminkan selama ini aktif. Saat kamu memutus koneksi, aplikasi kembali ke ponsel."
           }
         },
         "es": {
@@ -44252,7 +44252,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Papan klip tidak berisi teks untuk diimpor"
+            "value": "Clipboard tidak berisi teks untuk diimpor"
           }
         },
         "es": {
@@ -47074,7 +47074,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lalu lintas"
+            "value": "Traffic"
           }
         },
         "es": {
@@ -47821,7 +47821,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nyalakan “Kirim lalu lintas lewat Mac ini” untuk melihat permintaan ponsel."
+            "value": "Nyalakan “Kirim traffic lewat Mac ini” untuk melihat request dari ponsel."
           }
         },
         "es": {
@@ -48900,7 +48900,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bunyikan"
+            "value": "Unmute"
           }
         },
         "es": {
@@ -48983,7 +48983,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bunyikan Audio"
+            "value": "Unmute Audio"
           }
         },
         "es": {
@@ -49481,7 +49481,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pakai aplikasi di ponsel dan permintaannya muncul di sini."
+            "value": "Pakai aplikasi di ponsel, request-nya akan muncul di sini."
           }
         },
         "es": {
@@ -49564,7 +49564,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pakai aplikasi di depan"
+            "value": "Pakai aplikasi yang sedang dibuka"
           }
         },
         "es": {
@@ -49647,7 +49647,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pakai adb bawaan app"
+            "value": "Pakai adb bawaan aplikasi"
           }
         },
         "es": {
@@ -50311,7 +50311,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Volume Turun"
+            "value": "Turunkan Volume"
           }
         },
         "es": {
@@ -50394,7 +50394,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Volume Naik"
+            "value": "Naikkan Volume"
           }
         },
         "es": {
@@ -50726,7 +50726,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menunggu ponsel melakukan panggilan"
+            "value": "Menunggu request dari ponsel"
           }
         },
         "es": {
@@ -51473,7 +51473,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anda bisa mulai mirroring sekarang."
+            "value": "Sudah bisa mulai mirroring."
           }
         },
         "es": {
@@ -52054,7 +52054,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "md"
+            "value": "ms"
           }
         },
         "es": {
@@ -52884,7 +52884,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mati: menutup jendela memutus koneksi dan app tetap di Dock"
+            "value": "Mati: menutup jendela memutus koneksi dan aplikasi tetap di Dock"
           }
         },
         "es": {
@@ -53133,7 +53133,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panel Inspektur"
+            "value": "Panel Inspector"
           }
         },
         "es": {
@@ -54876,7 +54876,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengaturan proxy HP kembali normal saat dimatikan atau diputus. Kecepatan jaringan memperlambat lalu lintas lewat Mac ini, jadi nyalakan dulu. Aplikasi yang melewati proxy tidak diperlambat."
+            "value": "Pengaturan proxy HP kembali normal saat dimatikan atau diputus. Kecepatan jaringan memperlambat traffic lewat Mac ini, jadi nyalakan dulu. Aplikasi yang melewati proxy tidak diperlambat."
           }
         },
         "es": {
@@ -54959,7 +54959,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Intip isi aplikasi debug"
+            "value": "Inspect aplikasi debug"
           }
         },
         "es": {
@@ -55042,7 +55042,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mengintip isi %@"
+            "value": "Sedang inspect %@"
           }
         },
         "es": {
@@ -55125,7 +55125,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berhenti mengintip %@"
+            "value": "Berhenti inspect %@"
           }
         },
         "es": {
@@ -55291,7 +55291,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lihat isi panggilan HTTP dan HTTPS sebuah aplikasi. Hanya build debug yang bisa diintip, dan tanpa sertifikat."
+            "value": "Lihat isi request HTTP dan HTTPS sebuah aplikasi. Hanya build debug yang bisa di-inspect, dan tidak perlu sertifikat."
           }
         },
         "es": {
@@ -55374,7 +55374,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nyalakan “Kirim lalu lintas lewat Mac ini”, atau intip aplikasi debug, untuk melihat request."
+            "value": "Nyalakan “Kirim traffic lewat Mac ini”, atau inspect aplikasi debug, untuk melihat request."
           }
         },
         "es": {
@@ -55457,7 +55457,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lewat Mac, panggilan HTTPS hanya menampilkan alamat. Untuk melihat isinya, intip aplikasi debug."
+            "value": "Lewat Mac, request HTTPS hanya menampilkan alamat. Untuk melihat isinya, inspect aplikasi debug."
           }
         },
         "es": {
@@ -55540,7 +55540,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Android Studio tidak ditemukan. Mengintip isi aplikasi memakai inspektor bawaan Android Studio, jadi pasang di folder Applications."
+            "value": "Android Studio tidak ditemukan. Inspect aplikasi memakai inspector bawaan Android Studio, jadi instal dulu di folder Applications."
           }
         },
         "es": {
@@ -55789,7 +55789,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bukan build debug, jadi tidak bisa diintip. Hanya aplikasi yang dibuat debuggable yang bisa."
+            "value": "%@ bukan build debug, jadi tidak bisa di-inspect. Hanya aplikasi yang dibuat debuggable yang bisa."
           }
         },
         "es": {
@@ -55955,7 +55955,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi menolak inspektor: %@"
+            "value": "Aplikasi menolak inspector: %@"
           }
         },
         "es": {
@@ -56287,7 +56287,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "memulai inspektor"
+            "value": "memulai inspector"
           }
         },
         "es": {
@@ -56453,7 +56453,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi menghentikan inspektor."
+            "value": "Aplikasi menghentikan inspector."
           }
         },
         "es": {
@@ -56935,6 +56935,6314 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giấy phép"
+          }
+        }
+      }
+    },
+    "Game controls": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game controls"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol game"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controles del juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commandes de jeu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spielsteuerung"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controles do jogo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏控制"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲームコントロール"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게임 컨트롤"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Управление игрой"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyun denetimleri"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlli di gioco"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điều khiển game"
+          }
+        }
+      }
+    },
+    "Hide": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembunyikan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausblenden"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隠す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "숨기기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрыть"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizle"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ẩn"
+          }
+        }
+      }
+    },
+    "Ignore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignore"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abaikan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorieren"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "忽略"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無視"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무시"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Игнорировать"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yok say"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignora"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ qua"
+          }
+        }
+      }
+    },
+    "Key labels on the picture": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key labels on the picture"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label tombol di layar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiquetas de teclas en la imagen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étiquettes de touches sur l'image"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tastenbeschriftung im Bild"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rótulos de teclas na imagem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面上的按键标签"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面上のキーラベル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면의 키 라벨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подписи клавиш на экране"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntüdeki tuş etiketleri"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etichette dei tasti sull'immagine"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhãn phím trên màn hình"
+          }
+        }
+      }
+    },
+    "Reverse scroll direction": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reverse scroll direction"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balik arah scroll"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invertir la dirección del desplazamiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inverser le sens de défilement"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrollrichtung umkehren"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inverter a direção da rolagem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "反转滚动方向"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクロール方向を反転"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크롤 방향 반전"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обратить направление прокрутки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydırma yönünü ters çevir"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inverti la direzione di scorrimento"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đảo chiều cuộn"
+          }
+        }
+      }
+    },
+    "Scroll as usual": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll as usual"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll seperti biasa"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazar como siempre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défiler comme d'habitude"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie gewohnt scrollen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rolar normalmente"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照常滚动"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通常どおりスクロール"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "평소처럼 스크롤"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прокрутка как обычно"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her zamanki gibi kaydır"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scorri come al solito"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuộn như bình thường"
+          }
+        }
+      }
+    },
+    "Scroll speed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll speed"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kecepatan scroll"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad de desplazamiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse de défilement"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrollgeschwindigkeit"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade de rolagem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动速度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクロール速度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크롤 속도"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скорость прокрутки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydırma hızı"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocità di scorrimento"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tốc độ cuộn"
+          }
+        }
+      }
+    },
+    "Scrolling while a game keymap is on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrolling while a game keymap is on"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll saat keymap game aktif"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazamiento con un mapa de juego activo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défilement quand un keymap de jeu est actif"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrollen bei aktiver Spiel-Tastenbelegung"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rolagem com um mapa de jogo ativo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏键位映射开启时的滚动"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲームのキーマップが有効なときのスクロール"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게임 키맵이 켜져 있을 때의 스크롤"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прокрутка при включённой раскладке игры"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyun tuş haritası açıkken kaydırma"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scorrimento con una mappatura di gioco attiva"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuộn khi bản đồ phím game đang bật"
+          }
+        }
+      }
+    },
+    "Zoom": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩放"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ズーム"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확대/축소"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Масштаб"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yakınlaştır"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thu phóng"
+          }
+        }
+      }
+    },
+    "Drag the keys where you want them, then Save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag the keys where you want them, then Save"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geser tombol ke posisi yang diinginkan, lalu Simpan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra las teclas donde quieras y pulsa Guardar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites glisser les touches où vous voulez, puis Enregistrer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zieh die Tasten an die gewünschte Stelle und tippe auf Sichern"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arraste as teclas para onde quiser e toque em Salvar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把按键拖到想要的位置，然后点存储"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーを好きな位置へドラッグして、保存を押します"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키를 원하는 위치로 끌어다 놓고 저장을 누르세요"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перетащите клавиши куда нужно и нажмите «Сохранить»"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuşları istediğiniz yere sürükleyin, sonra Kaydet'e basın"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trascina i tasti dove vuoi, poi tocca Salva"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kéo các phím đến vị trí mong muốn rồi nhấn Lưu"
+          }
+        }
+      }
+    },
+    "Save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu"
+          }
+        }
+      }
+    },
+    "Save the new key positions?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save the new key positions?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan posisi tombol yang baru?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Guardar las nuevas posiciones de las teclas?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer les nouvelles positions des touches ?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Tastenpositionen sichern?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar as novas posições das teclas?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储新的按键位置？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しいキーの位置を保存しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 키 위치를 저장할까요?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить новые позиции клавиш?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni tuş konumları kaydedilsin mi?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvare le nuove posizioni dei tasti?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu vị trí phím mới?"
+          }
+        }
+      }
+    },
+    "%@ is updated and stays on, so you can keep playing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is updated and stays on, so you can keep playing."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ diperbarui dan tetap aktif, jadi kamu bisa lanjut main."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ se actualiza y sigue activo, así que puedes seguir jugando."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est mis à jour et reste actif, vous pouvez continuer à jouer."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wird aktualisiert und bleibt an, du kannst weiterspielen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ é atualizado e continua ativo, então você pode continuar jogando."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已更新并保持开启，你可以继续玩。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ が更新され、そのまま有効なのでプレイを続けられます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@이(가) 업데이트되고 계속 켜져 있어 그대로 플레이할 수 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ обновлена и остаётся включённой, можно продолжать играть."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ güncellenir ve açık kalır, oynamaya devam edebilirsiniz."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ viene aggiornata e resta attiva, puoi continuare a giocare."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ được cập nhật và vẫn bật, bạn có thể chơi tiếp."
+          }
+        }
+      }
+    },
+    "⌘E to edit, or hold a click for 3 s to move keys": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E to edit, or hold a click for 3 s to move keys"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E untuk edit, atau tahan klik 3 dtk untuk geser tombol"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E para editar, o mantén el clic 3 s para mover teclas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E pour modifier, ou maintenez le clic 3 s pour déplacer les touches"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E zum Bearbeiten, oder 3 s klicken und halten, um Tasten zu verschieben"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E para editar, ou segure o clique por 3 s para mover teclas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E 编辑，或按住点击 3 秒来移动按键"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E で編集、または3秒長押しでキーを移動"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E로 편집하거나 3초간 길게 눌러 키 이동"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E — редактировать, или удерживайте клик 3 с, чтобы двигать клавиши"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E ile düzenleyin veya tuşları taşımak için 3 sn basılı tutun"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E per modificare, o tieni premuto 3 s per spostare i tasti"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E để sửa, hoặc giữ nhấp 3 giây để di chuyển phím"
+          }
+        }
+      }
+    },
+    "Gaming mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaming mode"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode Gaming"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo Gaming"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode Gaming"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaming-Modus"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo Gaming"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏模式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲーミングモード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게이밍 모드"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Игровой режим"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyun modu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modalità Gaming"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chế độ Gaming"
+          }
+        }
+      }
+    },
+    "Label opacity": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label opacity"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opasitas label"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad de las etiquetas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacité des étiquettes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deckkraft der Beschriftung"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidade dos rótulos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签不透明度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ラベルの不透明度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라벨 불투명도"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прозрачность подписей"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiket opaklığı"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacità delle etichette"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Độ mờ của nhãn"
+          }
+        }
+      }
+    },
+    "Shows where each keymap control sits while you play. Off hides them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows where each keymap control sits while you play. Off hides them."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menampilkan posisi tiap kontrol keymap saat bermain. Mati menyembunyikannya."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra dónde está cada control del mapa mientras juegas. Desactivado los oculta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche l'emplacement de chaque contrôle du keymap pendant le jeu. Désactivé les masque."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt beim Spielen, wo jedes Element der Belegung liegt. Aus blendet sie aus."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra onde fica cada controle do mapa enquanto você joga. Desligado oculta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏时显示每个键位映射控件的位置。选“关”则隐藏。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレイ中に各キーマップ操作の位置を表示します。オフで非表示。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "플레이 중 각 키맵 컨트롤의 위치를 표시합니다. 끄면 숨겨집니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывает, где находится каждый элемент раскладки во время игры. «Выкл.» скрывает их."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynarken her tuş haritası denetiminin yerini gösterir. Kapalı gizler."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra dove si trova ogni controllo della mappatura mentre giochi. Disattivato li nasconde."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiển thị vị trí từng điều khiển của bản đồ phím khi chơi. Tắt sẽ ẩn chúng."
+          }
+        }
+      }
+    },
+    "Also adjustable from the game panel while you play": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also adjustable from the game panel while you play"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bisa juga diatur dari panel game saat bermain"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También se ajusta desde el panel del juego mientras juegas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglable aussi depuis le panneau de jeu pendant la partie"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch im Spielpanel während des Spielens einstellbar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Também ajustável pelo painel do jogo enquanto você joga"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏时也可在游戏面板中调整"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレイ中はゲームパネルからも調整できます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "플레이 중 게임 패널에서도 조정할 수 있습니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Также настраивается на игровой панели во время игры"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oynarken oyun panelinden de ayarlanabilir"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regolabile anche dal pannello di gioco mentre giochi"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cũng có thể chỉnh từ bảng game khi đang chơi"
+          }
+        }
+      }
+    },
+    "Faint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faint"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tenue"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discret"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dezent"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suave"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "淡"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "薄め"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "희미하게"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Едва заметно"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soluk"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tenue"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mờ nhạt"
+          }
+        }
+      }
+    },
+    "Medium": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittel"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Média"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "標準"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보통"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средняя"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orta"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vừa"
+          }
+        }
+      }
+    },
+    "Strong": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strong"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegas"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuerte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marqué"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kräftig"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forte"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "濃いめ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "진하게"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Яркая"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güçlü"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forte"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đậm"
+          }
+        }
+      }
+    },
+    "Could not save the keymap: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save the keymap: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap tidak bisa disimpan: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo guardar el mapa: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'enregistrer le keymap : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Belegung konnte nicht gesichert werden: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível salvar o mapa: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法存储键位映射：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーマップを保存できませんでした：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키맵을 저장할 수 없습니다: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сохранить раскладку: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuş haritası kaydedilemedi: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile salvare la mappatura: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể lưu bản đồ phím: %@"
+          }
+        }
+      }
+    },
+    "Game panel opacity": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game panel opacity"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opasitas panel game"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidad del panel de juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacité du panneau de jeu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deckkraft des Spielpanels"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacidade do painel de jogo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏面板不透明度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゲームパネルの不透明度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "게임 패널 불투명도"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прозрачность игровой панели"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oyun paneli opaklığı"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opacità del pannello di gioco"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Độ mờ của bảng game"
+          }
+        }
+      }
+    },
+    "How see-through the game panel and its small badge are until you point at them": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How see-through the game panel and its small badge are until you point at them"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seberapa transparan panel game dan badge kecilnya sampai kamu mengarahkan kursor ke sana"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto se transparentan el panel de juego y su insignia hasta que apuntas a ellos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À quel point le panneau de jeu et son badge sont transparents tant que vous ne les pointez pas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie durchsichtig das Spielpanel und sein kleines Symbol sind, bis du mit dem Zeiger darauf zeigst"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quão transparentes o painel de jogo e o seu selo ficam até você apontar para eles"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在你指向之前，游戏面板及其小徽标的透明程度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポインターを合わせるまでの、ゲームパネルと小さなバッジの透け具合"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "포인터를 올리기 전까지 게임 패널과 작은 배지가 얼마나 투명한지"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Насколько прозрачны игровая панель и её значок, пока вы не наведёте на них курсор"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşaretçiyi üzerine getirene kadar oyun panelinin ve küçük rozetinin ne kadar saydam olacağı"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto sono trasparenti il pannello di gioco e il suo badge finché non ci punti sopra"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bảng game và huy hiệu nhỏ trong suốt đến mức nào cho đến khi bạn trỏ vào"
+          }
+        }
+      }
+    },
+    "CPU temperature": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU temperature"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suhu CPU"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperatura de la CPU"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Température du processeur"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU-Temperatur"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperatura da CPU"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU 温度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU 温度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU 온도"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Температура процессора"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU sıcaklığı"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperatura della CPU"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhiệt độ CPU"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa"
+          }
+        }
+      }
+    },
+    "Delete Profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Profile"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus profil"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar perfil"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer le profil"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil löschen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir perfil"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除配置文件"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロファイルを削除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "프로필 삭제"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить профиль"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profili sil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina profilo"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa hồ sơ"
+          }
+        }
+      }
+    },
+    "Move to Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Trash"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan ke Sampah"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a la papelera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer dans la corbeille"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Papierkorb legen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover para o Lixo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移到废纸篓"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱に入れる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴지통으로 이동"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переместить в Корзину"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çöp Sepeti'ne taşı"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sposta nel Cestino"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển vào Thùng rác"
+          }
+        }
+      }
+    },
+    "Delete “%@”?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete “%@”?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus “%@”?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar “%@”?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer “%@” ?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ löschen?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir “%@”?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除“%@”？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”を削除しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”을(를) 삭제할까요?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить «%@»?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” silinsin mi?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminare “%@”?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa “%@”?"
+          }
+        }
+      }
+    },
+    "It moves to the Trash, so you can put it back from there.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It moves to the Trash, so you can put it back from there."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dipindahkan ke Sampah, jadi masih bisa dikembalikan dari sana."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se mueve a la papelera, así que puedes recuperarlo desde allí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il est placé dans la corbeille, vous pouvez donc le restaurer depuis là."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wird in den Papierkorb gelegt, du kannst es dort wiederherstellen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai para o Lixo, então você pode restaurá-lo de lá."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它会移到废纸篓，你可以从那里放回。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱に移動するので、そこから元に戻せます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴지통으로 이동하므로 거기서 복원할 수 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Он переместится в Корзину, и вы сможете восстановить его оттуда."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çöp Sepeti'ne taşınır, oradan geri alabilirsin."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viene spostato nel Cestino, così puoi recuperarlo da lì."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mục này được chuyển vào Thùng rác, bạn có thể khôi phục từ đó."
+          }
+        }
+      }
+    },
+    "Moved “%@” to the Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moved “%@” to the Trash"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” dipindahkan ke Sampah"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” movido a la papelera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” placé dans la corbeille"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ in den Papierkorb gelegt"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” movido para o Lixo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”已移到废纸篓"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”をゴミ箱に移動しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”을(를) 휴지통으로 이동함"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» перемещён в Корзину"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” Çöp Sepeti'ne taşındı"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” spostato nel Cestino"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chuyển “%@” vào Thùng rác"
+          }
+        }
+      }
+    },
+    "Could not delete the keymap: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not delete the keymap: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak bisa menghapus keymap: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo eliminar el keymap: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de supprimer le keymap : %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap konnte nicht gelöscht werden: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível excluir o keymap: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法删除按键映射：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーマップを削除できませんでした: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키맵을 삭제할 수 없음: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось удалить раскладку: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap silinemedi: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile eliminare il keymap: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể xóa keymap: %@"
+          }
+        }
+      }
+    },
+    "Import": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impor"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importieren"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込む"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져오기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортировать"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçe aktar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập"
+          }
+        }
+      }
+    },
+    "Buttons": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buttons"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tombol"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boutons"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasten"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botões"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按钮"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボタン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "버튼"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кнопки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düğmeler"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsanti"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nút"
+          }
+        }
+      }
+    },
+    "Joysticks": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joysticks"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joystick"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joysticks"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joysticks"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joysticks"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joysticks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摇杆"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ジョイスティック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "조이스틱"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Джойстики"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joystick'ler"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joystick"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần điều khiển"
+          }
+        }
+      }
+    },
+    "Free-look": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free-look"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free-look"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista libre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vue libre"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freie Sicht"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visão livre"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自由视角"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フリールック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자유 시점"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свободный обзор"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbest bakış"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visuale libera"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhìn tự do"
+          }
+        }
+      }
+    },
+    "Mouse buttons": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mouse buttons"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tombol mouse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botones del ratón"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boutons de souris"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maustasten"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botões do mouse"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标按键"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マウスボタン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마우스 버튼"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кнопки мыши"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fare düğmeleri"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsanti del mouse"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nút chuột"
+          }
+        }
+      }
+    },
+    "Skill-shots": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill-shots"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill-shot"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill-shots"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill-shots"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill-Shots"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill-shots"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "技能指向"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキルショット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스킬샷"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скиллшоты"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill-shot'lar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill-shot"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill-shot"
+          }
+        }
+      }
+    },
+    "Macros": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macros"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macros"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makros"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macros"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宏"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マクロ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매크로"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Макросы"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makrolar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macro"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macro"
+          }
+        }
+      }
+    },
+    "No elements.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No elements."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada elemen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin elementos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun élément."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Elemente."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum elemento."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有元素。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要素がありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "요소가 없습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет элементов."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öğe yok."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun elemento."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có phần tử nào."
+          }
+        }
+      }
+    },
+    "Import the keymap “%@”?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import the keymap “%@”?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impor keymap “%@”?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Importar el keymap “%@”?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer le keymap “%@” ?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap „%@“ importieren?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar o keymap “%@”?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入按键映射“%@”？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーマップ“%@”を読み込みますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키맵 “%@”을(를) 가져올까요?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортировать раскладку «%@»?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” keymap'i içe aktarılsın mı?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importare il keymap “%@”?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập keymap “%@”?"
+          }
+        }
+      }
+    },
+    "Macros (%lld recorded touches, %@ s) replay on your phone when you press their key.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macros (%lld recorded touches, %@ s) replay on your phone when you press their key."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makro (%lld sentuhan terekam, %@ dtk) diputar ulang di ponsel saat kamu menekan tombolnya."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las macros (%lld toques grabados, %@ s) se repiten en tu teléfono al pulsar su tecla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les macros (%lld appuis enregistrés, %@ s) sont rejouées sur votre téléphone quand vous appuyez sur leur touche."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makros (%lld aufgezeichnete Berührungen, %@ s) werden auf deinem Telefon abgespielt, wenn du ihre Taste drückst."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As macros (%lld toques gravados, %@ s) são repetidas no seu celular quando você pressiona a tecla delas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宏（%lld 次已录制的触摸，%@ 秒）会在你按下对应按键时在手机上重放。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マクロ（記録されたタッチ %lld 回、%@ 秒）は、キーを押すとスマートフォンで再生されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매크로(기록된 터치 %lld회, %@초)는 해당 키를 누르면 휴대전화에서 재생됩니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Макросы (%lld записанных касаний, %@ с) воспроизводятся на телефоне при нажатии их клавиши."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makrolar (%lld kaydedilmiş dokunuş, %@ sn) tuşlarına bastığında telefonunda yeniden oynatılır."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le macro (%lld tocchi registrati, %@ s) vengono riprodotte sul telefono quando premi il loro tasto."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macro (%lld lần chạm đã ghi, %@ giây) sẽ được phát lại trên điện thoại khi bạn nhấn phím của chúng."
+          }
+        }
+      }
+    },
+    "It switches on by itself whenever %@ is open on the phone, and then takes over its keys.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It switches on by itself whenever %@ is open on the phone, and then takes over its keys."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap ini menyala sendiri setiap kali %@ terbuka di ponsel, lalu mengambil alih tombolnya."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se activa solo cada vez que %@ está abierto en el teléfono y entonces toma el control de sus teclas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il s'active tout seul dès que %@ est ouvert sur le téléphone, puis prend le contrôle de ses touches."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es schaltet sich von selbst ein, sobald %@ auf dem Telefon geöffnet ist, und übernimmt dann dessen Tasten."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ele liga sozinho sempre que %@ está aberto no celular e então assume as teclas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每当手机上打开 %@ 时它会自动启用，并接管其按键。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スマートフォンで %@ を開くたびに自動でオンになり、そのキーを引き継ぎます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴대전화에서 %@ 이(가) 열릴 때마다 자동으로 켜지고 해당 키를 넘겨받습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включается сам, когда на телефоне открыто %@, и берёт на себя его клавиши."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonda %@ her açıldığında kendiliğinden açılır ve tuşlarını devralır."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si attiva da solo ogni volta che %@ è aperto sul telefono e poi prende il controllo dei suoi tasti."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự bật mỗi khi %@ được mở trên điện thoại, rồi tiếp quản các phím của nó."
+          }
+        }
+      }
+    },
+    "Free-look captures and hides your mouse pointer while it is on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free-look captures and hides your mouse pointer while it is on."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free-look mengunci dan menyembunyikan kursor mouse selama aktif."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vista libre captura y oculta el puntero del ratón mientras está activa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La vue libre capture et masque votre pointeur de souris tant qu'elle est active."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die freie Sicht fängt den Mauszeiger ein und blendet ihn aus, solange sie aktiv ist."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A visão livre captura e oculta o ponteiro do mouse enquanto estiver ativa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自由视角开启时会捕获并隐藏鼠标指针。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フリールックがオンの間は、マウスポインターを取り込んで非表示にします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자유 시점이 켜져 있는 동안 마우스 포인터를 가두고 숨깁니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока свободный обзор включён, он захватывает и скрывает указатель мыши."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serbest bakış açıkken fare imlecini yakalar ve gizler."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La visuale libera cattura e nasconde il puntatore del mouse mentre è attiva."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhìn tự do sẽ bắt và ẩn con trỏ chuột khi đang bật."
+          }
+        }
+      }
+    },
+    "You already have a keymap with this name; this one is saved as “%@” and nothing is replaced.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You already have a keymap with this name; this one is saved as “%@” and nothing is replaced."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sudah ada keymap dengan nama ini; yang ini disimpan sebagai “%@” dan tidak ada yang diganti."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya tienes un keymap con este nombre; este se guarda como “%@” y no se reemplaza nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez déjà un keymap portant ce nom ; celui-ci est enregistré sous « %@ » et rien n'est remplacé."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast bereits ein Keymap mit diesem Namen; dieses wird als „%@“ gesichert und nichts wird ersetzt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você já tem um keymap com este nome; este é salvo como “%@” e nada é substituído."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已有同名的按键映射；这个将另存为“%@”，不会替换任何内容。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じ名前のキーマップが既にあります。これは“%@”として保存され、何も置き換えられません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같은 이름의 키맵이 이미 있습니다. 이 키맵은 “%@”(으)로 저장되며 아무것도 바뀌지 않습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У вас уже есть раскладка с таким именем; эта сохранится как «%@», ничего не заменится."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu adda bir keymap zaten var; bu “%@” olarak kaydedilir ve hiçbir şey değiştirilmez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai già un keymap con questo nome; questo viene salvato come “%@” e non viene sostituito nulla."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã có keymap trùng tên; keymap này được lưu thành “%@” và không có gì bị thay thế."
+          }
+        }
+      }
+    },
+    "TEMP": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEMP"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SUHU"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEMP"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEMP"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEMP"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEMP"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "温度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "温度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "온도"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ТЕМП"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SICAK"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEMP"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NHIỆT"
+          }
+        }
+      }
+    },
+    "Keymap paused while the phone's keyboard is open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap paused while the phone's keyboard is open"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap dijeda saat keyboard ponsel muncul"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap en pausa mientras el teclado del teléfono está abierto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap suspendu pendant que le clavier du téléphone est ouvert"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap pausiert, solange die Tastatur des Telefons offen ist"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap pausado enquanto o teclado do celular está aberto"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机键盘打开期间按键映射已暂停"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スマートフォンのキーボード表示中はキーマップを一時停止しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴대전화 키보드가 열려 있는 동안 키맵이 일시 중지됨"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раскладка приостановлена, пока открыта клавиатура телефона"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonun klavyesi açıkken keymap duraklatıldı"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap sospeso finché la tastiera del telefono è aperta"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã tạm dừng keymap khi bàn phím điện thoại đang mở"
+          }
+        }
+      }
+    },
+    "Keymap back on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap back on"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap aktif lagi"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap activado de nuevo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap réactivé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap wieder an"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap ligado de novo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按键映射已恢复"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーマップを元に戻しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키맵 다시 켜짐"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раскладка снова включена"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap tekrar açık"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap di nuovo attivo"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã bật lại keymap"
+          }
+        }
+      }
+    },
+    "Pause the keymap while the phone's keyboard is open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause the keymap while the phone's keyboard is open"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeda keymap saat keyboard ponsel terbuka"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar el keymap mientras el teclado del teléfono está abierto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspendre le keymap quand le clavier du téléphone est ouvert"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap pausieren, solange die Tastatur des Telefons offen ist"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar o keymap enquanto o teclado do celular estiver aberto"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机键盘打开时暂停按键映射"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スマートフォンのキーボード表示中はキーマップを一時停止"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴대전화 키보드가 열려 있는 동안 키맵 일시 중지"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приостанавливать раскладку, пока открыта клавиатура телефона"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonun klavyesi açıkken keymap'i duraklat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sospendi il keymap mentre la tastiera del telefono è aperta"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạm dừng keymap khi bàn phím điện thoại đang mở"
+          }
+        }
+      }
+    },
+    "Turns the keymap off while the phone shows its on-screen keyboard so you can type, then back on when it closes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turns the keymap off while the phone shows its on-screen keyboard so you can type, then back on when it closes."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mematikan keymap selama ponsel menampilkan keyboard di layar agar kamu bisa mengetik, lalu menyalakannya lagi saat keyboard menutup."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactiva el keymap mientras el teléfono muestra su teclado en pantalla para que puedas escribir, y lo reactiva al cerrarse."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactive le keymap tant que le téléphone affiche son clavier à l'écran pour que vous puissiez écrire, puis le réactive à sa fermeture."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaltet das Keymap aus, solange das Telefon seine Bildschirmtastatur zeigt, damit du tippen kannst, und danach wieder ein."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desliga o keymap enquanto o celular mostra o teclado na tela para você poder digitar, e liga de novo quando ele fecha."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手机显示屏幕键盘期间关闭按键映射，方便你输入文字；键盘收起后自动恢复。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スマートフォンの画面キーボードが表示されている間はキーマップをオフにして入力できるようにし、閉じたら元に戻します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴대전화에 화면 키보드가 보이는 동안 키맵을 꺼서 입력할 수 있게 하고, 닫히면 다시 켭니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отключает раскладку, пока на телефоне показана экранная клавиатура, чтобы вы могли печатать, и включает её снова после закрытия."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefon ekran klavyesini gösterirken keymap'i kapatır, böylece yazabilirsin; klavye kapanınca tekrar açar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattiva il keymap mentre il telefono mostra la tastiera su schermo così puoi scrivere, e lo riattiva alla chiusura."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tắt keymap khi điện thoại hiện bàn phím trên màn hình để bạn gõ chữ, rồi bật lại khi bàn phím đóng."
+          }
+        }
+      }
+    },
+    "This app draws its own interface, so only a few elements can be listed. The colour picker, design overlay and grid still work on the picture.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app draws its own interface, so only a few elements can be listed. The colour picker, design overlay and grid still work on the picture."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi ini menggambar tampilannya sendiri, jadi hanya sedikit elemen yang bisa dicantumkan. Pipet warna, overlay desain, dan grid tetap bisa dipakai di gambar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta aplicación dibuja su propia interfaz, así que solo se pueden listar unos pocos elementos. El selector de color, la superposición de diseño y la cuadrícula siguen funcionando sobre la imagen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette application dessine sa propre interface, donc seuls quelques éléments peuvent être listés. La pipette de couleur, la superposition de design et la grille fonctionnent toujours sur l'image."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese App zeichnet ihre Oberfläche selbst, daher lassen sich nur wenige Elemente auflisten. Farbpipette, Design-Overlay und Raster funktionieren weiterhin auf dem Bild."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este app desenha a própria interface, então poucos elementos podem ser listados. O conta-gotas de cor, a sobreposição de design e a grade continuam funcionando na imagem."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此应用自己绘制界面，因此只能列出少数元素。取色器、设计叠加层和网格仍可用于画面。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリは独自にUIを描画するため、一覧にできる要素はわずかです。スポイト、デザインオーバーレイ、グリッドは映像上で引き続き使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앱은 자체적으로 화면을 그려서 나열할 수 있는 요소가 몇 개뿐입니다. 색상 추출기, 디자인 오버레이, 그리드는 화면에서 계속 사용할 수 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это приложение рисует интерфейс само, поэтому можно показать лишь несколько элементов. Пипетка, наложение дизайна и сетка по-прежнему работают на изображении."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulama arayüzünü kendisi çiziyor, bu yüzden yalnızca birkaç öğe listelenebilir. Renk seçici, tasarım katmanı ve ızgara görüntü üzerinde çalışmaya devam eder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa app disegna da sola la propria interfaccia, quindi si possono elencare solo pochi elementi. Contagocce, sovrapposizione di design e griglia funzionano ancora sull'immagine."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng này tự vẽ giao diện nên chỉ liệt kê được vài phần tử. Công cụ chọn màu, lớp phủ thiết kế và lưới vẫn dùng được trên hình ảnh."
+          }
+        }
+      }
+    },
+    "A web page is shown inside this app. Its elements appear once the page has been read; press Refresh if the list looks short.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A web page is shown inside this app. Its elements appear once the page has been read; press Refresh if the list looks short."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi ini menampilkan halaman web. Isinya baru muncul setelah halaman terbaca; tekan Refresh kalau daftarnya terlihat pendek."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta aplicación muestra una página web. Sus elementos aparecen cuando la página se ha leído; pulsa Actualizar si la lista parece corta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une page web est affichée dans cette application. Ses éléments apparaissent une fois la page lue ; appuyez sur Actualiser si la liste semble courte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In dieser App wird eine Webseite angezeigt. Ihre Elemente erscheinen, sobald die Seite gelesen wurde; tippe auf Aktualisieren, wenn die Liste kurz wirkt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma página da web é exibida dentro deste app. Seus elementos aparecem depois que a página é lida; toque em Atualizar se a lista parecer curta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此应用内显示了一个网页。页面读取后其元素才会出现；若列表看起来很短，请点按“刷新”。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリ内にウェブページが表示されています。ページが読み込まれると要素が表示されます。一覧が短い場合は「更新」を押してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앱 안에 웹 페이지가 표시되고 있습니다. 페이지를 읽은 뒤에 요소가 나타나며, 목록이 짧아 보이면 새로 고침을 누르세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В этом приложении показана веб-страница. Её элементы появятся после чтения страницы; нажмите «Обновить», если список кажется коротким."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulamanın içinde bir web sayfası gösteriliyor. Öğeleri sayfa okunduktan sonra görünür; liste kısa görünüyorsa Yenile'ye bas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In questa app è mostrata una pagina web. I suoi elementi compaiono dopo la lettura della pagina; premi Aggiorna se l'elenco sembra corto."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một trang web đang hiển thị trong ứng dụng này. Các phần tử xuất hiện sau khi trang được đọc; nhấn Làm mới nếu danh sách có vẻ ngắn."
+          }
+        }
+      }
+    },
+    "Run Selected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run Selected"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jalankan yang dipilih"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejecutar selección"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exécuter la sélection"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswahl ausführen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Executar seleção"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行所选内容"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択範囲を実行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택 항목 실행"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выполнить выделенное"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçileni çalıştır"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esegui selezione"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạy phần đã chọn"
+          }
+        }
+      }
+    },
+    "Select a single statement to run.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a single statement to run."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih satu statement saja untuk dijalankan."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona una sola instrucción para ejecutar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez une seule instruction à exécuter."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle nur eine Anweisung zum Ausführen aus."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione apenas uma instrução para executar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请只选择一条语句来运行。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実行するステートメントは1つだけ選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실행할 구문을 하나만 선택하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите для запуска только одну инструкцию."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalıştırmak için tek bir ifade seç."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona una sola istruzione da eseguire."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy chọn một câu lệnh duy nhất để chạy."
+          }
+        }
+      }
+    },
+    "Runs the selected text, or the statement at the cursor (⌘↩)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs the selected text, or the statement at the cursor (⌘↩)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menjalankan teks yang dipilih, atau statement di posisi kursor (⌘↩)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejecuta el texto seleccionado o la instrucción donde está el cursor (⌘↩)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exécute le texte sélectionné ou l'instruction au niveau du curseur (⌘↩)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Führt den ausgewählten Text oder die Anweisung an der Einfügemarke aus (⌘↩)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Executa o texto selecionado ou a instrução no cursor (⌘↩)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行所选文本，或光标所在的语句 (⌘↩)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したテキスト、または カーソル位置のステートメントを実行します (⌘↩)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 텍스트 또는 커서 위치의 구문을 실행합니다 (⌘↩)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выполняет выделенный текст или инструкцию под курсором (⌘↩)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili metni veya imlecin bulunduğu ifadeyi çalıştırır (⌘↩)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esegue il testo selezionato o l'istruzione al cursore (⌘↩)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạy đoạn văn bản đã chọn, hoặc câu lệnh tại con trỏ (⌘↩)"
+          }
+        }
+      }
+    },
+    "All rows": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All rows"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semua baris"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las filas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les lignes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Zeilen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas as linhas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有行"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 행"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все строки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm satırlar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutte le righe"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tất cả các hàng"
+          }
+        }
+      }
+    },
+    "Count rows": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count rows"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hitung baris"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contar filas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compter les lignes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeilen zählen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contar linhas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计行数"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "行数をカウント"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "행 개수 세기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подсчитать строки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satırları say"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conta righe"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đếm số hàng"
+          }
+        }
+      }
+    },
+    "Tables and views": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tables and views"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabel dan view"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablas y vistas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tables et vues"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabellen und Ansichten"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabelas e views"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表和视图"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テーブルとビュー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "테이블 및 뷰"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Таблицы и представления"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablolar ve görünümler"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabelle e viste"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bảng và view"
+          }
+        }
+      }
+    },
+    "Count by %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count by %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hitung per %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contar por %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compter par %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach %@ zählen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contar por %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 %@ 统计"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ごとにカウント"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 기준으로 개수 세기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подсчёт по %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ değerine göre say"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conta per %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đếm theo %@"
+          }
+        }
+      }
+    },
+    "Distinct %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distinct %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nilai unik %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ distintos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ distincts"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschiedene %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ distintos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不重复的 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の重複なし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 고유 값"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уникальные %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benzersiz %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ distinti"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ duy nhất"
+          }
+        }
+      }
+    },
+    "Scroll profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll profile"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil scroll"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfil de desplazamiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil de défilement"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrollprofil"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfil de rolagem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动配置"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクロールプロファイル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크롤 프로필"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Профиль прокрутки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydırma profili"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilo di scorrimento"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hồ sơ cuộn"
+          }
+        }
+      }
+    },
+    "Each mode keeps its own scroll feel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each mode keeps its own scroll feel"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiap mode punya rasa scroll sendiri"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada modo mantiene su propio desplazamiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque mode garde son propre défilement"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Modus behält sein eigenes Scrollgefühl"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada modo mantém sua própria rolagem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每种模式都有自己的滚动手感"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モードごとに独自のスクロール感を保ちます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모드마다 고유한 스크롤 느낌을 유지합니다"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У каждого режима своя прокрутка"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her mod kendi kaydırma hissini korur"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni modalità mantiene il proprio scorrimento"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mỗi chế độ giữ cảm giác cuộn riêng"
+          }
+        }
+      }
+    },
+    "Scroll acceleration": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll acceleration"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akselerasi scroll"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceleración del desplazamiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accélération du défilement"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrollbeschleunigung"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceleração da rolagem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动加速"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクロール加速"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크롤 가속"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ускорение прокрутки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydırma ivmesi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accelerazione di scorrimento"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gia tốc cuộn"
+          }
+        }
+      }
+    },
+    "A fast swipe goes further than a slow one. 0 keeps the speed the same.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fast swipe goes further than a slow one. 0 keeps the speed the same."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe cepat lebih jauh daripada yang pelan. 0 membuat kecepatannya selalu sama."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un gesto rápido llega más lejos que uno lento. 0 mantiene la misma velocidad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un balayage rapide va plus loin qu'un lent. 0 garde la même vitesse."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine schnelle Wischgeste geht weiter als eine langsame. 0 hält die Geschwindigkeit gleich."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um gesto rápido vai mais longe que um lento. 0 mantém a mesma velocidade."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速滑动比慢速滑动走得更远。0 表示速度保持不变。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速くスワイプするほど遠くまで動きます。0 なら速度は一定です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빠르게 스와이프하면 느린 스와이프보다 더 멀리 갑니다. 0이면 속도가 일정합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстрый свайп уходит дальше медленного. 0 — скорость всегда одинаковая."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı kaydırma yavaş olandan daha uzağa gider. 0 hızı sabit tutar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uno swipe veloce arriva più lontano di uno lento. 0 mantiene la stessa velocità."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuốt nhanh đi xa hơn vuốt chậm. 0 giữ tốc độ không đổi."
+          }
+        }
+      }
+    },
+    "Reset scroll profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset scroll profile"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset profil scroll"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restablecer perfil de desplazamiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser le profil de défilement"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrollprofil zurücksetzen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redefinir perfil de rolagem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置滚动配置"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクロールプロファイルをリセット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크롤 프로필 초기화"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить профиль прокрутки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydırma profilini sıfırla"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina profilo di scorrimento"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt lại hồ sơ cuộn"
+          }
+        }
+      }
+    },
+    "Custom scrolling for this game": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom scrolling for this game"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll khusus untuk game ini"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazamiento propio para este juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défilement personnalisé pour ce jeu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigenes Scrollen für dieses Spiel"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rolagem própria para este jogo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为此游戏自定义滚动"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このゲーム専用のスクロール"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 게임 전용 스크롤"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Своя прокрутка для этой игры"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu oyun için özel kaydırma"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scorrimento personalizzato per questo gioco"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuộn riêng cho game này"
+          }
+        }
+      }
+    },
+    "While the keymap is on": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While the keymap is on"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat keymap menyala"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con el keymap activado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand le keymap est actif"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solange das Keymap an ist"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com o keymap ativado"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "键位映射开启时"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーマップがオンのとき"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키맵이 켜져 있을 때"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока раскладка включена"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keymap açıkken"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con il keymap attivo"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi keymap đang bật"
+          }
+        }
+      }
+    },
+    "Off: this game follows the scrolling choices in Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off: this game follows the scrolling choices in Settings."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mati: game ini mengikuti pilihan scroll di Pengaturan."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado: este juego sigue los ajustes de desplazamiento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé : ce jeu suit les réglages de défilement."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus: Dieses Spiel folgt den Scroll-Einstellungen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desativado: este jogo segue os ajustes de rolagem."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭：此游戏沿用设置中的滚动选项。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフ：このゲームは設定のスクロール項目に従います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꺼짐: 이 게임은 설정의 스크롤 옵션을 따릅니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выкл.: игра использует настройки прокрутки."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı: bu oyun Ayarlar'daki kaydırma seçeneklerini izler."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off: questo gioco segue le impostazioni di scorrimento."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tắt: game này dùng cài đặt cuộn chung."
+          }
+        }
+      }
+    },
+    "Scrolling": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrolling"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desplazamiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Défilement"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrollen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rolagem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクロール"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크롤"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прокрутка"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydırma"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scorrimento"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuộn"
+          }
+        }
+      }
+    },
+    "Tap tolerance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap tolerance"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toleransi tap"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolerancia de toque"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolérance de tap"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipptoleranz"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolerância de toque"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按容差"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップの許容範囲"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탭 허용 범위"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Допуск касания"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokunma toleransı"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolleranza del tap"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dung sai chạm"
+          }
+        }
+      }
+    },
+    "How far the pointer can wobble during a click before it counts as a drag. Raise it if taps turn into tiny drags.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How far the pointer can wobble during a click before it counts as a drag. Raise it if taps turn into tiny drags."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seberapa jauh pointer boleh bergeser saat klik sebelum dianggap geser. Naikkan kalau tap berubah jadi geseran kecil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto puede moverse el puntero durante un clic antes de contar como arrastre. Súbelo si los toques se vuelven arrastres mínimos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance dont le pointeur peut bouger pendant un clic avant d'être pris pour un glissement. Augmentez si les taps deviennent de petits glissements."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie weit der Zeiger beim Klick wackeln darf, bevor es als Ziehen zählt. Erhöhen, wenn Taps zu kleinen Wischern werden."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto o ponteiro pode tremer durante um clique antes de virar arrasto. Aumente se os toques virarem pequenos arrastos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击时指针可抖动多远才算拖动。如果点按变成了小幅拖动，请调大。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリック中にポインタがどれだけ動いてもドラッグ扱いにしないか。タップが小さなドラッグになる場合は大きくしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클릭하는 동안 포인터가 얼마나 흔들려도 드래그로 보지 않을지 정합니다. 탭이 작은 드래그가 되면 값을 높이세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Насколько может дрогнуть указатель при клике, прежде чем это станет перетаскиванием. Увеличьте, если касания превращаются в мелкие перетаскивания."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tıklama sırasında imlecin sürükleme sayılmadan ne kadar oynayabileceği. Dokunmalar küçük sürüklemelere dönüşüyorsa artırın."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto il puntatore può muoversi durante un clic prima di contare come trascinamento. Aumenta se i tap diventano piccoli trascinamenti."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con trỏ được rung bao xa khi nhấp trước khi bị coi là kéo. Tăng lên nếu chạm bị thành kéo nhỏ."
+          }
+        }
+      }
+    },
+    "Pinch sensitivity": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinch sensitivity"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensitivitas pinch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensibilidad del pellizco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensibilité du pincement"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinch-Empfindlichkeit"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensibilidade do pinça"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "捏合灵敏度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ピンチの感度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "핀치 감도"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чувствительность щипка"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıkıştırma hassasiyeti"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensibilità del pizzico"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Độ nhạy chụm"
+          }
+        }
+      }
+    },
+    "How much a trackpad pinch zooms the phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much a trackpad pinch zooms the phone"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seberapa jauh pinch di trackpad memperbesar layar ponsel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto hace zoom el pellizco del trackpad en el teléfono"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De combien un pincement du trackpad zoome le téléphone"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie stark eine Trackpad-Pinch-Geste das Telefon zoomt"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto o pinça do trackpad dá zoom no celular"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触控板捏合对手机的缩放幅度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トラックパッドのピンチでスマホをどれだけズームするか"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "트랙패드 핀치로 휴대폰을 얼마나 확대할지"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Насколько жест щипка на трекпаде масштабирует телефон"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trackpad sıkıştırmasının telefonu ne kadar yakınlaştıracağı"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanto lo zoom con pizzico sul trackpad ingrandisce il telefono"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mức phóng to điện thoại khi chụm trên trackpad"
+          }
+        }
+      }
+    },
+    "Mouse wheel speed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mouse wheel speed"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kecepatan roda mouse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad de la rueda del ratón"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse de la molette"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mausrad-Geschwindigkeit"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade da roda do mouse"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标滚轮速度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マウスホイールの速度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마우스 휠 속도"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скорость колёсика мыши"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fare tekerleği hızı"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocità della rotellina"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tốc độ con lăn chuột"
+          }
+        }
+      }
+    },
+    "On top of the scroll profile. Trackpads are not affected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On top of the scroll profile. Trackpads are not affected."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambahan di atas profil scroll. Trackpad tidak terpengaruh."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Además del perfil de desplazamiento. No afecta a los trackpads."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S'ajoute au profil de défilement. Les trackpads ne sont pas concernés."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzlich zum Scrollprofil. Trackpads sind nicht betroffen."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Além do perfil de rolagem. Trackpads não são afetados."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "叠加在滚动配置之上。不影响触控板。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スクロールプロファイルに上乗せされます。トラックパッドには影響しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스크롤 프로필에 추가로 적용됩니다. 트랙패드에는 영향이 없습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поверх профиля прокрутки. Трекпады не затрагиваются."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydırma profilinin üzerine eklenir. Trackpad'ler etkilenmez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In aggiunta al profilo di scorrimento. I trackpad non sono interessati."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cộng thêm vào hồ sơ cuộn. Trackpad không bị ảnh hưởng."
+          }
+        }
+      }
+    },
+    "Reset touchpad and mouse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset touchpad and mouse"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset touchpad dan mouse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restablecer touchpad y ratón"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser le pavé tactile et la souris"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchpad und Maus zurücksetzen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redefinir touchpad e mouse"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置触控板和鼠标"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タッチパッドとマウスをリセット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "터치패드 및 마우스 초기화"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить тачпад и мышь"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokunmatik yüzeyi ve fareyi sıfırla"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina touchpad e mouse"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đặt lại touchpad và chuột"
           }
         }
       }

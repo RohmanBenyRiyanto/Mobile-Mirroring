@@ -14,10 +14,14 @@ public struct PerformanceReading: Equatable, Sendable {
     public var totalFrames: Int?
     public var jankyFrames: Int?
     public var uptimeMillis: Int?
+    public var surfaceLayers: [Int: Int]?
+    public var phoneUptimeCentis: Int?
+    public var cpuTenthsCelsius: Int?
 
     public init(cpuTotalTicks: Int = 0, cpuIdleTicks: Int = 0, appCPUTicks: Int? = nil, appMemoryKB: Int? = nil,
                 memoryTotalKB: Int? = nil, memoryAvailableKB: Int? = nil, batteryTenthsCelsius: Int? = nil,
-                batteryLevel: Int? = nil, totalFrames: Int? = nil, jankyFrames: Int? = nil, uptimeMillis: Int? = nil) {
+                batteryLevel: Int? = nil, totalFrames: Int? = nil, jankyFrames: Int? = nil, uptimeMillis: Int? = nil,
+                surfaceLayers: [Int: Int]? = nil, phoneUptimeCentis: Int? = nil, cpuTenthsCelsius: Int? = nil) {
         self.cpuTotalTicks = cpuTotalTicks
         self.cpuIdleTicks = cpuIdleTicks
         self.appCPUTicks = appCPUTicks
@@ -29,19 +33,28 @@ public struct PerformanceReading: Equatable, Sendable {
         self.totalFrames = totalFrames
         self.jankyFrames = jankyFrames
         self.uptimeMillis = uptimeMillis
+        self.surfaceLayers = surfaceLayers
+        self.phoneUptimeCentis = phoneUptimeCentis
+        self.cpuTenthsCelsius = cpuTenthsCelsius
     }
 }
 
 public enum PerformanceProbe {
     public static let pageSizeKB = 4
 
-    public static func command(package: String) -> String {
+    public static func command(package: String, includeSurface: Bool = true) -> String {
         precondition(package.allSatisfy { $0.isLetter || $0.isNumber || $0 == "." || $0 == "_" }, "package name")
+        let escaped = package.replacingOccurrences(of: ".", with: "\\.")
+        let surface = includeSurface
+            ? "echo '##SF'; cat /proc/uptime; echo '##SFL'; echo -; dumpsys SurfaceFlinger | grep -A1 -E '\(escaped)/' | grep -oE '#[0-9]+$|frame=[0-9]+'; "
+            : "echo '##SF'; cat /proc/uptime; "
         return "echo '##STAT'; head -1 /proc/stat; "
-            + "echo '##PROC'; P=$(pidof \(package)); P=${P%% *}; [ -n \"$P\" ] && cat /proc/$P/stat /proc/$P/statm; "
+            + "echo '##PROC'; for P in $(pgrep -f '^\(escaped)(:|$)'); do cat /proc/$P/stat /proc/$P/statm; done; "
             + "echo '##MEM'; grep -E 'MemTotal|MemAvailable' /proc/meminfo; "
             + "echo '##BAT'; dumpsys battery | grep -E '^  (level|temperature):'; "
-            + "echo '##GFX'; dumpsys gfxinfo \(package) | grep -E 'Total frames rendered|Janky frames:|Uptime:'"
+            + "echo '##GFX'; dumpsys gfxinfo \(package) | grep -E 'Total frames rendered|Janky frames:|Uptime:'; "
+            + surface
+            + "echo '##THERM'; dumpsys thermalservice | grep -E 'Temperature\\{mValue=[0-9.]+, mType=0,' | head -1"
     }
 
     public static func parse(_ output: String) -> PerformanceReading {
@@ -58,16 +71,18 @@ public enum PerformanceProbe {
             reading.cpuTotalTicks = ticks.reduce(0, +)
             if ticks.count > 4 { reading.cpuIdleTicks = ticks[3] + ticks[4] }
         }
-        if let lines = sections["PROC"], let stat = lines.first {
-            if let close = stat.lastIndex(of: ")") {
-                let fields = stat[stat.index(after: close)...].split(separator: " ")
-                if fields.count > 12, let user = Int(fields[11]), let system = Int(fields[12]) { reading.appCPUTicks = user + system }
-            }
-            if lines.count > 1 {
-                let statm = lines[1].split(separator: " ")
-                if statm.count > 1, let resident = Int(statm[1]) { reading.appMemoryKB = resident * pageSizeKB }
+        var ticks: Int?, residentPages: Int?
+        for line in sections["PROC"] ?? [] {
+            if let close = line.lastIndex(of: ")") {
+                let fields = line[line.index(after: close)...].split(separator: " ")
+                if fields.count > 12, let user = Int(fields[11]), let system = Int(fields[12]) { ticks = (ticks ?? 0) + user + system }
+            } else {
+                let statm = line.split(separator: " ")
+                if statm.count > 1, let resident = Int(statm[1]) { residentPages = (residentPages ?? 0) + resident }
             }
         }
+        reading.appCPUTicks = ticks
+        reading.appMemoryKB = residentPages.map { $0 * pageSizeKB }
         for line in sections["MEM"] ?? [] {
             if line.hasPrefix("MemTotal:") { reading.memoryTotalKB = firstNumber(in: line) }
             if line.hasPrefix("MemAvailable:") { reading.memoryAvailableKB = firstNumber(in: line) }
@@ -80,6 +95,28 @@ public enum PerformanceProbe {
             if line.contains("Total frames rendered:") { reading.totalFrames = firstNumber(in: line) }
             if line.contains("Janky frames:") && !line.contains("legacy") { reading.jankyFrames = firstNumber(in: line) }
             if line.hasPrefix("Uptime:") { reading.uptimeMillis = firstNumber(in: line) }
+        }
+        for line in sections["SF"] ?? [] {
+            if let up = line.split(separator: " ").first, let seconds = Double(up) { reading.phoneUptimeCentis = Int((seconds * 100).rounded()) }
+        }
+        if let lines = sections["SFL"] {
+            var layers: [Int: Int] = [:]
+            var current: Int?
+            for line in lines {
+                if line.hasPrefix("#") {
+                    current = Int(line.dropFirst())
+                } else if line.hasPrefix("frame="), let id = current, let frames = Int(line.dropFirst(6)) {
+                    layers[id] = max(layers[id] ?? 0, frames)
+                    current = nil
+                } else {
+                    current = nil
+                }
+            }
+            reading.surfaceLayers = layers
+        }
+        if let line = sections["THERM"]?.first, let range = line.range(of: "mValue=") {
+            let number = line[range.upperBound...].prefix { $0.isNumber || $0 == "." }
+            if let celsius = Double(number) { reading.cpuTenthsCelsius = Int((celsius * 10).rounded()) }
         }
         return reading
     }
@@ -99,6 +136,7 @@ public struct PerformanceSample: Equatable, Sendable {
     public var appMemoryMB: Double?
     public var memoryUsedPercent: Double?
     public var temperatureCelsius: Double?
+    public var cpuTemperatureCelsius: Double?
     public var batteryLevel: Int?
 
     public static func between(_ old: PerformanceReading, _ new: PerformanceReading, seconds: Double) -> PerformanceSample {
@@ -109,12 +147,27 @@ public struct PerformanceSample: Equatable, Sendable {
         var app: Double?
         if totalDelta > 0, let a = new.appCPUTicks, let b = old.appCPUTicks, a >= b { app = clamp(Double(a - b) / Double(totalDelta) * 100) }
 
+        var interval = seconds
+        if let a = new.phoneUptimeCentis, let b = old.phoneUptimeCentis, a > b { interval = Double(a - b) / 100 }
+
         var fps: Double?, jank: Double?
-        if let frames = new.totalFrames, let before = old.totalFrames, frames >= before, seconds > 0 {
-            let delta = frames - before
-            fps = Double(delta) / seconds
-            if delta > 0, let j = new.jankyFrames, let jb = old.jankyFrames, j >= jb { jank = clamp(Double(j - jb) / Double(delta) * 100) }
-            else if delta == 0 { jank = 0 }
+        var uiDelta: Int?, surfaceDelta: Int?
+        if let frames = new.totalFrames, let before = old.totalFrames, frames >= before { uiDelta = frames - before }
+        if let now = new.surfaceLayers, let then = old.surfaceLayers {
+            surfaceDelta = now.compactMap { id, frames in then[id].flatMap { frames >= $0 ? frames - $0 : nil } }.max()
+        }
+        if interval > 0 {
+            if let surface = surfaceDelta, surface > (uiDelta ?? -1) {
+                fps = Double(surface) / interval
+            } else if let delta = uiDelta {
+                if delta == 0, let layers = new.surfaceLayers, layers.isEmpty {
+                    fps = nil
+                } else {
+                    fps = Double(delta) / interval
+                    if delta > 0, let j = new.jankyFrames, let jb = old.jankyFrames, j >= jb { jank = clamp(Double(j - jb) / Double(delta) * 100) }
+                    else if delta == 0 { jank = 0 }
+                }
+            }
         }
 
         var used: Double?
@@ -123,7 +176,8 @@ public struct PerformanceSample: Equatable, Sendable {
         return PerformanceSample(
             framesPerSecond: fps, jankPercent: jank, appCPUPercent: app, systemCPUPercent: system,
             appMemoryMB: new.appMemoryKB.map { Double($0) / 1024 }, memoryUsedPercent: used,
-            temperatureCelsius: new.batteryTenthsCelsius.map { Double($0) / 10 }, batteryLevel: new.batteryLevel)
+            temperatureCelsius: new.batteryTenthsCelsius.map { Double($0) / 10 }, cpuTemperatureCelsius: new.cpuTenthsCelsius.map { Double($0) / 10 },
+            batteryLevel: new.batteryLevel)
     }
 
     private static func clamp(_ value: Double) -> Double { min(max(value, 0), 100) }
@@ -159,10 +213,10 @@ public struct PerformanceHistory: Equatable, Sendable {
 
     public func csv() -> String {
         func cell(_ v: Double?) -> String { v.map { String(format: "%.1f", $0) } ?? "" }
-        var rows = ["second,fps,jank_percent,app_cpu_percent,system_cpu_percent,app_memory_mb,memory_used_percent,temperature_c"]
+        var rows = ["second,fps,jank_percent,app_cpu_percent,system_cpu_percent,app_memory_mb,memory_used_percent,temperature_c,cpu_temperature_c"]
         for (i, s) in samples.enumerated() {
             rows.append([String(i), cell(s.framesPerSecond), cell(s.jankPercent), cell(s.appCPUPercent), cell(s.systemCPUPercent),
-                         cell(s.appMemoryMB), cell(s.memoryUsedPercent), cell(s.temperatureCelsius)].joined(separator: ","))
+                         cell(s.appMemoryMB), cell(s.memoryUsedPercent), cell(s.temperatureCelsius), cell(s.cpuTemperatureCelsius)].joined(separator: ","))
         }
         return rows.joined(separator: "\n") + "\n"
     }

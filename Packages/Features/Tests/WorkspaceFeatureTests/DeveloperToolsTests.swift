@@ -101,3 +101,40 @@ final class OwedChangesTests: XCTestCase {
         XCTAssertEqual(mocking, [true, false])
     }
 }
+
+@MainActor
+final class NetworkOffConfirmationTests: XCTestCase {
+    private func loaded(wifi: Int, data: Int, answer: Bool, asked: @escaping () -> Void) async -> (DeveloperToolsModel, Log) {
+        let log = Log()
+        let tools = DeveloperToolsModel { command in log.add(command); return command.hasPrefix("echo") ? "##FINISH\n0\n##ANIM\n1.0\n##NIGHT\nNight mode: no\n##WIFI\n\(wifi)\n##DATA\n\(data)\n" : "" }
+        tools.confirmNetworkOff = { asked(); return answer }
+        await tools.load()
+        return (tools, log)
+    }
+
+    func testSwitchingOffOneOfTwoConnectionsDoesNotAsk() async {
+        var asked = 0
+        let (tools, _) = await loaded(wifi: 1, data: 1, answer: true) { asked += 1 }
+        tools.change { $0.wifiOn = false }
+        tools.change { $0.wifiOn = true; $0.mobileDataOn = false }
+        XCTAssertEqual(asked, 0)
+    }
+
+    func testSwitchingOffTheLastConnectionAsksAndHonoursNo() async {
+        var asked = 0
+        let (tools, log) = await loaded(wifi: 0, data: 1, answer: false) { asked += 1 }
+        let before = log.commands.count
+        tools.change { $0.mobileDataOn = false }
+        XCTAssertEqual(asked, 1)
+        XCTAssertEqual(log.commands.count, before, "nothing is sent to the phone when the answer is no")
+        XCTAssertTrue(tools.state.mobileDataOn)
+    }
+
+    func testSwitchingOffTheLastConnectionAsksAndHonoursYes() async {
+        var asked = 0
+        let (tools, _) = await loaded(wifi: 0, data: 1, answer: true) { asked += 1 }
+        tools.change { $0.mobileDataOn = false }
+        XCTAssertEqual(asked, 1)
+        XCTAssertFalse(tools.state.mobileDataOn)
+    }
+}
