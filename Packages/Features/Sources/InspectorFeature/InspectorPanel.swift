@@ -28,11 +28,28 @@ public struct InspectorPanel: View {
             }
             .padding(Theme.Space.s3)
             Divider()
+            if let insight = inspector.hierarchy?.insight { insightBanner(insight) }
             content
             Divider()
             details.frame(height: 150)
         }
         .frame(width: Self.width)
+    }
+
+    private func insightBanner(_ insight: UIHierarchy.Insight) -> some View {
+        HStack(alignment: .top, spacing: Theme.Space.s2) {
+            Image(systemName: "info.circle").foregroundStyle(.secondary)
+            switch insight {
+            case .drawsItself:
+                Text("This app draws its own interface, so only a few elements can be listed. The colour picker, design overlay and grid still work on the picture.")
+            case .webPageNotRead:
+                Text("A web page is shown inside this app. Its elements appear once the page has been read; press Refresh if the list looks short.")
+            }
+        }
+        .font(Theme.Font.caption).foregroundStyle(.secondary)
+        .padding(Theme.Space.s3)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.Palette.control.color.opacity(0.5))
     }
 
     @ViewBuilder private var content: some View {

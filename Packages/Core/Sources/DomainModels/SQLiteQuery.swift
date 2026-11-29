@@ -166,6 +166,15 @@ extension SQLiteQuery {
         return list
     }
 
+    public static func cleanError(_ message: String) -> String {
+        var text = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let range = text.range(of: #"^(Parse error|Runtime error|Error)( near line \d+)?( in \d+(st|nd|rd|th) command line argument)?: "#, options: .regularExpression) {
+            text.removeSubrange(range)
+        }
+        if text.hasPrefix("in prepare, ") { text.removeFirst("in prepare, ".count) }
+        return text.isEmpty ? message : text
+    }
+
     public static func hint(forError message: String) -> String? {
         let lower = message.lowercased()
         if lower.contains("no such table") { return "That table does not exist in this database. Pick one from the list on the left." }

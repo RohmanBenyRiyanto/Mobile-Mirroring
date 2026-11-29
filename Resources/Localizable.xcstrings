@@ -1756,7 +1756,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tambah Tahan"
+            "value": "Tambah Hold"
           }
         },
         "es": {
@@ -1922,7 +1922,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tambah Ketuk Cepat"
+            "value": "Tambah Tap Cepat"
           }
         },
         "es": {
@@ -2171,7 +2171,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tambah Ketuk"
+            "value": "Tambah Tap"
           }
         },
         "es": {
@@ -3001,7 +3001,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Android menyembunyikan pengaturan ini sampai Anda memintanya."
+            "value": "Android menyembunyikan pengaturan ini sampai kamu memintanya."
           }
         },
         "es": {
@@ -3499,7 +3499,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikon app"
+            "value": "Ikon aplikasi"
           }
         },
         "es": {
@@ -3582,7 +3582,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Level log app"
+            "value": "Level log aplikasi"
           }
         },
         "es": {
@@ -3748,7 +3748,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paket aplikasi, misalnya com.example.app"
+            "value": "Paket aplikasi, misalnya com.example.aplikasi"
           }
         },
         "es": {
@@ -3914,7 +3914,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berlaku saat sambung berikutnya."
+            "value": "Berlaku di koneksi berikutnya."
           }
         },
         "es": {
@@ -3997,7 +3997,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi di ponsel kehilangan internet sampai Anda menyalakannya lagi. Koneksi dinyalakan kembali saat Anda memutus koneksi."
+            "value": "Aplikasi di ponsel kehilangan internet sampai kamu menyalakannya lagi. Koneksi dinyalakan kembali saat kamu memutus koneksi."
           }
         },
         "es": {
@@ -4246,7 +4246,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tanya sebelum memasang aplikasi yang di-drop"
+            "value": "Tanya sebelum memasang aplikasi yang diseret ke jendela"
           }
         },
         "es": {
@@ -4495,7 +4495,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bertanya sebelum ada yang dihapus"
+            "value": "Tanya dulu sebelum menghapus"
           }
         },
         "es": {
@@ -5823,7 +5823,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Isi"
+            "value": "Body"
           }
         },
         "es": {
@@ -7151,7 +7151,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hapus"
+            "value": "Clear"
           }
         },
         "es": {
@@ -8064,7 +8064,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hubungkan ponsel untuk melihat panggilan jaringannya."
+            "value": "Sambungkan ponsel untuk melihat request jaringannya."
           }
         },
         "es": {
@@ -8728,7 +8728,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rail Kontrol"
+            "value": "Panel Kontrol"
           }
         },
         "es": {
@@ -10222,7 +10222,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin ulang database tiap dua detik dan segarkan saat berubah"
+            "value": "Salin ulang database tiap 2 detik dan refresh kalau ada perubahan"
           }
         },
         "es": {
@@ -10471,7 +10471,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat menjangkau ponsel lewat Wi-Fi. Pastikan berada di jaringan yang sama."
+            "value": "Tidak bisa menjangkau ponsel lewat Wi-Fi. Pastikan berada di jaringan yang sama."
           }
         },
         "es": {
@@ -10554,7 +10554,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat tersambung lagi. Periksa kabel dan pastikan ponsel tidak terkunci."
+            "value": "Tidak bisa tersambung lagi. Periksa kabel dan pastikan ponsel tidak terkunci."
           }
         },
         "es": {
@@ -10637,7 +10637,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat menyimpan makro: %@"
+            "value": "Tidak bisa menyimpan makro: %@"
           }
         },
         "es": {
@@ -11052,7 +11052,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesuaikan Rail Kontrol"
+            "value": "Atur Panel Kontrol"
           }
         },
         "es": {
@@ -12297,7 +12297,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kepadatan"
+            "value": "Density"
           }
         },
         "es": {
@@ -14621,7 +14621,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setiap mode punya daftarnya sendiri. Disconnect dan tombol sembunyi selalu ada di rail."
+            "value": "Setiap mode punya daftarnya sendiri. Putuskan koneksi dan tombol sembunyi selalu ada di panel kontrol."
           }
         },
         "es": {
@@ -14953,7 +14953,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Semua yang tampil di ponsel direkam, termasuk notifikasi dan apa pun yang Anda ketik. %@ Video disimpan di %@."
+            "value": "Semua yang tampil di ponsel direkam, termasuk notifikasi dan apa pun yang kamu ketik. %@ Video disimpan di %@."
           }
         },
         "es": {
@@ -15783,7 +15783,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folder tidak dapat disalin ke ponsel"
+            "value": "Folder tidak bisa disalin ke ponsel"
           }
         },
         "es": {
@@ -15866,7 +15866,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mengikuti"
+            "value": "Live"
           }
         },
         "es": {
@@ -16115,7 +16115,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "GIF itu kecil dan pendek. Gambar akan diperkecil."
+            "value": "GIF berukuran kecil dan pendek. Gambar akan diperkecil agar muat."
           }
         },
         "es": {
@@ -17111,7 +17111,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panggilan HTTPS hanya menampilkan alamat. Isinya tetap terenkripsi."
+            "value": "Request HTTPS hanya menampilkan alamat. Isinya tetap terenkripsi."
           }
         },
         "es": {
@@ -17194,7 +17194,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dekode video perangkat keras"
+            "value": "Dekode video hardware"
           }
         },
         "es": {
@@ -17360,7 +17360,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sembunyikan Rail Kontrol"
+            "value": "Sembunyikan Panel Kontrol"
           }
         },
         "es": {
@@ -17775,7 +17775,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sembunyikan bingkai jendela untuk streaming atau tangkapan"
+            "value": "Sembunyikan bingkai jendela untuk streaming atau perekaman"
           }
         },
         "es": {
@@ -18024,7 +18024,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tahan tombol untuk terus mengetuk titik ini."
+            "value": "Tahan tombol untuk tap terus di titik ini."
           }
         },
         "es": {
@@ -18190,7 +18190,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jika tidak ada permintaan, buka Opsi pengembang lalu pilih Cabut otorisasi USB debugging."
+            "value": "Kalau tidak ada request, buka Opsi pengembang lalu pilih Cabut otorisasi USB debugging."
           }
         },
         "es": {
@@ -19352,7 +19352,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pasang Android platform tools, lalu buka ulang app: brew install android-platform-tools"
+            "value": "Pasang Android platform tools, lalu buka ulang aplikasi: brew install android-platform-tools"
           }
         },
         "es": {
@@ -19684,7 +19684,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dipasang di %@, menggantikan versi yang sudah ada jika ada. Pasang hanya aplikasi yang Anda percaya."
+            "value": "Dipasang di %@, menggantikan versi yang sudah ada jika ada. Pasang hanya aplikasi yang kamu percaya."
           }
         },
         "es": {
@@ -20431,7 +20431,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keymap disalin. Tempel di mana saja; orang lain bisa memakai Impor dari Papan Klip."
+            "value": "Keymap disalin. Tempel di mana saja; orang lain bisa memakai Impor dari Clipboard."
           }
         },
         "es": {
@@ -21261,7 +21261,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pustaka"
+            "value": "Library"
           }
         },
         "es": {
@@ -21593,7 +21593,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pembaruan langsung"
+            "value": "Live updates"
           }
         },
         "es": {
@@ -22091,7 +22091,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Makin rendah makin cepat. Naikkan jika suara pecah. Berlaku saat sambung berikutnya."
+            "value": "Makin rendah makin cepat. Naikkan kalau suara pecah. Berlaku di koneksi berikutnya."
           }
         },
         "es": {
@@ -23419,7 +23419,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cerminkan satu aplikasi di layar seukuran jendela"
+            "value": "Mirror satu aplikasi di layar seukuran jendela"
           }
         },
         "es": {
@@ -24166,7 +24166,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lebih dari satu ponsel terhubung. Pilih salah satu di daftar dulu."
+            "value": "Lebih dari satu ponsel tersambung. Pilih salah satu di daftar dulu."
           }
         },
         "es": {
@@ -24415,7 +24415,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bisukan"
+            "value": "Mute"
           }
         },
         "es": {
@@ -24498,7 +24498,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bisukan Audio"
+            "value": "Mute Audio"
           }
         },
         "es": {
@@ -24581,7 +24581,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bisukan speaker ponsel"
+            "value": "Mute speaker ponsel"
           }
         },
         "es": {
@@ -24664,7 +24664,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Asli"
+            "value": "Native"
           }
         },
         "es": {
@@ -24747,7 +24747,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perlu Android 12 atau lebih baru. Lokasi asli kembali saat Anda memilih Lokasi asli, menekan Reset Semua, atau memutus koneksi."
+            "value": "Perlu Android 12 atau lebih baru. Lokasi asli kembali saat kamu memilih Lokasi asli, menekan Reset Semua, atau memutus koneksi."
           }
         },
         "es": {
@@ -25162,7 +25162,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tanpa isi"
+            "value": "Tanpa body"
           }
         },
         "es": {
@@ -25245,7 +25245,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Belum ada panggilan"
+            "value": "Belum ada request"
           }
         },
         "es": {
@@ -25577,7 +25577,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada yang cocok"
+            "value": "Tidak ada hasil"
           }
         },
         "es": {
@@ -25743,7 +25743,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada ponsel yang terhubung."
+            "value": "Tidak ada ponsel yang tersambung."
           }
         },
         "es": {
@@ -25826,7 +25826,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada ponsel yang terhubung. Colokkan dan aktifkan USB debugging."
+            "value": "Tidak ada ponsel yang tersambung. Colokkan dan aktifkan USB debugging."
           }
         },
         "es": {
@@ -26573,7 +26573,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada yang menjawab di alamat itu. Periksa alamat dan pastikan Debugging nirkabel aktif."
+            "value": "Alamat itu tidak merespons. Cek alamatnya dan pastikan Debugging nirkabel aktif."
           }
         },
         "es": {
@@ -26739,7 +26739,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada yang direkam"
+            "value": "Belum ada yang terekam"
           }
         },
         "es": {
@@ -27735,7 +27735,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanya query baca yang diizinkan di sini."
+            "value": "Hanya query read-only yang diizinkan di sini."
           }
         },
         "es": {
@@ -29146,7 +29146,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikhtisar"
+            "value": "Ringkasan"
           }
         },
         "es": {
@@ -29229,7 +29229,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pasangkan"
+            "value": "Pairing"
           }
         },
         "es": {
@@ -29312,7 +29312,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pasangkan Perangkat Baru"
+            "value": "Pairing Perangkat Baru"
           }
         },
         "es": {
@@ -29395,7 +29395,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terpasang. Sekarang sambungkan dengan alamat di layar nirkabel utama."
+            "value": "Pairing berhasil. Sekarang sambungkan dengan alamat di layar nirkabel utama."
           }
         },
         "es": {
@@ -29478,7 +29478,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kode pemasangan"
+            "value": "Kode pairing"
           }
         },
         "es": {
@@ -31470,7 +31470,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Daya"
+            "value": "Tombol Daya"
           }
         },
         "es": {
@@ -32549,7 +32549,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketuk cepat"
+            "value": "Tap cepat"
           }
         },
         "es": {
@@ -33047,7 +33047,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terbaru"
+            "value": "Aplikasi Terbaru"
           }
         },
         "es": {
@@ -33960,7 +33960,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Segarkan"
+            "value": "Refresh"
           }
         },
         "es": {
@@ -34043,7 +34043,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Segarkan Inspector"
+            "value": "Refresh Inspector"
           }
         },
         "es": {
@@ -35371,7 +35371,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Putar"
+            "value": "Putar Layar"
           }
         },
         "es": {
@@ -35703,7 +35703,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Simpan gambar layar ke Mac Anda"
+            "value": "Simpan gambar layar ke Mac"
           }
         },
         "es": {
@@ -36201,7 +36201,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tangkapan Layar"
+            "value": "Screenshot"
           }
         },
         "es": {
@@ -36367,7 +36367,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tangkapan Layar"
+            "value": "Screenshot"
           }
         },
         "es": {
@@ -36865,7 +36865,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilih panggilan untuk melihat request dan response-nya."
+            "value": "Pilih request untuk melihat detail request dan response-nya."
           }
         },
         "es": {
@@ -37197,7 +37197,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kirim lalu lintas lewat Mac ini"
+            "value": "Kirim traffic lewat Mac ini"
           }
         },
         "es": {
@@ -37612,7 +37612,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diatur per app di Bahasa & Wilayah"
+            "value": "Diatur per aplikasi di Bahasa & Wilayah"
           }
         },
         "es": {
@@ -38110,7 +38110,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tampilkan Rail Kontrol"
+            "value": "Tampilkan Panel Kontrol"
           }
         },
         "es": {
@@ -39438,7 +39438,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tampil di Dock selama app berjalan"
+            "value": "Tampil di Dock selama aplikasi berjalan"
           }
         },
         "es": {
@@ -39521,7 +39521,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bisukan panggilan dan banner di ponsel saat Anda bermain"
+            "value": "Senyapkan panggilan dan notifikasi di ponsel saat main"
           }
         },
         "es": {
@@ -39604,7 +39604,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bisukan atau pulihkan suara ponsel di Mac ini"
+            "value": "Mute atau nyalakan lagi suara ponsel di Mac ini"
           }
         },
         "es": {
@@ -39687,7 +39687,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Membisukan panggilan dan banner saat Anda bermain. Dimatikan lagi saat Anda memutus koneksi."
+            "value": "Menyenyapkan panggilan dan notifikasi saat main. Dimatikan lagi saat koneksi diputus."
           }
         },
         "es": {
@@ -40268,7 +40268,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mulai Merekam"
+            "value": "Mulai Rekam"
           }
         },
         "es": {
@@ -43256,7 +43256,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ketukan per detik"
+            "value": "Tap per detik"
           }
         },
         "es": {
@@ -43339,7 +43339,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Templat"
+            "value": "Template"
           }
         },
         "es": {
@@ -43588,7 +43588,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nama itu tidak dapat dipakai."
+            "value": "Nama itu tidak bisa dipakai."
           }
         },
         "es": {
@@ -44086,7 +44086,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi dibuka di layarnya sendiri yang mengikuti ukuran jendela, jadi tanpa bar hitam. Layar ponsel sendiri tidak dicerminkan selama ini aktif. Saat Anda memutus koneksi, aplikasi kembali ke ponsel."
+            "value": "Aplikasi dibuka di layarnya sendiri yang mengikuti ukuran jendela, jadi tanpa bar hitam. Layar ponsel sendiri tidak dicerminkan selama ini aktif. Saat kamu memutus koneksi, aplikasi kembali ke ponsel."
           }
         },
         "es": {
@@ -44252,7 +44252,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Papan klip tidak berisi teks untuk diimpor"
+            "value": "Clipboard tidak berisi teks untuk diimpor"
           }
         },
         "es": {
@@ -47074,7 +47074,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lalu lintas"
+            "value": "Traffic"
           }
         },
         "es": {
@@ -47821,7 +47821,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nyalakan “Kirim lalu lintas lewat Mac ini” untuk melihat permintaan ponsel."
+            "value": "Nyalakan “Kirim traffic lewat Mac ini” untuk melihat request dari ponsel."
           }
         },
         "es": {
@@ -48900,7 +48900,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bunyikan"
+            "value": "Unmute"
           }
         },
         "es": {
@@ -48983,7 +48983,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bunyikan Audio"
+            "value": "Unmute Audio"
           }
         },
         "es": {
@@ -49481,7 +49481,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pakai aplikasi di ponsel dan permintaannya muncul di sini."
+            "value": "Pakai aplikasi di ponsel, request-nya akan muncul di sini."
           }
         },
         "es": {
@@ -49564,7 +49564,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pakai aplikasi di depan"
+            "value": "Pakai aplikasi yang sedang dibuka"
           }
         },
         "es": {
@@ -49647,7 +49647,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pakai adb bawaan app"
+            "value": "Pakai adb bawaan aplikasi"
           }
         },
         "es": {
@@ -50311,7 +50311,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Volume Turun"
+            "value": "Turunkan Volume"
           }
         },
         "es": {
@@ -50394,7 +50394,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Volume Naik"
+            "value": "Naikkan Volume"
           }
         },
         "es": {
@@ -50726,7 +50726,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menunggu ponsel melakukan panggilan"
+            "value": "Menunggu request dari ponsel"
           }
         },
         "es": {
@@ -51473,7 +51473,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anda bisa mulai mirroring sekarang."
+            "value": "Sudah bisa mulai mirroring."
           }
         },
         "es": {
@@ -52054,7 +52054,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "md"
+            "value": "ms"
           }
         },
         "es": {
@@ -52884,7 +52884,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mati: menutup jendela memutus koneksi dan app tetap di Dock"
+            "value": "Mati: menutup jendela memutus koneksi dan aplikasi tetap di Dock"
           }
         },
         "es": {
@@ -53133,7 +53133,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panel Inspektur"
+            "value": "Panel Inspector"
           }
         },
         "es": {
@@ -54876,7 +54876,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengaturan proxy HP kembali normal saat dimatikan atau diputus. Kecepatan jaringan memperlambat lalu lintas lewat Mac ini, jadi nyalakan dulu. Aplikasi yang melewati proxy tidak diperlambat."
+            "value": "Pengaturan proxy HP kembali normal saat dimatikan atau diputus. Kecepatan jaringan memperlambat traffic lewat Mac ini, jadi nyalakan dulu. Aplikasi yang melewati proxy tidak diperlambat."
           }
         },
         "es": {
@@ -54959,7 +54959,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Intip isi aplikasi debug"
+            "value": "Inspect aplikasi debug"
           }
         },
         "es": {
@@ -55042,7 +55042,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mengintip isi %@"
+            "value": "Sedang inspect %@"
           }
         },
         "es": {
@@ -55125,7 +55125,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Berhenti mengintip %@"
+            "value": "Berhenti inspect %@"
           }
         },
         "es": {
@@ -55291,7 +55291,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lihat isi panggilan HTTP dan HTTPS sebuah aplikasi. Hanya build debug yang bisa diintip, dan tanpa sertifikat."
+            "value": "Lihat isi request HTTP dan HTTPS sebuah aplikasi. Hanya build debug yang bisa di-inspect, dan tidak perlu sertifikat."
           }
         },
         "es": {
@@ -55374,7 +55374,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nyalakan “Kirim lalu lintas lewat Mac ini”, atau intip aplikasi debug, untuk melihat request."
+            "value": "Nyalakan “Kirim traffic lewat Mac ini”, atau inspect aplikasi debug, untuk melihat request."
           }
         },
         "es": {
@@ -55457,7 +55457,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lewat Mac, panggilan HTTPS hanya menampilkan alamat. Untuk melihat isinya, intip aplikasi debug."
+            "value": "Lewat Mac, request HTTPS hanya menampilkan alamat. Untuk melihat isinya, inspect aplikasi debug."
           }
         },
         "es": {
@@ -55540,7 +55540,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Android Studio tidak ditemukan. Mengintip isi aplikasi memakai inspektor bawaan Android Studio, jadi pasang di folder Applications."
+            "value": "Android Studio tidak ditemukan. Inspect aplikasi memakai inspector bawaan Android Studio, jadi instal dulu di folder Applications."
           }
         },
         "es": {
@@ -55789,7 +55789,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bukan build debug, jadi tidak bisa diintip. Hanya aplikasi yang dibuat debuggable yang bisa."
+            "value": "%@ bukan build debug, jadi tidak bisa di-inspect. Hanya aplikasi yang dibuat debuggable yang bisa."
           }
         },
         "es": {
@@ -55955,7 +55955,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi menolak inspektor: %@"
+            "value": "Aplikasi menolak inspector: %@"
           }
         },
         "es": {
@@ -56287,7 +56287,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "memulai inspektor"
+            "value": "memulai inspector"
           }
         },
         "es": {
@@ -56453,7 +56453,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi menghentikan inspektor."
+            "value": "Aplikasi menghentikan inspector."
           }
         },
         "es": {
@@ -58860,7 +58860,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seberapa transparan panel game dan lencana kecilnya sampai Anda mengarahkan kursor ke sana"
+            "value": "Seberapa transparan panel game dan badge kecilnya sampai kamu mengarahkan kursor ke sana"
           }
         },
         "es": {
@@ -59358,7 +59358,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dipindahkan ke Sampah, jadi Anda bisa mengembalikannya dari sana."
+            "value": "Dipindahkan ke Sampah, jadi masih bisa dikembalikan dari sana."
           }
         },
         "es": {
@@ -59856,7 +59856,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lihat bebas"
+            "value": "Free-look"
           }
         },
         "es": {
@@ -60354,7 +60354,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Makro (%lld sentuhan terekam, %@ dtk) diputar ulang di ponsel saat Anda menekan tombolnya."
+            "value": "Makro (%lld sentuhan terekam, %@ dtk) diputar ulang di ponsel saat kamu menekan tombolnya."
           }
         },
         "es": {
@@ -60520,7 +60520,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lihat bebas menangkap dan menyembunyikan penunjuk mouse Anda selama aktif."
+            "value": "Free-look mengunci dan menyembunyikan kursor mouse selama aktif."
           }
         },
         "es": {
@@ -60603,7 +60603,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anda sudah punya keymap dengan nama ini; yang ini disimpan sebagai “%@” dan tidak ada yang diganti."
+            "value": "Sudah ada keymap dengan nama ini; yang ini disimpan sebagai “%@” dan tidak ada yang diganti."
           }
         },
         "es": {
@@ -60769,7 +60769,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keymap dijeda selama keyboard ponsel terbuka"
+            "value": "Keymap dijeda saat keyboard ponsel muncul"
           }
         },
         "es": {
@@ -61018,7 +61018,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mematikan keymap selama ponsel menampilkan keyboard di layar agar Anda bisa mengetik, lalu menyalakannya lagi saat keyboard menutup."
+            "value": "Mematikan keymap selama ponsel menampilkan keyboard di layar agar kamu bisa mengetik, lalu menyalakannya lagi saat keyboard menutup."
           }
         },
         "es": {
@@ -61085,6 +61085,836 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tắt keymap khi điện thoại hiện bàn phím trên màn hình để bạn gõ chữ, rồi bật lại khi bàn phím đóng."
+          }
+        }
+      }
+    },
+    "This app draws its own interface, so only a few elements can be listed. The colour picker, design overlay and grid still work on the picture.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app draws its own interface, so only a few elements can be listed. The colour picker, design overlay and grid still work on the picture."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi ini menggambar tampilannya sendiri, jadi hanya sedikit elemen yang bisa dicantumkan. Pipet warna, overlay desain, dan grid tetap bisa dipakai di gambar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta aplicación dibuja su propia interfaz, así que solo se pueden listar unos pocos elementos. El selector de color, la superposición de diseño y la cuadrícula siguen funcionando sobre la imagen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette application dessine sa propre interface, donc seuls quelques éléments peuvent être listés. La pipette de couleur, la superposition de design et la grille fonctionnent toujours sur l'image."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese App zeichnet ihre Oberfläche selbst, daher lassen sich nur wenige Elemente auflisten. Farbpipette, Design-Overlay und Raster funktionieren weiterhin auf dem Bild."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este app desenha a própria interface, então poucos elementos podem ser listados. O conta-gotas de cor, a sobreposição de design e a grade continuam funcionando na imagem."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此应用自己绘制界面，因此只能列出少数元素。取色器、设计叠加层和网格仍可用于画面。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリは独自にUIを描画するため、一覧にできる要素はわずかです。スポイト、デザインオーバーレイ、グリッドは映像上で引き続き使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앱은 자체적으로 화면을 그려서 나열할 수 있는 요소가 몇 개뿐입니다. 색상 추출기, 디자인 오버레이, 그리드는 화면에서 계속 사용할 수 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это приложение рисует интерфейс само, поэтому можно показать лишь несколько элементов. Пипетка, наложение дизайна и сетка по-прежнему работают на изображении."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulama arayüzünü kendisi çiziyor, bu yüzden yalnızca birkaç öğe listelenebilir. Renk seçici, tasarım katmanı ve ızgara görüntü üzerinde çalışmaya devam eder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa app disegna da sola la propria interfaccia, quindi si possono elencare solo pochi elementi. Contagocce, sovrapposizione di design e griglia funzionano ancora sull'immagine."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng này tự vẽ giao diện nên chỉ liệt kê được vài phần tử. Công cụ chọn màu, lớp phủ thiết kế và lưới vẫn dùng được trên hình ảnh."
+          }
+        }
+      }
+    },
+    "A web page is shown inside this app. Its elements appear once the page has been read; press Refresh if the list looks short.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A web page is shown inside this app. Its elements appear once the page has been read; press Refresh if the list looks short."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi ini menampilkan halaman web. Isinya baru muncul setelah halaman terbaca; tekan Refresh kalau daftarnya terlihat pendek."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta aplicación muestra una página web. Sus elementos aparecen cuando la página se ha leído; pulsa Actualizar si la lista parece corta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une page web est affichée dans cette application. Ses éléments apparaissent une fois la page lue ; appuyez sur Actualiser si la liste semble courte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In dieser App wird eine Webseite angezeigt. Ihre Elemente erscheinen, sobald die Seite gelesen wurde; tippe auf Aktualisieren, wenn die Liste kurz wirkt."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma página da web é exibida dentro deste app. Seus elementos aparecem depois que a página é lida; toque em Atualizar se a lista parecer curta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此应用内显示了一个网页。页面读取后其元素才会出现；若列表看起来很短，请点按“刷新”。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリ内にウェブページが表示されています。ページが読み込まれると要素が表示されます。一覧が短い場合は「更新」を押してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 앱 안에 웹 페이지가 표시되고 있습니다. 페이지를 읽은 뒤에 요소가 나타나며, 목록이 짧아 보이면 새로 고침을 누르세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В этом приложении показана веб-страница. Её элементы появятся после чтения страницы; нажмите «Обновить», если список кажется коротким."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulamanın içinde bir web sayfası gösteriliyor. Öğeleri sayfa okunduktan sonra görünür; liste kısa görünüyorsa Yenile'ye bas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In questa app è mostrata una pagina web. I suoi elementi compaiono dopo la lettura della pagina; premi Aggiorna se l'elenco sembra corto."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một trang web đang hiển thị trong ứng dụng này. Các phần tử xuất hiện sau khi trang được đọc; nhấn Làm mới nếu danh sách có vẻ ngắn."
+          }
+        }
+      }
+    },
+    "Run Selected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run Selected"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jalankan yang dipilih"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejecutar selección"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exécuter la sélection"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswahl ausführen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Executar seleção"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行所选内容"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択範囲を実行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택 항목 실행"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выполнить выделенное"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçileni çalıştır"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esegui selezione"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạy phần đã chọn"
+          }
+        }
+      }
+    },
+    "Select a single statement to run.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a single statement to run."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih satu statement saja untuk dijalankan."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona una sola instrucción para ejecutar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez une seule instruction à exécuter."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle nur eine Anweisung zum Ausführen aus."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione apenas uma instrução para executar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请只选择一条语句来运行。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実行するステートメントは1つだけ選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실행할 구문을 하나만 선택하세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите для запуска только одну инструкцию."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalıştırmak için tek bir ifade seç."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona una sola istruzione da eseguire."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy chọn một câu lệnh duy nhất để chạy."
+          }
+        }
+      }
+    },
+    "Runs the selected text, or the statement at the cursor (⌘↩)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs the selected text, or the statement at the cursor (⌘↩)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menjalankan teks yang dipilih, atau statement di posisi kursor (⌘↩)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejecuta el texto seleccionado o la instrucción donde está el cursor (⌘↩)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exécute le texte sélectionné ou l'instruction au niveau du curseur (⌘↩)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Führt den ausgewählten Text oder die Anweisung an der Einfügemarke aus (⌘↩)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Executa o texto selecionado ou a instrução no cursor (⌘↩)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行所选文本，或光标所在的语句 (⌘↩)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したテキスト、または カーソル位置のステートメントを実行します (⌘↩)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택한 텍스트 또는 커서 위치의 구문을 실행합니다 (⌘↩)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выполняет выделенный текст или инструкцию под курсором (⌘↩)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili metni veya imlecin bulunduğu ifadeyi çalıştırır (⌘↩)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esegue il testo selezionato o l'istruzione al cursore (⌘↩)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạy đoạn văn bản đã chọn, hoặc câu lệnh tại con trỏ (⌘↩)"
+          }
+        }
+      }
+    },
+    "All rows": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All rows"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semua baris"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las filas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les lignes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Zeilen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas as linhas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有行"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべての行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 행"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все строки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm satırlar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutte le righe"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tất cả các hàng"
+          }
+        }
+      }
+    },
+    "Count rows": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count rows"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hitung baris"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contar filas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compter les lignes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeilen zählen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contar linhas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计行数"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "行数をカウント"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "행 개수 세기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подсчитать строки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satırları say"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conta righe"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đếm số hàng"
+          }
+        }
+      }
+    },
+    "Tables and views": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tables and views"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabel dan view"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablas y vistas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tables et vues"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabellen und Ansichten"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabelas e views"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表和视图"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テーブルとビュー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "테이블 및 뷰"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Таблицы и представления"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablolar ve görünümler"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabelle e viste"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bảng và view"
+          }
+        }
+      }
+    },
+    "Count by %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count by %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hitung per %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contar por %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compter par %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach %@ zählen"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contar por %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 %@ 统计"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ごとにカウント"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 기준으로 개수 세기"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подсчёт по %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ değerine göre say"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conta per %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đếm theo %@"
+          }
+        }
+      }
+    },
+    "Distinct %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distinct %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nilai unik %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ distintos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ distincts"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschiedene %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ distintos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不重复的 %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の重複なし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 고유 값"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уникальные %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benzersiz %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ distinti"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ duy nhất"
           }
         }
       }

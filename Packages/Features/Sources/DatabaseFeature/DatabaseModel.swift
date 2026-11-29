@@ -62,6 +62,7 @@ public final class DatabaseModel: ObservableObject {
     @Published public private(set) var tabs: [InspectorTab] = []
     @Published public var selectedTabID: UUID?
     @Published public private(set) var history: [String] = []
+    @Published public private(set) var columnNames: [String: [String]] = [:]
     @Published public private(set) var errorMessage: String?
     @Published public private(set) var isBusy = false
     @Published public private(set) var isLive = false
@@ -165,7 +166,7 @@ public final class DatabaseModel: ObservableObject {
 
     // MARK: Running
 
-    public func refresh(_ id: UUID) async {
+    public func refresh(_ id: UUID, running: String? = nil) async {
         guard let backend, let tab = tabs.first(where: { $0.id == id }), let url = urls[tab.file] else { return }
         isBusy = true
         defer { isBusy = false }
@@ -175,7 +176,7 @@ public final class DatabaseModel: ObservableObject {
             known = structure.dropFirst().compactMap { $0.count > 1 ? $0[1] : nil }
             update(id) { $0.knownColumns = known }
         }
-        var sql = tab.sql
+        var sql = running ?? tab.sql
         if let table = tab.tableName {
             sql = tab.showsStructure ? SQLiteQuery.structureSQL(table: table)
                 : SQLiteQuery.pageSQL(table: table, filter: tab.filter, sortColumn: tab.sortColumn, ascending: tab.ascending, page: tab.page, columns: known)
@@ -186,9 +187,28 @@ public final class DatabaseModel: ObservableObject {
             update(id) { $0.result = Array(rows.prefix(AppDatabase.rowLimit + 1)); $0.error = nil; $0.isTruncated = rows.count > AppDatabase.rowLimit + 1 }
             if tab.isQuery { remember(sql) }
         } catch {
-            let hint = SQLiteQuery.hint(forError: error.localizedDescription).map { "\n" + String(localized: String.LocalizationValue($0)) } ?? ""
-            update(id) { $0.error = error.localizedDescription + hint }
+            let message = SQLiteQuery.cleanError(error.localizedDescription)
+            let hint = SQLiteQuery.hint(forError: message).map { "\n" + String(localized: String.LocalizationValue($0)) } ?? ""
+            update(id) { tab in
+                tab.error = message + hint
+                if tab.isQuery { tab.result = [] }
+            }
         }
+    }
+
+    public func run(_ id: UUID, selectionLocation: Int, selectionLength: Int) async {
+        guard let tab = tabs.first(where: { $0.id == id }) else { return }
+        switch SQLEditing.target(in: tab.sql, selectionLocation: selectionLocation, selectionLength: selectionLength) {
+        case .nothing: return
+        case .several: update(id) { $0.error = String(localized: "Select a single statement to run.") }
+        case let .statement(sql): await refresh(id, running: sql)
+        }
+    }
+
+    public func loadColumnNames(for file: String) async {
+        guard let backend, let url = urls[file], columnNames[file] == nil else { return }
+        let rows = (try? await Task.detached { try backend.query("SELECT DISTINCT p.name FROM sqlite_master m JOIN pragma_table_info(m.name) p WHERE m.type IN ('table','view') AND m.name NOT LIKE 'sqlite_%' ORDER BY p.name", in: url) }.value) ?? []
+        columnNames[file] = rows.dropFirst().compactMap { $0.first }
     }
 
     public func sort(_ id: UUID, by column: String) async {
