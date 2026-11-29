@@ -29,7 +29,7 @@ public final class DataLabActivity extends LabActivity {
         }, "devlab-seed").start();
 
         section("SQLite databases");
-        note("devlab.db: users (1500 rows, above the 1000-row view limit), orders (4000), events, kv, a view and two indexes.\ncache.db: write-ahead log on, so it has -wal and -shm files.");
+        note("devlab.db: users (1500 rows, above the 1000-row view limit), orders (4000), events, kv, a view and two indexes. cache.db: write-ahead log on, so it has -wal and -shm files.");
         action("Show row counts", this::report);
         action("Add 100 users", () -> work(db -> {
             Random r = new Random();

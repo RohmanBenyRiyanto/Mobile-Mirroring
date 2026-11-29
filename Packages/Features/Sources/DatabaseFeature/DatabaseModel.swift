@@ -167,19 +167,21 @@ public final class DatabaseModel: ObservableObject {
 
     public func refresh(_ id: UUID) async {
         guard let backend, let tab = tabs.first(where: { $0.id == id }), let url = urls[tab.file] else { return }
+        isBusy = true
+        defer { isBusy = false }
+        var known = tab.knownColumns
+        if let table = tab.tableName, known.isEmpty,
+           let structure = try? await Task.detached(operation: { try backend.query(SQLiteQuery.structureSQL(table: table), in: url) }).value {
+            known = structure.dropFirst().compactMap { $0.count > 1 ? $0[1] : nil }
+            update(id) { $0.knownColumns = known }
+        }
         var sql = tab.sql
         if let table = tab.tableName {
             sql = tab.showsStructure ? SQLiteQuery.structureSQL(table: table)
-                : SQLiteQuery.pageSQL(table: table, filter: tab.filter, sortColumn: tab.sortColumn, ascending: tab.ascending, page: tab.page)
+                : SQLiteQuery.pageSQL(table: table, filter: tab.filter, sortColumn: tab.sortColumn, ascending: tab.ascending, page: tab.page, columns: known)
             update(id) { $0.sql = sql }
         }
-        isBusy = true
-        defer { isBusy = false }
         do {
-            if let table = tab.tableName, tab.knownColumns.isEmpty,
-               let structure = try? await Task.detached(operation: { try backend.query(SQLiteQuery.structureSQL(table: table), in: url) }).value {
-                update(id) { $0.knownColumns = structure.dropFirst().compactMap { $0.count > 1 ? $0[1] : nil } }
-            }
             let rows = try await Task.detached { try backend.query(sql, in: url) }.value
             update(id) { $0.result = Array(rows.prefix(AppDatabase.rowLimit + 1)); $0.error = nil; $0.isTruncated = rows.count > AppDatabase.rowLimit + 1 }
             if tab.isQuery { remember(sql) }

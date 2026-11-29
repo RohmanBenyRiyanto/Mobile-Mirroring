@@ -55,10 +55,18 @@ public enum SQLiteQuery {
 extension SQLiteQuery {
     public static let pageSize = 100
 
-    public static func pageSQL(table: String, sortColumn: String?, ascending: Bool, page: Int) -> String {
-        var sql = "SELECT * FROM \(quoted(table))"
+    public static func pageSQL(table: String, sortColumn: String?, ascending: Bool, page: Int, columns: [String] = []) -> String {
+        var sql = "SELECT \(selectList(columns)) FROM \(quoted(table))"
         if let sortColumn { sql += " ORDER BY \(quoted(sortColumn)) \(ascending ? "ASC" : "DESC")" }
         return sql + " LIMIT \(pageSize) OFFSET \(max(page, 0) * pageSize)"
+    }
+
+    static func selectList(_ columns: [String]) -> String {
+        guard !columns.isEmpty else { return "*" }
+        return columns.map { name in
+            let q = quoted(name)
+            return "CASE typeof(\(q)) WHEN 'blob' THEN '(blob ' || length(\(q)) || ' B) ' || hex(substr(\(q), 1, 16)) ELSE \(q) END AS \(q)"
+        }.joined(separator: ", ")
     }
 
     public static func countsSQL(tables: [String]) -> String? {
@@ -126,8 +134,8 @@ extension SQLiteQuery {
         text.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "%", with: "\\%").replacingOccurrences(of: "_", with: "\\_")
     }
 
-    public static func pageSQL(table: String, filter: TableFilter?, sortColumn: String?, ascending: Bool, page: Int) -> String {
-        var sql = "SELECT * FROM \(quoted(table))" + (filter?.clause ?? "")
+    public static func pageSQL(table: String, filter: TableFilter?, sortColumn: String?, ascending: Bool, page: Int, columns: [String] = []) -> String {
+        var sql = "SELECT \(selectList(columns)) FROM \(quoted(table))" + (filter?.clause ?? "")
         if let sortColumn { sql += " ORDER BY \(quoted(sortColumn)) \(ascending ? "ASC" : "DESC")" }
         return sql + " LIMIT \(pageSize) OFFSET \(max(page, 0) * pageSize)"
     }

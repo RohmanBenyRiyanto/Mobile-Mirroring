@@ -235,7 +235,7 @@ private struct TrafficTable: View {
                         }.width(56)
                         TableColumn("Time") { Text(verbatim: $0.durationMillis.map { "\($0) ms" } ?? "…").font(Theme.Font.mono) }.width(72)
                         TableColumn("Size") { call in
-                            Text(verbatim: ByteCountFormatter.string(fromByteCount: Int64(call.sentBytes + call.receivedBytes), countStyle: .file)).font(Theme.Font.mono)
+                            Text(verbatim: ByteText.string(Int64(call.sentBytes + call.receivedBytes))).font(Theme.Font.mono)
                         }.width(72)
                     }
                     .frame(minHeight: 140)
@@ -321,8 +321,8 @@ private struct TrafficTable: View {
             row("Method", call.isTunnel ? "CONNECT" : call.method)
             row("Status", call.details?.statusLine ?? call.status.map(String.init) ?? "–")
             row("Time", call.durationMillis.map { "\($0) ms" } ?? "…")
-            row("Sent", ByteCountFormatter.string(fromByteCount: Int64(call.sentBytes), countStyle: .file))
-            row("Received", ByteCountFormatter.string(fromByteCount: Int64(call.receivedBytes), countStyle: .file))
+            row("Sent", ByteText.string(Int64(call.sentBytes)))
+            row("Received", ByteText.string(Int64(call.receivedBytes)))
         }
     }
 
@@ -364,7 +364,7 @@ private struct TrafficTable: View {
                 Text(verbatim: text).font(Theme.Font.monoCaption).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
                 if cut { Text("Only the first 64 KB are kept.").font(Theme.Font.caption).foregroundStyle(.secondary) }
             case let .binary(bytes, type):
-                let size = ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)
+                let size = ByteText.string(Int64(bytes))
                 let kind = type.map { " · " + $0 } ?? ""
                 Text("Binary data, \(size)\(kind)").foregroundStyle(.secondary)
             }

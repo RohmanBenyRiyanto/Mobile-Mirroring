@@ -66,4 +66,47 @@ final class TableFilterTests: XCTestCase {
         XCTAssertNotNil(SQLiteQuery.hint(forError: "Error: no such table: foo"))
         XCTAssertNil(SQLiteQuery.hint(forError: "something unusual"))
     }
+
+    func testSelectListIsPlainStarUntilColumnsAreKnown() {
+        XCTAssertEqual(SQLiteQuery.selectList([]), "*")
+        XCTAssertTrue(SQLiteQuery.pageSQL(table: "t", sortColumn: nil, ascending: true, page: 0).hasPrefix("SELECT * FROM \"t\""))
+    }
+
+    func testBlobColumnsAreSummarisedAndNamesAreQuoted() {
+        let sql = SQLiteQuery.pageSQL(table: "users", filter: nil, sortColumn: "id", ascending: true, page: 1, columns: ["id", "we\"ird"])
+        XCTAssertTrue(sql.contains("CASE typeof(\"id\") WHEN 'blob'"))
+        XCTAssertTrue(sql.contains("AS \"we\"\"ird\""))
+        XCTAssertTrue(sql.hasSuffix("ORDER BY \"id\" ASC LIMIT 100 OFFSET 100"))
+    }
+
+    func testRealSqliteReturnsOneRowPerRecordEvenWithBlobsAndMultilineText() throws {
+        let sqlite = URL(fileURLWithPath: "/usr/bin/sqlite3")
+        try XCTSkipUnless(FileManager.default.isExecutableFile(atPath: sqlite.path))
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let db = dir.appendingPathComponent("t.db").path
+        func run(_ args: [String]) throws -> String {
+            let p = Process()
+            p.executableURL = sqlite
+            p.arguments = args
+            let out = Pipe()
+            p.standardOutput = out
+            try p.run()
+            let data = out.fileHandleForReading.readDataToEndOfFile()
+            p.waitUntilExit()
+            return String(decoding: data, as: UTF8.self)
+        }
+        _ = try run([db, "CREATE TABLE t (id INTEGER, note TEXT, pic BLOB); INSERT INTO t VALUES (1, 'line one' || char(10) || 'line \"two\"', randomblob(300)); INSERT INTO t VALUES (2, 'plain', NULL); INSERT INTO t VALUES (3, 'x', randomblob(20));"])
+        let sql = SQLiteQuery.pageSQL(table: "t", sortColumn: nil, ascending: true, page: 0, columns: ["id", "note", "pic"])
+        let rows = SQLiteQuery.parseCSV(try run(["-readonly", "-csv", "-header", db, sql]))
+        XCTAssertEqual(rows.count, 4)
+        XCTAssertEqual(rows[0], ["id", "note", "pic"])
+        XCTAssertEqual(rows[1][1], "line one\nline \"two\"")
+        XCTAssertTrue(rows[1][2].hasPrefix("(blob 300 B) "))
+        XCTAssertEqual(rows[2][2], "")
+        XCTAssertTrue(rows[3][2].hasPrefix("(blob 20 B) "))
+        let raw = SQLiteQuery.parseCSV(try run(["-readonly", "-csv", "-header", db, "SELECT * FROM t"]))
+        XCTAssertNotEqual(raw.count, 4)
+    }
 }

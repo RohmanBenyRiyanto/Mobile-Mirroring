@@ -32,7 +32,7 @@ public final class EnvLabActivity extends LabActivity {
     @Override void build() {
         view = Ui.mono(this);
         add(view);
-        note("This screen reads back what the Quick Toggles change on the phone: mock location, Wi-Fi and mobile data,\nthe Traffic proxy, Do Not Disturb, night mode, Don't keep activities and animation scales.");
+        note("This screen reads back what the Quick Toggles change on the phone: mock location, Wi-Fi and mobile data, the Traffic proxy, Do Not Disturb, night mode, Don't keep activities and animation scales.");
 
         section("Location");
         action("Allow location and start updates", this::startLocation);

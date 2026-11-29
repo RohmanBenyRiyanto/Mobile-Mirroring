@@ -46,12 +46,12 @@ public final class PerfLabActivity extends LabActivity {
     @Override void build() {
         meter = Ui.mono(this);
         add(meter);
-        note("These counters come from inside the app. Compare them with the numbers in the Benz Mirror game panel\nand Performance sidebar: they should agree within a frame or two.");
+        note("These counters come from inside the app. Compare them with the numbers in the Benz Mirror game panel and Performance sidebar: they should agree within a frame or two.");
         Choreographer.getInstance().postFrameCallback(vsync);
         tick();
 
         section("Frame sources");
-        note("Normal drawing goes through the UI renderer. A SurfaceView draws on its own thread, like a game does,\nand only shows up in the frame rate when the phone is asked about surface layers.");
+        note("Normal drawing goes through the UI renderer. A SurfaceView draws on its own thread, like a game does, and only shows up in the frame rate when the phone is asked about surface layers.");
         toggle("UI animation (UI renderer)", on -> {
             hwuiOn = on;
             hwui.setVisibility(on ? View.VISIBLE : View.GONE);

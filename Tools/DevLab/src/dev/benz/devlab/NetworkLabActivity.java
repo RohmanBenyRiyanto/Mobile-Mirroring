@@ -127,6 +127,8 @@ public final class NetworkLabActivity extends LabActivity {
         });
         action("Clear results", () -> out.set(""));
         if (getIntent().getBooleanExtra("autorun", false)) runAll();
+        String single = getIntent().getStringExtra("url");
+        if (single != null) pool.execute(() -> out.add(Http.call("GET", single, null, 4000, 4000)));
     }
 
     private void get(String label, String url) {

@@ -24,6 +24,11 @@ final class InstalledAppsTests: XCTestCase {
         XCTAssertEqual(InstalledApps.displayName(for: "com.mobilechess.gp"), "Mobilechess")
         XCTAssertEqual(InstalledApps.displayName(for: "com.spotify.music"), "Music")
         XCTAssertEqual(InstalledApps.displayName(for: "com.android.chrome"), "Chrome")
+        XCTAssertEqual(InstalledApps.displayName(for: "dev.benz.devlab.debug"), "Devlab Debug")
+        XCTAssertEqual(InstalledApps.displayName(for: "com.example.shop.staging"), "Shop Staging")
+        XCTAssertEqual(InstalledApps.displayName(for: "com.example.shop.beta"), "Shop Beta")
+        XCTAssertEqual(InstalledApps.displayName(for: "com.example.shop.release"), "Shop")
+        XCTAssertEqual(InstalledApps.displayName(for: "com.debug"), "Debug")
     }
 
     func testSearchNeedsEveryWordInNameOrPackage() {
