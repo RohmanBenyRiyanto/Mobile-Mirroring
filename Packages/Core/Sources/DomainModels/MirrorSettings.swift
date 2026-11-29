@@ -107,7 +107,6 @@ public enum GameScroll: String, Codable, CaseIterable, Equatable {
 }
 
 public struct MirrorSettings: Equatable, Codable {
-    public static let scrollSpeedRange = 0.3...3.0
     public static let gameHudOpacityRange = 0.2...1.0
     public static let streamPortRange = 1024...65535
 
@@ -136,14 +135,18 @@ public struct MirrorSettings: Equatable, Codable {
     public var obsStreamPort = 8765
     public var mirrorOnConnect = false
     public var autoGamingMode = false
-    public var scrollSpeed = 1.0
-    public var reverseScroll = false
+    public var normalScroll = ScrollProfile.normal
+    public var developerScroll = ScrollProfile.developer
+    public var gamingScroll = ScrollProfile.gaming
+    public var pointer = PointerTuning()
     public var scrollInGames = GameScroll.ignore
     public var keyHintsOpacity = 0.55
     public var gameHudOpacity = 1.0
     public var pauseKeymapForKeyboard = true
     public var screenshotFolder: String?
     public var recordingFolder: String?
+
+    private enum LegacyKeys: String, CodingKey { case scrollSpeed, reverseScroll }
 
     public init() {}
 
@@ -174,8 +177,16 @@ public struct MirrorSettings: Equatable, Codable {
         obsStreamPort = try values.decodeIfPresent(Int.self, forKey: .obsStreamPort) ?? defaults.obsStreamPort
         mirrorOnConnect = try values.decodeIfPresent(Bool.self, forKey: .mirrorOnConnect) ?? defaults.mirrorOnConnect
         autoGamingMode = try values.decodeIfPresent(Bool.self, forKey: .autoGamingMode) ?? defaults.autoGamingMode
-        scrollSpeed = min(max(try values.decodeIfPresent(Double.self, forKey: .scrollSpeed) ?? defaults.scrollSpeed, Self.scrollSpeedRange.lowerBound), Self.scrollSpeedRange.upperBound)
-        reverseScroll = try values.decodeIfPresent(Bool.self, forKey: .reverseScroll) ?? defaults.reverseScroll
+        let legacy = try decoder.container(keyedBy: LegacyKeys.self)
+        let legacySpeed = try legacy.decodeIfPresent(Double.self, forKey: .scrollSpeed)
+        let legacyReversed = try legacy.decodeIfPresent(Bool.self, forKey: .reverseScroll) ?? false
+        let carried = legacySpeed.map { $0 != 1 || legacyReversed }
+        normalScroll = (try? values.decodeIfPresent(ScrollProfile.self, forKey: .normalScroll)).flatMap { $0 } ?? (carried == true ? ScrollProfile(speed: legacySpeed ?? 1, acceleration: ScrollProfile.normal.acceleration, reversed: legacyReversed) : defaults.normalScroll)
+        developerScroll = (try? values.decodeIfPresent(ScrollProfile.self, forKey: .developerScroll)).flatMap { $0 } ?? (carried == true ? ScrollProfile(speed: legacySpeed ?? 1, acceleration: ScrollProfile.developer.acceleration, reversed: legacyReversed) : defaults.developerScroll)
+        if normalScroll == ScrollProfile.replacedNormal { normalScroll = defaults.normalScroll }
+        if developerScroll == ScrollProfile.replacedDeveloper { developerScroll = defaults.developerScroll }
+        gamingScroll = (try? values.decodeIfPresent(ScrollProfile.self, forKey: .gamingScroll)).flatMap { $0 } ?? ScrollProfile(speed: legacySpeed ?? 1, acceleration: 0, reversed: legacyReversed)
+        pointer = (try? values.decodeIfPresent(PointerTuning.self, forKey: .pointer)).flatMap { $0 } ?? defaults.pointer
         scrollInGames = (try? values.decodeIfPresent(GameScroll.self, forKey: .scrollInGames)).flatMap { $0 } ?? defaults.scrollInGames
         keyHintsOpacity = min(max(try values.decodeIfPresent(Double.self, forKey: .keyHintsOpacity) ?? defaults.keyHintsOpacity, 0), 1)
         pauseKeymapForKeyboard = try values.decodeIfPresent(Bool.self, forKey: .pauseKeymapForKeyboard) ?? defaults.pauseKeymapForKeyboard

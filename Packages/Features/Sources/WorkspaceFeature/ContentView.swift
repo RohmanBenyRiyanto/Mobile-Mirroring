@@ -142,7 +142,7 @@ private struct MirrorScreen: View {
                        initialLandscape: model.active?.settings.virtualDisplay.initialLandscape ?? false,
                        onDrag: { dropSummary = $0 }, onDrop: { model.handleDrop($0) }, onEscape: { model.handleEscape() },
                        isStreamMode: { model.isStreamMode }, onExitStreamMode: { model.isStreamMode = false },
-                       scrollOptions: { ScrollOptions(speed: model.settings.scrollSpeed, reversed: model.settings.reverseScroll, inGames: model.settings.scrollInGames) },
+                       scrollOptions: { ScrollOptions(profile: model.scrollProfile(for: model.mode), inGames: model.settings.scrollInGames, pointer: model.settings.pointer) },
                        onStreamPeek: { peekedAtTop() }, onHoldToEdit: { model.startQuickEdit() })
                 .aspectRatio(model.videoSize, contentMode: .fit)
                 .overlay(alignment: .topLeading) { if model.showsStats { StatsOverlay(foreground: model.foreground) } }

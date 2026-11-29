@@ -63,6 +63,7 @@ public struct KeymapEditorPanel: View {
                     toolbar
                     elementList
                     DisclosureGroup(isExpanded: $showsDetails) { details.padding(.top, Theme.Space.s1) } label: { Text("Keymap details").font(Theme.Font.emphasized) }
+                    scrollSection
                     controllerSection
                 }
                 .padding(Theme.Space.s4)
@@ -194,6 +195,47 @@ public struct KeymapEditorPanel: View {
     }
 
     @State private var showsController = false
+
+    @State private var showsScroll = false
+
+    private var scrollBinding: Binding<KeymapScroll> {
+        Binding(get: { editor.scroll ?? KeymapScroll() }, set: { editor.setScroll($0) })
+    }
+
+    private var scrollSection: some View {
+        DisclosureGroup(isExpanded: $showsScroll) {
+            VStack(alignment: .leading, spacing: Theme.Space.s2) {
+                Toggle("Custom scrolling for this game", isOn: Binding(get: { editor.scroll != nil }, set: { editor.setScroll($0 ? KeymapScroll() : nil) }))
+                    .toggleStyle(.switch).font(Theme.Font.caption)
+                if editor.scroll != nil {
+                    Picker("While the keymap is on", selection: scrollBinding.behavior) {
+                        Text("Ignore").tag(GameScroll.ignore)
+                        Text("Scroll as usual").tag(GameScroll.normal)
+                        Text("Zoom").tag(GameScroll.zoom)
+                    }
+                    .font(Theme.Font.caption)
+                    if scrollBinding.wrappedValue.behavior != .ignore {
+                        HStack {
+                            Text("Scroll speed").font(Theme.Font.caption)
+                            Slider(value: scrollBinding.profile.speed, in: ScrollProfile.speedRange)
+                            Text(verbatim: String(format: "%.1f×", scrollBinding.wrappedValue.profile.speed)).font(Theme.Font.caption).monospacedDigit().frame(width: 34, alignment: .trailing)
+                        }
+                        HStack {
+                            Text("Scroll acceleration").font(Theme.Font.caption)
+                            Slider(value: scrollBinding.profile.acceleration, in: ScrollProfile.accelerationRange)
+                            Text(verbatim: String(format: "%.0f%%", scrollBinding.wrappedValue.profile.acceleration * 100)).font(Theme.Font.caption).monospacedDigit().frame(width: 34, alignment: .trailing)
+                        }
+                        Toggle("Reverse scroll direction", isOn: scrollBinding.profile.reversed).toggleStyle(.switch).font(Theme.Font.caption)
+                    }
+                } else {
+                    Text("Off: this game follows the scrolling choices in Settings.").font(Theme.Font.caption).foregroundStyle(.secondary)
+                }
+            }
+            .padding(.top, Theme.Space.s1)
+        } label: {
+            Text("Scrolling").font(Theme.Font.emphasized)
+        }
+    }
 
     private var controllerSection: some View {
         DisclosureGroup(isExpanded: $showsController) {

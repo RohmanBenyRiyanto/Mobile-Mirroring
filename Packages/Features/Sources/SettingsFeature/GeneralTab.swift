@@ -13,6 +13,23 @@ struct GeneralTab: View {
     @State private var loginError: String?
 
     @State private var chosenLanguage = AppLanguage.chosen()
+    @State private var scrollMode = WorkspaceMode.normal
+
+    private var profile: Binding<ScrollProfile> {
+        switch scrollMode {
+        case .normal: return $model.settings.normalScroll
+        case .developer: return $model.settings.developerScroll
+        case .gaming: return $model.settings.gamingScroll
+        }
+    }
+
+    private static func defaultProfile(for mode: WorkspaceMode) -> ScrollProfile {
+        switch mode {
+        case .normal: return .normal
+        case .developer: return .developer
+        case .gaming: return .gaming
+        }
+    }
 
     private var languageBinding: Binding<String> {
         Binding(get: { chosenLanguage?.code ?? "system" }, set: { code in
@@ -67,14 +84,31 @@ struct GeneralTab: View {
         }
 
         SettingsCard {
+            SettingsRow("Scroll profile", detail: "Each mode keeps its own scroll feel") {
+                Picker("Scroll profile", selection: $scrollMode) {
+                    ForEach(WorkspaceMode.allCases) { Text($0.title).tag($0) }
+                }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .frame(width: 230)
+            }
             SettingsRow("Scroll speed", detail: "How far the picture moves for each scroll or trackpad swipe") {
                 HStack(spacing: Theme.Space.s2) {
-                    Slider(value: $model.settings.scrollSpeed, in: MirrorSettings.scrollSpeedRange).frame(width: 150)
-                    Text(verbatim: String(format: "%.1f×", model.settings.scrollSpeed)).monospacedDigit().frame(width: 38, alignment: .trailing)
+                    Slider(value: profile.speed, in: ScrollProfile.speedRange).frame(width: 150)
+                    Text(verbatim: String(format: "%.1f×", profile.wrappedValue.speed)).monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Scroll acceleration", detail: "A fast swipe goes further than a slow one. 0 keeps the speed the same.") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: profile.acceleration, in: ScrollProfile.accelerationRange).frame(width: 150)
+                    Text(verbatim: String(format: "%.0f%%", profile.wrappedValue.acceleration * 100)).monospacedDigit().frame(width: 38, alignment: .trailing)
                 }
             }
             SettingsRow("Reverse scroll direction") {
-                Toggle("Reverse scroll direction", isOn: $model.settings.reverseScroll).labelsHidden().toggleStyle(.switch)
+                Toggle("Reverse scroll direction", isOn: profile.reversed).labelsHidden().toggleStyle(.switch)
+            }
+            SettingsRow("Reset scroll profile") {
+                Button("Reset") { profile.wrappedValue = Self.defaultProfile(for: scrollMode) }
             }
             SettingsRow("Scrolling while a game keymap is on", detail: "Scrolling can drop stray touches into a game. Zoom turns the wheel or two fingers into a pinch.") {
                 Picker("Scrolling while a game keymap is on", selection: $model.settings.scrollInGames) {
@@ -84,6 +118,30 @@ struct GeneralTab: View {
                 }
                 .labelsHidden()
                 .frame(width: 150)
+            }
+        }
+
+        SettingsCard {
+            SettingsRow("Tap tolerance", detail: "How far the pointer can wobble during a click before it counts as a drag. Raise it if taps turn into tiny drags.") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: $model.settings.pointer.tapTolerance, in: PointerTuning.tapToleranceRange).frame(width: 150)
+                    Text(verbatim: String(format: "%.0f pt", model.settings.pointer.tapTolerance)).monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Pinch sensitivity", detail: "How much a trackpad pinch zooms the phone") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: $model.settings.pointer.pinchSensitivity, in: PointerTuning.pinchRange).frame(width: 150)
+                    Text(verbatim: String(format: "%.1f×", model.settings.pointer.pinchSensitivity)).monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Mouse wheel speed", detail: "On top of the scroll profile. Trackpads are not affected.") {
+                HStack(spacing: Theme.Space.s2) {
+                    Slider(value: $model.settings.pointer.wheelBoost, in: PointerTuning.wheelRange).frame(width: 150)
+                    Text(verbatim: String(format: "%.1f×", model.settings.pointer.wheelBoost)).monospacedDigit().frame(width: 38, alignment: .trailing)
+                }
+            }
+            SettingsRow("Reset touchpad and mouse") {
+                Button("Reset") { model.settings.pointer = PointerTuning() }
             }
         }
 

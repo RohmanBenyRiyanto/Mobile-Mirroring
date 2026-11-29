@@ -501,6 +501,14 @@ public final class AppModel: ObservableObject {
     public func toggleMute() { active?.toggleMute() }
     public var mode: WorkspaceMode { active?.mode ?? defaultMode }
 
+    public func scrollProfile(for mode: WorkspaceMode) -> ScrollProfile {
+        switch mode {
+        case .normal: return settings.normalScroll
+        case .developer: return settings.developerScroll
+        case .gaming: return settings.gamingScroll
+        }
+    }
+
     public func startPerformanceMonitoring() { active?.startPerformanceMonitoring() }
     public func toggleDoNotDisturb() { active?.toggleDoNotDisturb() }
     public var isDoNotDisturbOn: Bool { active?.developerTools.state.doNotDisturb ?? false }

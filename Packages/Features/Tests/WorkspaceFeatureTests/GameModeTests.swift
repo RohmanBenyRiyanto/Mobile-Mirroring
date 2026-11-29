@@ -44,29 +44,50 @@ final class GameModeTests: XCTestCase {
 
     func testScrollAndKeyLabelSettingsHaveSafeDefaultsAndAreClamped() throws {
         let fresh = MirrorSettings()
-        XCTAssertEqual(fresh.scrollSpeed, 1)
-        XCTAssertFalse(fresh.reverseScroll)
+        XCTAssertEqual(fresh.normalScroll, .normal)
+        XCTAssertEqual(fresh.developerScroll, .developer)
+        XCTAssertEqual(fresh.gamingScroll, .gaming)
         XCTAssertEqual(fresh.scrollInGames, .ignore)
         XCTAssertEqual(fresh.keyHintsOpacity, 0.55, accuracy: 0.001)
 
         let old = try JSONDecoder().decode(MirrorSettings.self, from: Data(#"{"audioEnabled":true}"#.utf8))
-        XCTAssertEqual(old.scrollSpeed, 1)
+        XCTAssertEqual(old.normalScroll, .normal)
         XCTAssertEqual(old.scrollInGames, .ignore)
 
         let wild = try JSONDecoder().decode(MirrorSettings.self, from: Data(#"{"scrollSpeed":99,"keyHintsOpacity":-4,"scrollInGames":"nonsense"}"#.utf8))
-        XCTAssertEqual(wild.scrollSpeed, MirrorSettings.scrollSpeedRange.upperBound)
+        XCTAssertEqual(wild.normalScroll.speed, ScrollProfile.speedRange.upperBound)
+        XCTAssertEqual(wild.developerScroll.speed, ScrollProfile.speedRange.upperBound)
+        XCTAssertEqual(wild.gamingScroll, ScrollProfile(speed: 99, acceleration: 0))
         XCTAssertEqual(wild.keyHintsOpacity, 0)
         XCTAssertEqual(wild.scrollInGames, .ignore)
     }
 
     func testSettingsSurviveASaveAndLoad() throws {
         var settings = MirrorSettings()
-        settings.scrollSpeed = 2
-        settings.reverseScroll = true
+        settings.normalScroll = ScrollProfile(speed: 2, acceleration: 0.3, reversed: true)
+        settings.developerScroll.speed = 2.5
         settings.scrollInGames = .zoom
         settings.keyHintsOpacity = 0.25
         let again = try JSONDecoder().decode(MirrorSettings.self, from: JSONEncoder().encode(settings))
         XCTAssertEqual(again, settings)
+    }
+
+    func testAnOldSingleScrollSettingCarriesOverButDefaultsGetTheNewProfiles() throws {
+        let custom = try JSONDecoder().decode(MirrorSettings.self, from: Data(#"{"scrollSpeed":2,"reverseScroll":true}"#.utf8))
+        XCTAssertEqual(custom.normalScroll.speed, 2)
+        XCTAssertTrue(custom.developerScroll.reversed)
+        XCTAssertEqual(custom.gamingScroll, ScrollProfile(speed: 2, acceleration: 0, reversed: true))
+        let untouched = try JSONDecoder().decode(MirrorSettings.self, from: Data(#"{"scrollSpeed":1}"#.utf8))
+        XCTAssertEqual(untouched.normalScroll, .normal)
+        XCTAssertEqual(untouched.gamingScroll, .gaming)
+    }
+
+    func testScrollProfilesSavedWithTheFirstDefaultsMoveToTheFasterOnes() throws {
+        let saved = try JSONDecoder().decode(MirrorSettings.self, from: Data(#"{"normalScroll":{"speed":1.6,"acceleration":0.5,"reversed":false},"developerScroll":{"speed":1.8,"acceleration":0.6,"reversed":false}}"#.utf8))
+        XCTAssertEqual(saved.normalScroll, .normal)
+        XCTAssertEqual(saved.developerScroll, .developer)
+        let tuned = try JSONDecoder().decode(MirrorSettings.self, from: Data(#"{"normalScroll":{"speed":1.2,"acceleration":0.1,"reversed":false}}"#.utf8))
+        XCTAssertEqual(tuned.normalScroll.speed, 1.2)
     }
 
     func testTheWindowIsPutBackWhereItWasAfterAPhoneWindow() {
