@@ -6,6 +6,14 @@ Benz Mirror shows your Android phone on your Mac and lets you control it with th
 
 Website: <https://rohmanbenyriyanto.github.io/Mobile-Mirroring/>
 
+## Screenshots
+
+| Connect | Keymap editor |
+|---|---|
+| ![Connect screen](website/assets/img/ui/connect.webp) | ![Keymap editor](website/assets/img/ui/keymap.webp) |
+| **Logcat** | **UI inspector** |
+| ![Logcat](website/assets/img/ui/logcat.webp) | ![UI inspector](website/assets/img/ui/inspector.webp) |
+
 ## Install
 
 1. Download `Benz-Mirror-<version>.dmg` from the Releases page, open it and drag **Benz Mirror** to Applications.
