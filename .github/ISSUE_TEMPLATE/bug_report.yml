@@ -1,0 +1,45 @@
+name: Bug report
+description: Something does not work in Benz Mirror
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Benz Mirror version
+      description: Shown in Benz Mirror > About, for example 0.1.0 beta 2
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS version
+      placeholder: MacBook Air M2, macOS 26
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model and Android version
+      placeholder: Samsung Galaxy S23, Android 16
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options: [USB, Wi-Fi]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened, and how can it be repeated?
+      description: The steps, what you expected, and what you saw instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (optional)
+      description: Paste anything relevant, with personal data removed.
+      render: text

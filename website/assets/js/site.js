@@ -643,7 +643,7 @@
       });
       if (!order.length) return;
       var box = $('#timeline'); box.textContent = '';
-      order.slice(0, 12).forEach(function (key) {
+      order.slice(0, 4).forEach(function (key) {
         var e = merged[key], li = el('li');
         li.appendChild(el('h3', '', /unreleased/i.test(key) ? t('Berikutnya', 'Next') : key));
         var when = [date(e.date)];
@@ -652,6 +652,7 @@
         li.appendChild(notes(e.body));
         box.appendChild(li);
       });
+      $('#allVersions').hidden = order.length <= 4;
     }
 
     function render() { card(); buttons(); older(); timeline(); }
