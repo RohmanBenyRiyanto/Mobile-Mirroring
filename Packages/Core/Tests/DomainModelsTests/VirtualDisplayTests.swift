@@ -63,4 +63,19 @@ final class VirtualDisplayShapeTests: XCTestCase {
         settings.virtualDisplay = VirtualDisplaySettings(isEnabled: true, startApp: "a.b", initialLandscape: true)
         XCTAssertTrue(settings.serverArguments(scid: 1).contains("new_display=1920x1080/\(VirtualDisplayMath.density(shortEdge: 1080))"))
     }
+
+    func testTheSeparateDisplayStartsWithThePhonesOwnRatio() {
+        let tall = VirtualDisplayMath.initialSize(landscape: false, phoneAspect: 2340.0 / 1080.0)
+        XCTAssertEqual(tall.width, 800)
+        XCTAssertEqual(Double(tall.height) / Double(tall.width), 2340.0 / 1080.0, accuracy: 0.01)
+        let wide = VirtualDisplayMath.initialSize(landscape: true, phoneAspect: 2340.0 / 1080.0)
+        XCTAssertEqual(wide.height, 800)
+        XCTAssertEqual(VirtualDisplayMath.density(shortEdge: 800), 311, "without a known phone the display is about 411 dp wide")
+        XCTAssertEqual(VirtualDisplayMath.density(shortEdge: 800, targetShortEdgeDP: 360), 356, "a 360 dp phone gets a 360 dp wide display, so icons look like the normal mirror")
+        XCTAssertEqual(VirtualDisplayMath.density(shortEdge: 800, targetShortEdgeDP: 5), 311, "an absurd width is ignored")
+        XCTAssertEqual(wide.width, tall.height)
+        let fallback = VirtualDisplayMath.initialSize(landscape: false, phoneAspect: nil)
+        XCTAssertEqual(fallback.height, 1920)
+        XCTAssertEqual(VirtualDisplayMath.initialSize(landscape: false, phoneAspect: 9).height, 2560, "an absurd ratio is capped")
+    }
 }

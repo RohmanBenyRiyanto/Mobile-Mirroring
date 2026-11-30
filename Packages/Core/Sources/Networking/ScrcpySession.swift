@@ -177,9 +177,18 @@ public final class ScrcpySession: @unchecked Sendable {
         onEvent?(.started(deviceName: deviceName))
     }
 
+    private func phoneShape() -> (aspect: Double, shortEdgeDP: Double)? {
+        guard settings.virtualDisplay.isEnabled, let info = try? DeviceInfo.fetch(adb: adb, serial: serial) else { return nil }
+        let size = info.physicalSize
+        let short = Double(min(size.width, size.height)), long = Double(max(size.width, size.height))
+        guard short > 0, info.physicalDensity > 0 else { return nil }
+        return (long / short, short * 160 / Double(info.physicalDensity))
+    }
+
     private func launchServer() throws -> Process {
+        let shape = phoneShape()
         let arguments = ["-s", serial, "shell", "CLASSPATH=\(ServerBundle.remotePath)", "app_process", "/",
-                         "com.genymobile.scrcpy.Server", ServerBundle.version] + settings.serverArguments(scid: scid)
+                         "com.genymobile.scrcpy.Server", ServerBundle.version] + settings.serverArguments(scid: scid, phoneAspect: shape?.aspect, phoneShortEdgeDP: shape?.shortEdgeDP)
         let process = adb.makeProcess(arguments)
         let output = Pipe()
         process.standardOutput = output

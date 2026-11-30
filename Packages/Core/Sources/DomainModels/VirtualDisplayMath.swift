@@ -5,6 +5,13 @@ public enum VirtualDisplayMath {
     public static let initialSize = initialSize(landscape: false)
 
     public static func initialSize(landscape: Bool) -> (width: Int, height: Int) { landscape ? (1920, 1080) : (1080, 1920) }
+    public static func initialSize(landscape: Bool, phoneAspect: Double?) -> (width: Int, height: Int) {
+        guard let aspect = phoneAspect, aspect.isFinite, aspect > 1 else { return initialSize(landscape: landscape) }
+        let short = 800
+        let long = min(max(Int((Double(short) * aspect / 8).rounded()) * 8, 1040), 2560)
+        return landscape ? (long, short) : (short, long)
+    }
+
     static let phoneShortEdgeDP = 411.0
     static let step = 8
     static let minimumEdge = 320
@@ -26,8 +33,9 @@ public enum VirtualDisplayMath {
 
     public static func longestEdge(forMaxSize maxSize: Int) -> Int { maxSize > 0 ? maxSize : 2560 }
 
-    public static func density(shortEdge: Int) -> Int {
-        min(max(Int((Double(shortEdge) * 160 / phoneShortEdgeDP).rounded()), 120), 640)
+    public static func density(shortEdge: Int, targetShortEdgeDP: Double? = nil) -> Int {
+        let target = targetShortEdgeDP.flatMap { $0.isFinite && $0 >= 280 && $0 <= 600 ? $0 : nil } ?? phoneShortEdgeDP
+        return min(max(Int((Double(shortEdge) * 160 / target).rounded()), 120), 640)
     }
 
     public static func isWorthSending(old: (width: UInt16, height: UInt16)?, new: (width: UInt16, height: UInt16)) -> Bool {

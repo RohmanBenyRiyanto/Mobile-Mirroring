@@ -195,7 +195,7 @@ public struct MirrorSettings: Equatable, Codable {
         recordingFolder = try values.decodeIfPresent(String.self, forKey: .recordingFolder)
     }
 
-    public func serverArguments(scid: UInt32) -> [String] {
+    public func serverArguments(scid: UInt32, phoneAspect: Double? = nil, phoneShortEdgeDP: Double? = nil) -> [String] {
         let quality = self.quality
         var codecOptions = ["i-frame-interval:int=\(Self.clamp(quality.keyFrameIntervalSeconds, VideoQuality.keyFrameIntervalRange))"]
         if quality.constantBitRate { codecOptions.append("bitrate-mode:int=2") }
@@ -216,7 +216,7 @@ public struct MirrorSettings: Equatable, Codable {
             "show_touches=\(showTouches)",
             "stay_awake=\(stayAwake)",
         ]
-        if virtualDisplay.isEnabled { arguments += virtualDisplayArguments() }
+        if virtualDisplay.isEnabled { arguments += virtualDisplayArguments(phoneAspect: phoneAspect, phoneShortEdgeDP: phoneShortEdgeDP) }
         return arguments
     }
 
@@ -225,10 +225,10 @@ public struct MirrorSettings: Equatable, Codable {
         return app
     }
 
-    private func virtualDisplayArguments() -> [String] {
-        let size = VirtualDisplayMath.initialSize(landscape: virtualDisplay.initialLandscape)
+    private func virtualDisplayArguments(phoneAspect: Double?, phoneShortEdgeDP: Double?) -> [String] {
+        let size = VirtualDisplayMath.initialSize(landscape: virtualDisplay.initialLandscape, phoneAspect: phoneAspect)
         var arguments = [
-            "new_display=\(size.width)x\(size.height)/\(VirtualDisplayMath.density(shortEdge: min(size.width, size.height)))",
+            "new_display=\(size.width)x\(size.height)/\(VirtualDisplayMath.density(shortEdge: min(size.width, size.height), targetShortEdgeDP: phoneShortEdgeDP))",
             "flex_display=true",
             "vd_system_decorations=false",
             "vd_destroy_content=false",

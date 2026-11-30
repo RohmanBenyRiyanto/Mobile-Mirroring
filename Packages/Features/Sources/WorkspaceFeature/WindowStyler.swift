@@ -38,6 +38,7 @@ public struct WindowStyler: NSViewRepresentable {
         var memory = WindowSizeMemory()
         var frameBeforeStreamMode: CGRect?
         var connectFrame: CGRect?
+        var flexibleSnapped = false
         var wasLandscape = false
         var reapply: (() -> Void)?
         private var observers: [NSObjectProtocol] = []
@@ -112,6 +113,7 @@ public struct WindowStyler: NSViewRepresentable {
             window.setFrame(visible.map { WindowPlacement.fitted(restoredFrame, in: $0) } ?? restoredFrame, display: true, animate: false)
         }
         let validVideo = videoSize.width > 0 && videoSize.height > 0
+        defer { snapFlexibleWindowToFirstPicture(window, coordinator: coordinator, validVideo: validVideo) }
         let locked = (isStreamMode || locksAspect) && !isFlexible && validVideo
         let phoneShaped = (isStreamMode || locksAspect || isMirror) && validVideo
         let fit: WindowSizeMemory.PictureFit = locked ? .locked : (isFlexible ? .orientation : .free)
@@ -163,6 +165,21 @@ public struct WindowStyler: NSViewRepresentable {
                 window.setFrame(frame, display: true, animate: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
             }
         }
+    }
+
+    private func snapFlexibleWindowToFirstPicture(_ window: NSWindow, coordinator: Coordinator, validVideo: Bool) {
+        guard isFlexible, isMirror, !isStreamMode, validVideo, panelWidth == 0, !window.styleMask.contains(.fullScreen) else {
+            if !isMirror || !isFlexible { coordinator.flexibleSnapped = false }
+            return
+        }
+        guard !coordinator.flexibleSnapped, videoSize != CGSize(width: 9, height: 16) else { return }
+        coordinator.flexibleSnapped = true
+        let ratio = videoSize.width / videoSize.height
+        let content = window.contentLayoutRect.size
+        guard content.height > 0, abs(content.width / content.height - ratio) > 0.02 else { return }
+        let visible = window.screen?.visibleFrame
+        let height = max(240, min(content.height, (visible?.height ?? 900) - 80, ((visible?.width ?? 1600) - 24) / ratio))
+        resize(window, toContent: CGSize(width: (height * ratio).rounded(), height: height.rounded()))
     }
 
     private func resize(_ window: NSWindow, toContent size: CGSize, aroundCenter: Bool = false) {
