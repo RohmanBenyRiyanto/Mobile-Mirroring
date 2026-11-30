@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "DesignSystem",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS("15.0")],
     products: [
         .library(name: "Theme", targets: ["Theme"]),
         .library(name: "Components", targets: ["Components"]),

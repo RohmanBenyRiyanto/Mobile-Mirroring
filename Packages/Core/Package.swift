@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "Core",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS("15.0")],
     products: [
         .library(name: "DomainModels", targets: ["DomainModels"]),
         .library(name: "Persistence", targets: ["Persistence"]),

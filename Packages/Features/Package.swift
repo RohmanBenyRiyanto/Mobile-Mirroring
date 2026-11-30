@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "Features",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS("15.0")],
     products: [
         .library(name: "KeymapFeature", targets: ["KeymapFeature"]),
         .library(name: "LogcatFeature", targets: ["LogcatFeature"]),

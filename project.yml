@@ -3,13 +3,13 @@ options:
   bundleIdPrefix: dev.benz
   developmentLanguage: en
   deploymentTarget:
-    macOS: "14.0"
+    macOS: "15.0"
   createIntermediateGroups: true
   generateEmptyDirectories: true
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
     ENABLE_HARDENED_RUNTIME: YES
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"          # Ad-hoc signing; distribution needs a Developer ID.
@@ -72,7 +72,7 @@ targets:
         NSHumanReadableCopyright: "© 2026 Rohman Beny Riyanto"
         LSApplicationCategoryType: public.app-category.developer-tools
         NSLocalNetworkUsageDescription: "Benz Mirror connects to your phone over your local network for wireless debugging, and streams to OBS on this Mac."
-        LSMinimumSystemVersion: "14.0"
+        LSMinimumSystemVersion: "15.0"
         NSHighResolutionCapable: true
         CFBundleDocumentTypes:
           - CFBundleTypeName: Benz Mirror Keymap

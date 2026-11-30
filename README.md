@@ -18,10 +18,10 @@ Website: <https://rohmanbenyriyanto.github.io/Mobile-Mirroring/>
 
 1. Download `Benz-Mirror-<version>.dmg` from the Releases page, open it and drag **Benz Mirror** to Applications.
 2. Install `adb` once: `brew install android-platform-tools`.
-3. The first time, macOS blocks the app because it is not notarized. Try to open it once, then go to System Settings → Privacy & Security and choose **Open Anyway** (on macOS 14 you can also right-click the app → **Open**). This is needed only once.
+3. The first time, macOS blocks the app because it is not notarized. Try to open it once, then go to System Settings → Privacy & Security and choose **Open Anyway**. This is needed only once.
 4. Turn on USB debugging on the phone and plug it in. The welcome screen walks you through it.
 
-Needs a Mac with Apple Silicon (M1 or later) running macOS 14 or later (the full Liquid Glass look needs macOS 26 or later) and an Android phone with Android 5.0 or later (sound needs Android 11 or later).
+Needs a Mac with Apple Silicon (M1 or later) running macOS 15 or later (the full Liquid Glass look needs macOS 26 or later) and an Android phone with Android 5.0 or later (sound needs Android 11 or later).
 
 ## What it does
 
