@@ -71,6 +71,14 @@ public struct WindowStyler: NSViewRepresentable {
     }
 
     @MainActor
+    private func settleLayout(of window: NSWindow) {
+        window.contentView?.layoutSubtreeIfNeeded()
+        DispatchQueue.main.async { [weak window] in
+            window?.contentView?.needsLayout = true
+            window?.contentView?.layoutSubtreeIfNeeded()
+        }
+    }
+
     private func snapToPicture(_ window: NSWindow) {
         let ratio = videoSize.width / videoSize.height
         var size = window.frame.size
@@ -118,7 +126,10 @@ public struct WindowStyler: NSViewRepresentable {
                                                pictureRatio: phoneShaped ? videoSize.width / videoSize.height : nil, fit: fit)
         if locked {
             window.contentAspectRatio = videoSize
-            if isStreamMode { snapToPicture(window) }
+            if isStreamMode {
+                snapToPicture(window)
+                settleLayout(of: window)
+            }
         } else {
             window.resizeIncrements = NSSize(width: 1, height: 1)
         }
