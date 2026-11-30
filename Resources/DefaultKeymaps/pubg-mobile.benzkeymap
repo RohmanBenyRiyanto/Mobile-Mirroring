@@ -1,0 +1,186 @@
+{
+  "format": "benzmirror.profile",
+  "id": "pubg-mobile",
+  "kind": "keymap",
+  "modified": "2026-11-30T16:02:23Z",
+  "name": "PUBG Mobile (draft)",
+  "payload": {
+    "elements": [
+      {
+        "action": {
+          "joystick": {
+            "down": 1,
+            "left": 0,
+            "radius": 0.16,
+            "response": 0.0,
+            "right": 2,
+            "up": 13
+          }
+        },
+        "id": "C2D7E048-570D-4462-A435-8674EE7ACB0C",
+        "label": "Move",
+        "position": {
+          "x": 0.15,
+          "y": 0.7
+        }
+      },
+      {
+        "action": {
+          "aim": {
+            "radius": 0.35,
+            "sensitivity": 3.0,
+            "toggleKey": 50
+          }
+        },
+        "id": "26FE500E-D34F-492A-8EB7-B1424DFCABCE",
+        "label": "Look around",
+        "position": {
+          "x": 0.72,
+          "y": 0.45
+        }
+      },
+      {
+        "action": {
+          "mouseButton": {
+            "button": 0,
+            "mode": "hold"
+          }
+        },
+        "id": "5CDA9A4C-A7F2-4D0E-A5C7-7942ED6D5442",
+        "label": "Fire",
+        "position": {
+          "x": 0.88,
+          "y": 0.62
+        }
+      },
+      {
+        "action": {
+          "mouseButton": {
+            "button": 1,
+            "mode": "tap"
+          }
+        },
+        "id": "107CDBD5-D0F3-4472-9699-B3ED159D7A44",
+        "label": "Aim down sights",
+        "position": {
+          "x": 0.82,
+          "y": 0.44
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 49,
+            "mode": "tap"
+          }
+        },
+        "id": "E864E5BD-AF25-4162-9E03-4C25F19F4856",
+        "label": "Jump",
+        "position": {
+          "x": 0.95,
+          "y": 0.76
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 8,
+            "mode": "tap"
+          }
+        },
+        "id": "7405003F-D332-45EB-8376-728C5908188A",
+        "label": "Crouch",
+        "position": {
+          "x": 0.92,
+          "y": 0.86
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 15,
+            "mode": "tap"
+          }
+        },
+        "id": "31BDA91F-9167-4719-984C-595CC9F8A413",
+        "label": "Reload",
+        "position": {
+          "x": 0.76,
+          "y": 0.86
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 6,
+            "mode": "tap"
+          }
+        },
+        "id": "CB9C8FAF-9937-4489-A28A-372710A5EB76",
+        "label": "Prone",
+        "position": {
+          "x": 0.86,
+          "y": 0.92
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 3,
+            "mode": "tap"
+          }
+        },
+        "id": "46E9D448-9012-4283-8461-13D66BB9FB98",
+        "label": "Pick up / open",
+        "position": {
+          "x": 0.62,
+          "y": 0.6
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 18,
+            "mode": "tap"
+          }
+        },
+        "id": "5C1295E1-273F-455A-B7BD-42A527998EFA",
+        "label": "Weapon 1",
+        "position": {
+          "x": 0.55,
+          "y": 0.93
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 19,
+            "mode": "tap"
+          }
+        },
+        "id": "1AC57EB9-42D4-4E94-9471-CE3A3ED8BACB",
+        "label": "Weapon 2",
+        "position": {
+          "x": 0.64,
+          "y": 0.93
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 5,
+            "mode": "tap"
+          }
+        },
+        "id": "31860464-CB68-4836-B1AB-00E8E9313453",
+        "label": "Grenade",
+        "position": {
+          "x": 0.72,
+          "y": 0.93
+        }
+      }
+    ],
+    "package": "com.tencent.ig"
+  },
+  "version": 1
+}

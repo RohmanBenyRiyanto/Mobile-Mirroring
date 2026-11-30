@@ -1,0 +1,172 @@
+{
+  "format": "benzmirror.profile",
+  "id": "free-fire-max",
+  "kind": "keymap",
+  "modified": "2026-11-30T16:02:23Z",
+  "name": "Free Fire MAX (draft)",
+  "payload": {
+    "elements": [
+      {
+        "action": {
+          "joystick": {
+            "down": 1,
+            "left": 0,
+            "radius": 0.16,
+            "response": 0.0,
+            "right": 2,
+            "up": 13
+          }
+        },
+        "id": "D8F1F227-252D-4308-9D8A-85491CA5BBE1",
+        "label": "Move",
+        "position": {
+          "x": 0.15,
+          "y": 0.7
+        }
+      },
+      {
+        "action": {
+          "aim": {
+            "radius": 0.35,
+            "sensitivity": 3.0,
+            "toggleKey": 50
+          }
+        },
+        "id": "E533636C-2093-4EF7-A24E-AD13194FD778",
+        "label": "Look around",
+        "position": {
+          "x": 0.72,
+          "y": 0.45
+        }
+      },
+      {
+        "action": {
+          "mouseButton": {
+            "button": 0,
+            "mode": "hold"
+          }
+        },
+        "id": "7193867C-72AC-48E8-9240-08A28BE57284",
+        "label": "Fire",
+        "position": {
+          "x": 0.87,
+          "y": 0.62
+        }
+      },
+      {
+        "action": {
+          "mouseButton": {
+            "button": 1,
+            "mode": "tap"
+          }
+        },
+        "id": "AF0A47D4-5377-41BA-88E3-2D85AD3DB225",
+        "label": "Aim down sights",
+        "position": {
+          "x": 0.78,
+          "y": 0.46
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 49,
+            "mode": "tap"
+          }
+        },
+        "id": "F280193F-31B1-4A69-9BD5-0E23D79D4BDD",
+        "label": "Jump",
+        "position": {
+          "x": 0.94,
+          "y": 0.78
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 8,
+            "mode": "tap"
+          }
+        },
+        "id": "0B717ADB-3411-4E7A-B4DA-5FFF0AA6510B",
+        "label": "Crouch",
+        "position": {
+          "x": 0.93,
+          "y": 0.9
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 15,
+            "mode": "tap"
+          }
+        },
+        "id": "B8B29640-14D5-4572-B707-99073A1E8E2A",
+        "label": "Reload",
+        "position": {
+          "x": 0.76,
+          "y": 0.86
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 18,
+            "mode": "tap"
+          }
+        },
+        "id": "449683F1-3170-41FB-A2C7-12E484501215",
+        "label": "Weapon 1",
+        "position": {
+          "x": 0.55,
+          "y": 0.93
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 19,
+            "mode": "tap"
+          }
+        },
+        "id": "763174F5-4BE4-45C6-9A79-E002B29BD9DB",
+        "label": "Weapon 2",
+        "position": {
+          "x": 0.64,
+          "y": 0.93
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 5,
+            "mode": "tap"
+          }
+        },
+        "id": "A42CF431-6EEA-4DF8-ACA7-4725FFE10E0F",
+        "label": "Grenade",
+        "position": {
+          "x": 0.72,
+          "y": 0.93
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 4,
+            "mode": "tap"
+          }
+        },
+        "id": "D425F832-2CFD-44CE-AC2C-55D799121B4A",
+        "label": "Heal",
+        "position": {
+          "x": 0.4,
+          "y": 0.93
+        }
+      }
+    ],
+    "package": "com.dts.freefiremax"
+  },
+  "version": 1
+}

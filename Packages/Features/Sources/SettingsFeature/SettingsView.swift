@@ -105,7 +105,6 @@ private struct SettingsWindowConfigurator: NSViewRepresentable {
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden
             window.titlebarSeparatorStyle = .none
-            window.toolbar = nil
             window.isMovableByWindowBackground = true
             window.minSize = NSSize(width: 640, height: 520)
             Self.alignTrafficLights(in: window)

@@ -1,0 +1,133 @@
+{
+  "format": "benzmirror.profile",
+  "id": "honor-of-kings",
+  "kind": "keymap",
+  "modified": "2026-11-30T16:02:23Z",
+  "name": "Honor of Kings (draft)",
+  "payload": {
+    "elements": [
+      {
+        "action": {
+          "joystick": {
+            "down": 1,
+            "left": 0,
+            "radius": 0.16,
+            "response": 0.0,
+            "right": 2,
+            "up": 13
+          }
+        },
+        "id": "B2894994-5B93-4D0B-9234-C4B3401551DF",
+        "label": "Move",
+        "position": {
+          "x": 0.14,
+          "y": 0.72
+        }
+      },
+      {
+        "action": {
+          "mouseButton": {
+            "button": 0,
+            "mode": "tap"
+          }
+        },
+        "id": "96C63F1E-5F94-4DF6-B1B1-46F9D8D57183",
+        "label": "Basic attack",
+        "position": {
+          "x": 0.875,
+          "y": 0.8
+        }
+      },
+      {
+        "action": {
+          "skillShot": {
+            "cast": "onRelease",
+            "hero": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "key": 12,
+            "radius": 0.17,
+            "range": 0.45
+          }
+        },
+        "id": "520A5B02-7B76-4BC0-A42A-51BD2696E1AC",
+        "label": "Skill 1",
+        "position": {
+          "x": 0.76,
+          "y": 0.86
+        }
+      },
+      {
+        "action": {
+          "skillShot": {
+            "cast": "onRelease",
+            "hero": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "key": 14,
+            "radius": 0.17,
+            "range": 0.45
+          }
+        },
+        "id": "10BB68C1-97DC-4F77-A605-79DB67258E13",
+        "label": "Skill 2",
+        "position": {
+          "x": 0.78,
+          "y": 0.64
+        }
+      },
+      {
+        "action": {
+          "skillShot": {
+            "cast": "onRelease",
+            "hero": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "key": 15,
+            "radius": 0.17,
+            "range": 0.45
+          }
+        },
+        "id": "34BF516F-8212-417D-AD6E-7640FE4DF46A",
+        "label": "Skill 3",
+        "position": {
+          "x": 0.885,
+          "y": 0.55
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 3,
+            "mode": "tap"
+          }
+        },
+        "id": "10C7060A-B3A1-4002-AF02-0BA24E2391BA",
+        "label": "Summoner spell",
+        "position": {
+          "x": 0.665,
+          "y": 0.87
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 11,
+            "mode": "tap"
+          }
+        },
+        "id": "333214FC-0FEE-4625-84EA-D73E4D8329B4",
+        "label": "Recall",
+        "position": {
+          "x": 0.625,
+          "y": 0.74
+        }
+      }
+    ],
+    "package": "com.levelinfinite.sgameGlobal"
+  },
+  "version": 1
+}

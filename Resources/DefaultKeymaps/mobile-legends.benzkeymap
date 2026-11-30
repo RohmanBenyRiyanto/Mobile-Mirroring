@@ -1,0 +1,133 @@
+{
+  "format": "benzmirror.profile",
+  "id": "mobile-legends",
+  "kind": "keymap",
+  "modified": "2026-11-30T16:02:23Z",
+  "name": "Mobile Legends: Bang Bang (draft)",
+  "payload": {
+    "elements": [
+      {
+        "action": {
+          "joystick": {
+            "down": 1,
+            "left": 0,
+            "radius": 0.16,
+            "response": 0.0,
+            "right": 2,
+            "up": 13
+          }
+        },
+        "id": "13576049-8985-4CD2-883F-5FC75EAD6FE7",
+        "label": "Move",
+        "position": {
+          "x": 0.14,
+          "y": 0.72
+        }
+      },
+      {
+        "action": {
+          "mouseButton": {
+            "button": 0,
+            "mode": "tap"
+          }
+        },
+        "id": "FC22A88B-C0E7-43A7-B81C-C05C54861122",
+        "label": "Basic attack",
+        "position": {
+          "x": 0.855,
+          "y": 0.8
+        }
+      },
+      {
+        "action": {
+          "skillShot": {
+            "cast": "onRelease",
+            "hero": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "key": 12,
+            "radius": 0.17,
+            "range": 0.45
+          }
+        },
+        "id": "B8FE22A4-36B1-4013-82DE-00A7892D8D0C",
+        "label": "Skill 1",
+        "position": {
+          "x": 0.735,
+          "y": 0.84
+        }
+      },
+      {
+        "action": {
+          "skillShot": {
+            "cast": "onRelease",
+            "hero": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "key": 14,
+            "radius": 0.17,
+            "range": 0.45
+          }
+        },
+        "id": "76F12EB9-4AA0-4831-9D93-D23A2F899CBE",
+        "label": "Skill 2",
+        "position": {
+          "x": 0.765,
+          "y": 0.62
+        }
+      },
+      {
+        "action": {
+          "skillShot": {
+            "cast": "onRelease",
+            "hero": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "key": 15,
+            "radius": 0.17,
+            "range": 0.45
+          }
+        },
+        "id": "0257D6E3-2F58-4EEB-A64A-84BA55269520",
+        "label": "Skill 3",
+        "position": {
+          "x": 0.855,
+          "y": 0.54
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 3,
+            "mode": "tap"
+          }
+        },
+        "id": "C2F3FADE-9F3B-4997-9092-F9F522F12DF0",
+        "label": "Battle spell",
+        "position": {
+          "x": 0.935,
+          "y": 0.52
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 11,
+            "mode": "tap"
+          }
+        },
+        "id": "8B7D8BF3-1236-4283-8267-BC9E04469A79",
+        "label": "Recall",
+        "position": {
+          "x": 0.655,
+          "y": 0.9
+        }
+      }
+    ],
+    "package": "com.mobile.legends"
+  },
+  "version": 1
+}

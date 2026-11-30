@@ -1,17 +1,48 @@
 import AppKit
+import Combine
 import DomainModels
 import LogcatFeature
 import Persistence
 import SwiftUI
 
+@MainActor
+final class CommandsRefresher: ObservableObject {
+    private var subscriptions = Set<AnyCancellable>()
+    private var isTracking = false
+    private var hasPendingChange = false
+
+    init(model: AppModel) {
+        model.objectWillChange.sink { [weak self] _ in self?.modelChanged() }.store(in: &subscriptions)
+        NotificationCenter.default.publisher(for: NSMenu.didBeginTrackingNotification).sink { [weak self] _ in self?.isTracking = true }.store(in: &subscriptions)
+        NotificationCenter.default.publisher(for: NSMenu.didEndTrackingNotification).sink { [weak self] _ in
+            guard let self else { return }
+            isTracking = false
+            if hasPendingChange {
+                hasPendingChange = false
+                objectWillChange.send()
+            }
+        }.store(in: &subscriptions)
+    }
+
+    private func modelChanged() {
+        if isTracking { hasPendingChange = true } else { objectWillChange.send() }
+    }
+}
+
 public struct AppCommands: Commands {
-    @ObservedObject public var model: AppModel
+    public let model: AppModel
+    @StateObject private var refresher: CommandsRefresher
     @FocusedValue(\.logcatActions) private var logcat
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings
 
     public init(model: AppModel) {
         self.model = model
+        _refresher = StateObject(wrappedValue: CommandsRefresher(model: model))
+    }
+
+    private func binding<Value>(_ keyPath: ReferenceWritableKeyPath<AppModel, Value>) -> Binding<Value> {
+        Binding(get: { model[keyPath: keyPath] }, set: { model[keyPath: keyPath] = $0 })
     }
 
     private var mirroring: Bool { model.isMirroring }
@@ -95,7 +126,7 @@ public struct AppCommands: Commands {
                 .appShortcut("View.Control Rail", model: model)
                 .disabled(!mirroring)
             Button("Customize Control Rail") { model.showSettingsPane("rail"); openSettings() }
-            Toggle("Stream Mode", isOn: $model.isStreamMode)
+            Toggle("Stream Mode", isOn: binding(\.isStreamMode))
                 .appShortcut("View.Stream Mode", model: model)
                 .disabled(!mirroring)
         }
@@ -138,7 +169,7 @@ public struct AppCommands: Commands {
             Button("Mini Mirror") { openWindow(id: "mini") }
                 .appShortcut("Mirror.Mini Mirror", model: model)
                 .disabled(!mirroring)
-            Toggle("Keep on Top", isOn: $model.alwaysOnTop)
+            Toggle("Keep on Top", isOn: binding(\.alwaysOnTop))
                 .appShortcut("Mirror.Keep on Top", model: model)
             Divider()
             Button("Copy OBS URL") { model.copyStreamURL() }
@@ -177,7 +208,7 @@ public struct AppCommands: Commands {
             Toggle("Design Overlay", isOn: Binding(get: { model.designTool == .crosshair }, set: { model.setDesignTool($0 ? .crosshair : .off) }))
                 .appShortcut("Device.Design Overlay", model: model)
                 .disabled(!mirroring)
-            Picker("Grid", selection: $model.designGrid) {
+            Picker("Grid", selection: binding(\.designGrid)) {
                 ForEach(DesignGrid.allCases) { Text(LocalizedStringKey($0.title)).tag($0) }
             }
             .disabled(!mirroring)
