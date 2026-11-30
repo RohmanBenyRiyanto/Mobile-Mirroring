@@ -98,6 +98,9 @@ public final class AppModel: ObservableObject {
         didSet { if notice == nil { noticeFile = nil } }
     }
     @Published public var noticeFile: URL?
+    @Published public var pendingShot: PendingShot? {
+        didSet { ShotPanelController.shared.present(pendingShot, model: self) }
+    }
 
     @Published public var editor: KeymapEditorModel?
     @Published public var editorMessage: String?
@@ -264,7 +267,7 @@ public final class AppModel: ObservableObject {
         session.stopAskingAboutNetworkOff = { [weak self] in self?.settings.confirmNetworkOff = false }
         session.onNotice = { [weak self] in self?.notice = $0 }
         session.onVirtualDisplayShape = { [weak self] app, landscape in self?.rememberDisplayShape(app, landscape: landscape) }
-        session.onSavedFile = { [weak self] in self?.noticeFile = $0 }
+        session.onSavedFile = { [weak self, serial = device.serial] in self?.deliverRecording($0, serial: serial) }
         session.keymapIndex = { [weak self] in self?.keymapPackageIndex ?? [:] }
         session.loadKeymapProfile = { [weak self, weak session] id in
             guard let self, let session else { return false }

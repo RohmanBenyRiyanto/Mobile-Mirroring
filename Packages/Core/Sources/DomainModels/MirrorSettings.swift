@@ -145,6 +145,11 @@ public struct MirrorSettings: Equatable, Codable {
     public var pauseKeymapForKeyboard = true
     public var screenshotFolder: String?
     public var recordingFolder: String?
+    public var captureDestination = CaptureDestination.mac
+    public var screenshotFormat = ScreenshotFormat.png
+    public var screenshotJPEGQuality = 0.9
+    public var previewScreenshots = true
+    public var screenshotClipboard = CaptureClipboard.none
 
     private enum LegacyKeys: String, CodingKey { case scrollSpeed, reverseScroll }
 
@@ -193,6 +198,11 @@ public struct MirrorSettings: Equatable, Codable {
         gameHudOpacity = min(max(try values.decodeIfPresent(Double.self, forKey: .gameHudOpacity) ?? defaults.gameHudOpacity, Self.gameHudOpacityRange.lowerBound), Self.gameHudOpacityRange.upperBound)
         screenshotFolder = try values.decodeIfPresent(String.self, forKey: .screenshotFolder)
         recordingFolder = try values.decodeIfPresent(String.self, forKey: .recordingFolder)
+        captureDestination = (try? values.decodeIfPresent(CaptureDestination.self, forKey: .captureDestination)).flatMap { $0 } ?? defaults.captureDestination
+        screenshotFormat = (try? values.decodeIfPresent(ScreenshotFormat.self, forKey: .screenshotFormat)).flatMap { $0 } ?? defaults.screenshotFormat
+        screenshotJPEGQuality = min(max(try values.decodeIfPresent(Double.self, forKey: .screenshotJPEGQuality) ?? defaults.screenshotJPEGQuality, PhoneCapturePlan.jpegQualityRange.lowerBound), PhoneCapturePlan.jpegQualityRange.upperBound)
+        previewScreenshots = try values.decodeIfPresent(Bool.self, forKey: .previewScreenshots) ?? defaults.previewScreenshots
+        screenshotClipboard = (try? values.decodeIfPresent(CaptureClipboard.self, forKey: .screenshotClipboard)).flatMap { $0 } ?? defaults.screenshotClipboard
     }
 
     public func serverArguments(scid: UInt32, phoneAspect: Double? = nil, phoneShortEdgeDP: Double? = nil) -> [String] {

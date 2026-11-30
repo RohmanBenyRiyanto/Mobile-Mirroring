@@ -14,9 +14,22 @@ public enum OutputFiles {
         }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
 
+        return folder.appendingPathComponent(fileName(prefix: prefix, pathExtension: pathExtension))
+    }
+
+    public static func fileName(prefix: String, pathExtension: String) -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyyMMdd-HHmmss"
-        return folder.appendingPathComponent("\(prefix)-\(formatter.string(from: Date())).\(pathExtension)")
+        return "\(prefix)-\(formatter.string(from: Date())).\(pathExtension)"
+    }
+
+    public static var temporaryFolder: URL {
+        FileManager.default.temporaryDirectory.appendingPathComponent("benzmirror-captures", isDirectory: true)
+    }
+
+    public static func temporaryURL(prefix: String, pathExtension: String) throws -> URL {
+        try FileManager.default.createDirectory(at: temporaryFolder, withIntermediateDirectories: true)
+        return temporaryFolder.appendingPathComponent(fileName(prefix: prefix, pathExtension: pathExtension))
     }
 
     public static func sanitizedName(_ name: String) -> String {
@@ -27,21 +40,6 @@ public enum OutputFiles {
 }
 
 extension AppModel {
-    public func takeScreenshot() {
-        guard let adb, let serial = targetSerial else { return }
-        Task {
-            do {
-                let png = try await Task.detached { try adb.run(["-s", serial, "exec-out", "screencap", "-p"], timeout: 15) }.value
-                let url = try OutputFiles.newURL(in: .picturesDirectory, prefix: "Screenshot", pathExtension: "png", custom: settings.screenshotFolder)
-                try png.write(to: url, options: .withoutOverwriting)
-                notice = String(localized: "Saved \(url.lastPathComponent) to Pictures/\(AppInfo.name)")
-                noticeFile = url
-            } catch {
-                notice = String(localized: "Screenshot failed: \(error.localizedDescription)")
-            }
-        }
-    }
-
     public func handleDrop(_ urls: [URL]) {
         for url in urls where url.isFileURL {
             switch url.pathExtension.lowercased() {

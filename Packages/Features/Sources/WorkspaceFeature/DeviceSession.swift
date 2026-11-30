@@ -368,30 +368,7 @@ public final class DeviceSession: ObservableObject {
         onNotice?(String(localized: "Preparing the files for the phone's clipboard"))
         let adb = self.adb, serial = self.serial
         Task {
-            let copied = await Task.detached { () -> Int in
-                do {
-                    let folder = PhoneClipboardPlan.folder
-                    _ = try adb.run(["-s", serial, "shell", PhoneClipboardPlan.removeFolderCommand + "; mkdir -p " + PhoneTransfer.shellQuoted(folder)], timeout: 10)
-                    var items: [(uri: String, mime: String)] = []
-                    for (index, file) in chosen.enumerated() {
-                        let name = PhoneClipboardPlan.phoneName(file.lastPathComponent, index: index)
-                        let path = "\(folder)/\(name)"
-                        _ = try adb.run(["-s", serial, "push", file.path, path], timeout: 600)
-                        _ = try? adb.run(["-s", serial, "shell", PhoneTransfer.scanCommand(forPhonePath: path)], timeout: 10)
-                        var id: Int?
-                        for _ in 0..<10 where id == nil {
-                            let out = (try? adb.run(["-s", serial, "shell", PhoneClipboardPlan.queryCommand(forPhonePath: path)], timeout: 8)) ?? Data()
-                            id = PhoneClipboardPlan.mediaID(inQueryOutput: String(decoding: out, as: UTF8.self))
-                            if id == nil { Thread.sleep(forTimeInterval: 0.2) }
-                        }
-                        guard let id else { throw NSError(domain: "BenzMirror", code: 1) }
-                        items.append((PhoneClipboardPlan.contentURI(forMediaID: id), PhoneClipboardPlan.mimeType(forFileNamed: file.lastPathComponent)))
-                    }
-                    _ = try adb.run(["-s", serial, "push", dex.path, PhoneClipboardPlan.helperPath], timeout: 20)
-                    let out = try adb.run(["-s", serial, "shell", PhoneClipboardPlan.helperCommand(items: items)], timeout: 15)
-                    return String(decoding: out, as: UTF8.self).hasPrefix("ok") ? items.count : 0
-                } catch { return 0 }
-            }.value
+            let copied = await Task.detached { PhoneClipboardCopy.copy(files: chosen, adb: adb, serial: serial, dex: dex) }.value
             guard !hasEnded else { return }
             if copied > 0 {
                 pressWithCtrl(.letterV)
@@ -424,7 +401,6 @@ public final class DeviceSession: ObservableObject {
             Task {
                 do {
                     let url = try await scrcpy.stopRecording()
-                    onNotice?(String(localized: "Saved \(url.lastPathComponent) to Movies/\(AppInfo.name)"))
                     onSavedFile?(url)
                 } catch {
                     onNotice?(error.localizedDescription)
@@ -432,7 +408,9 @@ public final class DeviceSession: ObservableObject {
             }
         } else {
             do {
-                let url = try OutputFiles.newURL(in: .moviesDirectory, prefix: "Recording", pathExtension: "mp4", custom: settings.recordingFolder)
+                let url = settings.captureDestination.savesToMac
+                    ? try OutputFiles.newURL(in: .moviesDirectory, prefix: "Recording", pathExtension: "mp4", custom: settings.recordingFolder)
+                    : try OutputFiles.temporaryURL(prefix: "Recording", pathExtension: "mp4")
                 try scrcpy.startRecording(to: url)
                 isRecording = true
                 recordingStartedAt = Date()

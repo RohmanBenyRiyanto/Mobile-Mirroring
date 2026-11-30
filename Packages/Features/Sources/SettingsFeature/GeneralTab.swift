@@ -150,6 +150,43 @@ struct GeneralTab: View {
             folderRow("Recordings", path: $model.settings.recordingFolder, fallback: .moviesDirectory)
         }
 
+        SettingsCard("Screenshots and recordings") {
+            SettingsRow("Save to", detail: "If the phone's folder cannot be used, Download is used instead") {
+                Picker("Save to", selection: $model.settings.captureDestination) {
+                    Text("Mac").tag(CaptureDestination.mac)
+                    Text("Phone").tag(CaptureDestination.phone)
+                    Text("Both").tag(CaptureDestination.both)
+                }
+                .pickerStyle(.segmented).labelsHidden().frame(width: 200)
+            }
+            SettingsRow("Preview after a screenshot", detail: "Choose Save, Copy or Share, or it saves by itself") {
+                Toggle("Preview after a screenshot", isOn: $model.settings.previewScreenshots).labelsHidden().toggleStyle(.switch)
+            }
+            SettingsRow("Screenshot format") {
+                Picker("Screenshot format", selection: $model.settings.screenshotFormat) {
+                    Text("PNG").tag(ScreenshotFormat.png)
+                    Text("JPEG").tag(ScreenshotFormat.jpeg)
+                }
+                .pickerStyle(.segmented).labelsHidden().frame(width: 140)
+            }
+            if model.settings.screenshotFormat == .jpeg {
+                SettingsRow("JPEG quality") {
+                    HStack(spacing: Theme.Space.s2) {
+                        Slider(value: $model.settings.screenshotJPEGQuality, in: PhoneCapturePlan.jpegQualityRange).frame(width: 140)
+                        Text(verbatim: String(format: "%.0f%%", model.settings.screenshotJPEGQuality * 100)).monospacedDigit().frame(width: 44, alignment: .trailing)
+                    }
+                }
+            }
+            SettingsRow("Copy each screenshot to") {
+                Picker("Copy each screenshot to", selection: $model.settings.screenshotClipboard) {
+                    Text("Nowhere").tag(CaptureClipboard.none)
+                    Text("Mac").tag(CaptureClipboard.mac)
+                    Text("Phone").tag(CaptureClipboard.phone)
+                }
+                .pickerStyle(.segmented).labelsHidden().frame(width: 200)
+            }
+        }
+
         AppearanceCard(appearance: appearance)
         GamingAppearanceCard(model: model)
     }
