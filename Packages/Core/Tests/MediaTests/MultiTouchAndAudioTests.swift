@@ -84,14 +84,33 @@ final class MultiTouchAndAudioTests: XCTestCase {
 }
 
 final class AudioBacklogTests: XCTestCase {
-    func testALongBacklogIsDroppedOnceAndPlaybackContinues() throws {
+    func testASmallBurstIsPlayedThroughWithoutADropout() throws {
         let player = AudioPlayer()
         do { try player.start() } catch { throw XCTSkip("no audio output on this machine: \(error)") }
         defer { player.stop() }
         player.isMuted = true
         let chunk = Data(count: 4_800 * SampleBuffers.PCM.bytesPerFrame)
         for _ in 0..<3 { player.enqueue(chunk) }
-        XCTAssertEqual(player.droppedBacklogs, 1, "300 ms queued: dropped once, then playing from the newest audio")
+        XCTAssertEqual(player.droppedBacklogs, 0, "300 ms queued is a burst, not a reason to cut the audio")
+    }
+
+    func testAVeryLongBacklogIsDroppedOnceAndPlaybackContinues() throws {
+        let player = AudioPlayer()
+        do { try player.start() } catch { throw XCTSkip("no audio output on this machine: \(error)") }
+        defer { player.stop() }
+        player.isMuted = true
+        let chunk = Data(count: 4_800 * SampleBuffers.PCM.bytesPerFrame)
+        for _ in 0..<5 { player.enqueue(chunk) }
+        XCTAssertEqual(player.droppedBacklogs, 1, "over 360 ms queued: dropped once, then playing from the newest audio")
+    }
+
+    func testPlaybackSpeedsUpGentlyOnlyWhileTheQueueIsAboveTarget() {
+        let target: AVAudioFrameCount = 5_760
+        XCTAssertEqual(AudioPlayer.catchUpRate(queued: 3_000, target: target), 1)
+        XCTAssertEqual(AudioPlayer.catchUpRate(queued: target, target: target), 1)
+        XCTAssertGreaterThan(AudioPlayer.catchUpRate(queued: target * 2, target: target), 1)
+        XCTAssertLessThanOrEqual(AudioPlayer.catchUpRate(queued: target * 10, target: target), 1.12)
+        XCTAssertEqual(AudioPlayer.flushThreshold(target: target), target * 3)
     }
 }
 

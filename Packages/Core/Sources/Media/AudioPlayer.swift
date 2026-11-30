@@ -14,6 +14,8 @@ public final class AudioPlayer: @unchecked Sendable {
 
     private let engine = AVAudioEngine()
     private let node = AVAudioPlayerNode()
+    private let pace = AVAudioUnitTimePitch()
+    private let currentRate = LockedValue(1.0)
     private let format = AVAudioFormat(standardFormatWithSampleRate: SampleBuffers.PCM.sampleRate, channels: 2)!
     private let queuedFrames = LockedValue<AVAudioFrameCount>(0)
     private let generation = LockedValue(0)
@@ -35,7 +37,9 @@ public final class AudioPlayer: @unchecked Sendable {
             AudioUnitSetProperty(unit, kAudioOutputUnitProperty_CurrentDevice, kAudioUnitScope_Global, 0, &device, UInt32(MemoryLayout<AudioDeviceID>.size))
         }
         engine.attach(node)
-        engine.connect(node, to: engine.mainMixerNode, format: format)
+        engine.attach(pace)
+        engine.connect(node, to: pace, format: format)
+        engine.connect(pace, to: engine.mainMixerNode, format: format)
         engine.prepare()
         try engine.start()
         node.play()
@@ -50,7 +54,7 @@ public final class AudioPlayer: @unchecked Sendable {
         let frames = AVAudioFrameCount(pcm.count / SampleBuffers.PCM.bytesPerFrame)
         guard frames > 0, let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else { return }
 
-        if queuedFrames.get() >= maxQueuedFrames { dropBacklog() }
+        if queuedFrames.get() >= Self.flushThreshold(target: maxQueuedFrames) { dropBacklog() }
         Self.fill(buffer, fromInterleavedInt16: pcm)
         let current = generation.get()
         queuedFrames.withLock { $0 += frames }
@@ -58,6 +62,22 @@ public final class AudioPlayer: @unchecked Sendable {
             guard generation.get() == current else { return }
             queuedFrames.withLock { $0 -= min($0, frames) }
         }
+        catchUp()
+    }
+
+    public static func flushThreshold(target: AVAudioFrameCount) -> AVAudioFrameCount { target * 3 }
+
+    public static func catchUpRate(queued: AVAudioFrameCount, target: AVAudioFrameCount) -> Double {
+        guard target > 0, queued > target else { return 1 }
+        let excess = Double(queued - target) / Double(target)
+        return min(1 + excess * 0.06, 1.12)
+    }
+
+    private func catchUp() {
+        let rate = Self.catchUpRate(queued: queuedFrames.get(), target: maxQueuedFrames)
+        guard abs(rate - currentRate.get()) >= 0.01 || (rate == 1 && currentRate.get() != 1) else { return }
+        currentRate.set(rate)
+        pace.rate = Float(rate)
     }
 
     private func dropBacklog() {
@@ -65,6 +85,8 @@ public final class AudioPlayer: @unchecked Sendable {
         queuedFrames.set(0)
         node.stop()
         node.play()
+        currentRate.set(1)
+        pace.rate = 1
         droppedBacklogs += 1
     }
 
