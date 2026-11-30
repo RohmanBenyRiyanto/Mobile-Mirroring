@@ -129,6 +129,7 @@ public struct MirrorSettings: Equatable, Codable {
     public var showTouches = false
     public var stayAwake = false
     public var turnScreenOffOnStart = false
+    public var encoderOptions: [String] = []
     public var autoKeymap = true
     public var autoEnableKeymap = true
     public var obsStreamEnabled = false
@@ -177,6 +178,7 @@ public struct MirrorSettings: Equatable, Codable {
         showTouches = try values.decodeIfPresent(Bool.self, forKey: .showTouches) ?? defaults.showTouches
         stayAwake = try values.decodeIfPresent(Bool.self, forKey: .stayAwake) ?? defaults.stayAwake
         turnScreenOffOnStart = try values.decodeIfPresent(Bool.self, forKey: .turnScreenOffOnStart) ?? defaults.turnScreenOffOnStart
+        encoderOptions = (try values.decodeIfPresent([String].self, forKey: .encoderOptions) ?? defaults.encoderOptions).filter(Self.isValidEncoderOption)
         autoKeymap = try values.decodeIfPresent(Bool.self, forKey: .autoKeymap) ?? defaults.autoKeymap
         autoEnableKeymap = try values.decodeIfPresent(Bool.self, forKey: .autoEnableKeymap) ?? defaults.autoEnableKeymap
         obsStreamEnabled = try values.decodeIfPresent(Bool.self, forKey: .obsStreamEnabled) ?? defaults.obsStreamEnabled
@@ -211,6 +213,7 @@ public struct MirrorSettings: Equatable, Codable {
         let quality = self.quality
         var codecOptions = ["i-frame-interval:int=\(Self.clamp(quality.keyFrameIntervalSeconds, VideoQuality.keyFrameIntervalRange))"]
         if quality.constantBitRate { codecOptions.append("bitrate-mode:int=2") }
+        codecOptions += encoderOptions.filter(Self.isValidEncoderOption)
 
         var arguments = [
             "scid=" + String(format: "%08x", scid),
@@ -246,6 +249,10 @@ public struct MirrorSettings: Equatable, Codable {
             "vd_destroy_content=false",
         ]
         return arguments
+    }
+
+    public static func isValidEncoderOption(_ option: String) -> Bool {
+        option.range(of: #"^[A-Za-z0-9._-]{1,64}(:(int|long|float|string))?=[A-Za-z0-9._-]{1,32}$"#, options: .regularExpression) != nil
     }
 
     public static func clamp(_ value: Int, _ range: ClosedRange<Int>) -> Int {

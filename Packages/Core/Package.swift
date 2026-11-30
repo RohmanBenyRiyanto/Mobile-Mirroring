@@ -12,6 +12,7 @@ let package = Package(
         .library(name: "AppInspection", targets: ["AppInspection"]),
         .library(name: "SystemServices", targets: ["SystemServices"]),
         .library(name: "CoreTestSupport", targets: ["CoreTestSupport"]),
+        .executable(name: "streambench", targets: ["StreamBench"]),
     ],
     dependencies: [
         .package(path: "../TestSupport"),
@@ -31,6 +32,7 @@ let package = Package(
                                                      .product(name: "NIOPosix", package: "swift-nio")],
                 exclude: ["Protos"]),
         .target(name: "SystemServices", dependencies: ["DomainModels"]),
+        .executableTarget(name: "StreamBench", dependencies: ["DomainModels", "Networking"]),
         .target(name: "CoreTestSupport", dependencies: ["DomainModels", "Media", "Networking", "TestSupport"]),
 
         .testTarget(name: "PersistenceTests", dependencies: ["Persistence", "TestSupport"]),

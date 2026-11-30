@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""Builds the DRAFT keymaps for popular mobile games (Resources/DefaultKeymaps/*.benzkeymap).
-
-These are NOT measured. Positions are estimates of each game's default landscape HUD, written from memory of the stock layout,
-so they can be a little off, and a game that changes its HUD or a player who moved the buttons will not match. Every profile
-is named "(draft)" so that nobody mistakes it for the measured Magic Chess keymap. Fix a position with Keymap -> Edit Keymap,
-or replace a draft with a measured one: open the game in a match, take a screenshot with adb, and measure like magic-chess-gogo.py.
-
-Positions are fractions of the landscape picture (x to the right, y down). Radius and range are fractions of the shorter edge.
-Mac virtual key codes: see KeyNames.swift. Package names marked "installed" were read from a real phone with `pm list packages`.
-"""
 import datetime, json, os, sys, uuid
 
 KEY = {"A": 0, "S": 1, "D": 2, "F": 3, "H": 4, "G": 5, "Z": 6, "X": 7, "C": 8, "V": 9, "B": 11, "Q": 12, "W": 13, "E": 14, "R": 15,
@@ -49,13 +39,11 @@ def skill(label, key, x, y, radius=0.17, reach=0.45, cast="onRelease"):
 
 
 def moba(attack, s1, s2, s3, extras):
-    """The common MOBA scheme: WASD walks, left click attacks, Q E R aim the three skills with the mouse (released to cast)."""
     return [stick("Move", 0.14, 0.72), mouse("Basic attack", 0, *attack),
             skill("Skill 1", "Q", *s1), skill("Skill 2", "E", *s2), skill("Skill 3", "R", *s3)] + extras
 
 
 def shooter(fire, scope, jump, crouch, reload, extras, prone=None):
-    """The common shooter scheme: WASD walks, the mouse looks (toggle with `), left click fires, right click aims, Space jumps."""
     elements = [stick("Move", 0.15, 0.70), look("Look around", "`", 0.72, 0.45),
                 mouse("Fire", 0, *fire, mode="hold"), mouse("Aim down sights", 1, *scope),
                 button("Jump", "Space", *jump), button("Crouch", "C", *crouch), button("Reload", "R", *reload)]
@@ -65,15 +53,12 @@ def shooter(fire, scope, jump, crouch, reload, extras, prone=None):
 
 
 GAMES = [
-    # installed on the test phone: com.mobile.legends
     dict(id="mobile-legends", name="Mobile Legends: Bang Bang (draft)", package="com.mobile.legends",
          elements=moba(attack=(0.855, 0.80), s1=(0.735, 0.84), s2=(0.765, 0.62), s3=(0.855, 0.54),
                        extras=[button("Battle spell", "F", 0.935, 0.52), button("Recall", "B", 0.655, 0.90)])),
-    # installed on the test phone: com.levelinfinite.sgameGlobal
     dict(id="honor-of-kings", name="Honor of Kings (draft)", package="com.levelinfinite.sgameGlobal",
          elements=moba(attack=(0.875, 0.80), s1=(0.76, 0.86), s2=(0.78, 0.64), s3=(0.885, 0.55),
                        extras=[button("Summoner spell", "F", 0.665, 0.87), button("Recall", "B", 0.625, 0.74)])),
-    # installed on the test phone: com.tencent.ig
     dict(id="pubg-mobile", name="PUBG Mobile (draft)", package="com.tencent.ig",
          elements=shooter(fire=(0.88, 0.62), scope=(0.82, 0.44), jump=(0.95, 0.76), crouch=(0.92, 0.86), reload=(0.76, 0.86),
                           prone=(0.86, 0.92),
@@ -91,7 +76,6 @@ GAMES = [
          elements=shooter(fire=(0.88, 0.58), scope=(0.80, 0.42), jump=(0.95, 0.78), crouch=(0.93, 0.88), reload=(0.76, 0.84),
                           extras=[button("Switch weapon", "X", 0.66, 0.90), button("Grenade", "G", 0.60, 0.74),
                                   button("Scorestreak", "V", 0.10, 0.40)])),
-    # installed on the test phone: jp.konami.pesam. A football pad: left stick, four action buttons on the right.
     dict(id="efootball", name="eFootball (draft)", package="jp.konami.pesam",
          elements=[stick("Move", 0.14, 0.72), button("Pass", "J", 0.80, 0.72), button("Through pass", "K", 0.88, 0.58),
                    button("Shoot", "L", 0.95, 0.76), button("Cross / lob", "I", 0.87, 0.88), button("Sprint", "Shift", 0.70, 0.86, mode="hold")]),

@@ -121,3 +121,54 @@ final class CapturePlanTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(MirrorSettings.self, from: JSONEncoder().encode(set)).copyTarget, .phone)
     }
 }
+
+final class StreamBenchmarkTests: XCTestCase {
+    private func sample(_ index: Int, arrivalMillis: Double, captureMillis: Double, bytes: Int = 10_000, key: Bool = false, config: Bool = false) -> VideoPacketSample {
+        VideoPacketSample(headerArrivedNanos: UInt64(arrivalMillis * 1e6), completeNanos: UInt64(arrivalMillis * 1e6),
+                          presentationMicros: Int64(captureMillis * 1000), bytes: bytes, isKeyFrame: key, isConfig: config)
+    }
+
+    func testSteadyStreamReportsItsFrameRateAndNoExcessDelay() throws {
+        let samples = (0..<600).map { sample($0, arrivalMillis: Double($0) * 10 + 5, captureMillis: Double($0) * 10) }
+        let summary = try XCTUnwrap(StreamBenchmark.summarize(samples, warmupSeconds: 1))
+        XCTAssertEqual(summary.framesPerSecond, 100, accuracy: 0.5)
+        XCTAssertEqual(summary.arrivalGapMillis.median, 10, accuracy: 0.001)
+        XCTAssertEqual(summary.excessDelayMillis.max, 0, accuracy: 0.001)
+        XCTAssertEqual(summary.slowFrames, 0)
+        XCTAssertEqual(summary.megabitsPerSecond, 8, accuracy: 0.1)
+    }
+
+    func testAStallShowsAsALateFrameAndAsSlowGaps() throws {
+        var samples = (0..<400).map { sample($0, arrivalMillis: Double($0) * 10, captureMillis: Double($0) * 10) }
+        samples += (400..<600).map { sample($0, arrivalMillis: Double($0) * 10 + 80, captureMillis: Double($0) * 10) }
+        let summary = try XCTUnwrap(StreamBenchmark.summarize(samples, warmupSeconds: 1))
+        XCTAssertEqual(summary.excessDelayMillis.max, 80, accuracy: 0.001)
+        XCTAssertEqual(summary.arrivalGapMillis.max, 90, accuracy: 0.001)
+        XCTAssertEqual(summary.slowFrames, 1)
+    }
+
+    func testConfigPacketsAndTheWarmupAreIgnoredAndTooFewFramesGiveNothing() {
+        let config = sample(0, arrivalMillis: 0, captureMillis: 0, bytes: 40, config: true)
+        let frames = (1..<50).map { sample($0, arrivalMillis: Double($0) * 10, captureMillis: Double($0) * 10) }
+        XCTAssertNil(StreamBenchmark.summarize([config] + frames, warmupSeconds: 5))
+        XCTAssertNil(StreamBenchmark.summarize([config], warmupSeconds: 0))
+    }
+
+    func testPercentilesInterpolate() {
+        XCTAssertEqual(StreamBenchmark.percentile([1, 2, 3, 4, 5], 0.5), 3)
+        XCTAssertEqual(StreamBenchmark.percentile([0, 10], 0.95), 9.5, accuracy: 0.0001)
+        XCTAssertEqual(StreamBenchmark.percentile([], 0.5), 0)
+    }
+
+    func testOnlyPlainEncoderOptionsReachTheServer() {
+        var settings = MirrorSettings()
+        settings.encoderOptions = ["priority:int=0", "vendor.qti-ext-enc-low-latency.enable:int=1", "bad option;rm -rf /", "x=$(id)", "=1", "k:weird=1"]
+        let options = settings.serverArguments(scid: 1).first { $0.hasPrefix("video_codec_options=") } ?? ""
+        XCTAssertTrue(options.contains("priority:int=0"))
+        XCTAssertTrue(options.contains("vendor.qti-ext-enc-low-latency.enable:int=1"))
+        XCTAssertFalse(options.contains("rm"))
+        XCTAssertFalse(options.contains("$("))
+        XCTAssertFalse(options.contains("weird"))
+        XCTAssertEqual(MirrorSettings().serverArguments(scid: 1).first { $0.hasPrefix("video_codec_options=") }, "video_codec_options=i-frame-interval:int=10")
+    }
+}
