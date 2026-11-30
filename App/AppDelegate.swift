@@ -58,6 +58,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         model?.restorePhoneChanges()
+        try? FileManager.default.removeItem(at: OutputFiles.temporaryFolder)
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { !isSettlingAtLaunch && (model?.quitsWhenWindowCloses ?? false) }

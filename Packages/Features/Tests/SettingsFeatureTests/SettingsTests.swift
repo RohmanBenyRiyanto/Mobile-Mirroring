@@ -106,6 +106,111 @@ final class SettingsPersistenceTests: XCTestCase {
 }
 
 @MainActor
+final class SettingsNavigationTests: XCTestCase {
+    func testHistoryGoesBackAndForward() {
+        let navigator = SettingsNavigator(page: .general)
+        XCTAssertFalse(navigator.canGoBack)
+        navigator.select(.input)
+        navigator.select(.gaming, highlighting: SettingsEntry.gameScroll.id)
+        XCTAssertEqual(navigator.page, .gaming)
+        XCTAssertEqual(navigator.highlight, "gameScroll")
+        XCTAssertTrue(navigator.canGoBack)
+        XCTAssertFalse(navigator.canGoForward)
+        navigator.back()
+        XCTAssertEqual(navigator.page, .input)
+        XCTAssertNil(navigator.highlight)
+        XCTAssertTrue(navigator.canGoForward)
+        navigator.select(.video)
+        XCTAssertFalse(navigator.canGoForward)
+        XCTAssertEqual(navigator.history, [.general, .input, .video])
+    }
+
+    func testSelectingTheSamePageKeepsHistoryAndMovesTheHighlight() {
+        let navigator = SettingsNavigator(page: .input)
+        navigator.select(.input, highlighting: "scrollSpeed")
+        XCTAssertEqual(navigator.history, [.input])
+        XCTAssertEqual(navigator.highlight, "scrollSpeed")
+    }
+
+    func testOpeningAResultClearsTheQueryAndSelectsItsPage() {
+        let navigator = SettingsNavigator(page: .general)
+        navigator.query = "scroll"
+        XCTAssertTrue(navigator.isSearching)
+        navigator.open(.scrollSpeed)
+        XCTAssertFalse(navigator.isSearching)
+        XCTAssertEqual(navigator.page, .input)
+        XCTAssertEqual(navigator.highlight, "scrollSpeed")
+    }
+
+    func testStoredPagesKeepWorkingAndUnknownOnesFallBack() {
+        XCTAssertEqual(SettingsPage.from(stored: "rail"), .rail)
+        XCTAssertEqual(SettingsPage.from(stored: "about"), .about)
+        XCTAssertEqual(SettingsPage.from(stored: "nonsense"), .general)
+    }
+}
+
+final class SettingsSearchTests: XCTestCase {
+    private let english: (LocalizedStringResource) -> String = { $0.key }
+
+    func testSearchMatchesTitlesAndHelpText() {
+        let results = SettingsSearch.results(for: "scroll", resolve: english)
+        let ids = results.map(\.id)
+        XCTAssertTrue(ids.contains("scrollSpeed"))
+        XCTAssertTrue(ids.contains("reverseScroll"))
+        XCTAssertTrue(ids.contains("wheelSpeed"), "matched through its help text")
+        XCTAssertTrue(ids.contains("gameScroll"))
+        XCTAssertFalse(ids.contains("codec"))
+    }
+
+    func testSearchIgnoresCaseSpacesAndEmptyQueries() {
+        XCTAssertTrue(SettingsSearch.results(for: "", resolve: english).isEmpty)
+        XCTAssertTrue(SettingsSearch.results(for: "   ", resolve: english).isEmpty)
+        XCTAssertEqual(SettingsSearch.results(for: "  CODEC ", resolve: english).map(\.id), ["codec"])
+        XCTAssertTrue(SettingsSearch.results(for: "zzzz", resolve: english).isEmpty)
+    }
+
+    func testMatchRangeFindsTheTypedText() throws {
+        let range = try XCTUnwrap(SettingsSearch.matchRange(of: "SPEED", in: "Scroll speed"))
+        XCTAssertEqual("Scroll speed"[range], "speed")
+        XCTAssertNil(SettingsSearch.matchRange(of: "x", in: "Scroll"))
+    }
+
+    func testEveryEntryHasUniqueIDAndEveryPageHasEntries() {
+        let ids = SettingsEntry.all.map(\.id)
+        XCTAssertEqual(Set(ids).count, ids.count)
+        for page in [SettingsPage.general, .appearance, .confirmations, .video, .audio, .capture, .input, .gaming, .rail, .shortcuts, .advanced] {
+            XCTAssertTrue(SettingsEntry.all.contains { $0.page == page }, "\(page)")
+        }
+    }
+
+    func testEveryPageIsInExactlyOneSidebarGroup() {
+        let listed = SettingsPage.Group.allCases.flatMap(\.pages)
+        XCTAssertEqual(Set(listed), Set(SettingsPage.allCases))
+        XCTAssertEqual(listed.count, SettingsPage.allCases.count)
+    }
+}
+
+final class SettingsCatalogTests: XCTestCase {
+    func testEveryTitleAndHelpIsTranslated() throws {
+        var url = URL(fileURLWithPath: #filePath)
+        while !FileManager.default.fileExists(atPath: url.appendingPathComponent("Resources/Localizable.xcstrings").path) { url.deleteLastPathComponent() }
+        let data = try Data(contentsOf: url.appendingPathComponent("Resources/Localizable.xcstrings"))
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let strings = try XCTUnwrap(json["strings"] as? [String: [String: Any]])
+        func key(_ resource: LocalizedStringResource) -> String { resource.key }
+        var missing: [String] = []
+        for page in SettingsPage.allCases {
+            for resource in [page.title, page.summary] where strings[key(resource)] == nil { missing.append(key(resource)) }
+        }
+        for entry in SettingsEntry.all {
+            if strings[key(entry.title)] == nil { missing.append(key(entry.title)) }
+            if let help = entry.help, strings[key(help)] == nil { missing.append(key(help)) }
+        }
+        XCTAssertTrue(missing.isEmpty, "Not in Localizable.xcstrings: \(missing)")
+    }
+}
+
+@MainActor
 final class SettingsRenderTests: XCTestCase {
     func testEveryTabRendersInBothAppearances() throws {
         SurfaceStyle.allowsGlass = false
@@ -114,13 +219,20 @@ final class SettingsRenderTests: XCTestCase {
         let appearance = AppearanceStore(defaults: defaults, apply: { _ in })
         let model = AppModel(keymapRoot: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString),
                              defaults: defaults, appearance: appearance)
+        let navigator = SettingsNavigator(page: .general)
         let tabs: [(String, AnyView)] = [
-            ("general", AnyView(GroupedForm { GeneralTab(model: model, appearance: appearance) })),
-            ("video", AnyView(GroupedForm { VideoTab(model: model) })),
-            ("audio", AnyView(GroupedForm { AudioTab(model: model) })),
+            ("general", AnyView(GroupedForm { GeneralPage(model: model) })),
+            ("appearance", AnyView(GroupedForm { AppearancePage(appearance: appearance) })),
+            ("confirmations", AnyView(GroupedForm { ConfirmationsPage(model: model) })),
+            ("video", AnyView(GroupedForm { VideoPage(model: model) })),
+            ("audio", AnyView(GroupedForm { AudioPage(model: model) })),
+            ("capture", AnyView(GroupedForm { CapturePage(model: model) })),
+            ("input", AnyView(GroupedForm { InputPage(model: model).environmentObject(navigator) })),
+            ("gaming", AnyView(GroupedForm { GamingPage(model: model) })),
             ("rail", AnyView(GroupedForm { RailTab(model: model) })),
             ("shortcuts", AnyView(GroupedForm { ShortcutsTab(model: model) })),
             ("advanced", AnyView(GroupedForm { AdvancedTab(model: model, appearance: appearance) })),
+            ("about", AnyView(GroupedForm { AboutTab() })),
         ]
         for (name, view) in tabs {
             for appearanceName in [NSAppearance.Name.aqua, .darkAqua] {

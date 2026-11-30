@@ -99,7 +99,10 @@ public final class AppModel: ObservableObject {
     }
     @Published public var noticeFile: URL?
     @Published public var pendingShot: PendingShot? {
-        didSet { ShotPanelController.shared.present(pendingShot, model: self) }
+        didSet {
+            guard pendingShot?.id != oldValue?.id else { return }
+            ShotPanelController.shared.present(pendingShot, model: self)
+        }
     }
 
     @Published public var editor: KeymapEditorModel?

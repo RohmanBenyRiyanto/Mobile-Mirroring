@@ -1,21 +1,72 @@
 import AppKit
+import AVFoundation
 import Foundation
 import DomainModels
 import Networking
 
 public struct PendingShot: Identifiable, Equatable {
+    public enum Kind: Equatable { case screenshot, recording }
+
+    public struct Result: Equatable {
+        public enum Style: Equatable { case saved, copied, warning }
+        public let style: Style
+        public let text: String
+        public let file: URL?
+    }
+
+    public enum Phase: Equatable {
+        case ready
+        case working
+        case copyingToPhone
+        case result(Result)
+    }
+
     public let id = UUID()
-    public let png: Data
+    public let kind: Kind
+    public let png: Data?
     public let image: NSImage
     public let shareURL: URL
+    public let detail: String
+    public let pixelSize: CGSize
+    public let duration: TimeInterval?
+    public var note: String?
+    public var cleanupFile: URL?
+    public var phase = Phase.ready
 
-    public static func == (lhs: PendingShot, rhs: PendingShot) -> Bool { lhs.id == rhs.id }
+    public var isLandscape: Bool { pixelSize.width > pixelSize.height }
 
-    static func make(png: Data) -> PendingShot? {
-        guard let image = NSImage(data: png),
-              let url = try? OutputFiles.temporaryURL(prefix: "Screenshot", pathExtension: "png"),
-              (try? png.write(to: url, options: .atomic)) != nil else { return nil }
-        return PendingShot(png: png, image: image, shareURL: url)
+    public static func == (lhs: PendingShot, rhs: PendingShot) -> Bool { lhs.id == rhs.id && lhs.phase == rhs.phase && lhs.note == rhs.note }
+
+    static func screenshot(png: Data, settings: MirrorSettings) -> PendingShot? {
+        guard let image = NSImage(data: png), let rep = NSBitmapImageRep(data: png) else { return nil }
+        var data = png
+        var pathExtension = "png"
+        var label = "PNG"
+        if settings.screenshotFormat == .jpeg, let jpeg = CaptureEncoding.jpeg(from: png, quality: settings.screenshotJPEGQuality) {
+            data = jpeg
+            pathExtension = "jpg"
+            label = "JPEG"
+        }
+        guard let url = try? OutputFiles.dragURL(prefix: "Screenshot", pathExtension: pathExtension),
+              (try? data.write(to: url, options: .atomic)) != nil else { return nil }
+        let size = CGSize(width: rep.pixelsWide, height: rep.pixelsHigh)
+        return PendingShot(kind: .screenshot, png: png, image: image, shareURL: url, detail: "\(label) · \(Int(size.width)) × \(Int(size.height))",
+                           pixelSize: size, duration: nil, note: nil, cleanupFile: nil)
+    }
+
+    static func recording(file: URL) async -> PendingShot? {
+        let asset = AVURLAsset(url: file)
+        let seconds = (try? await asset.load(.duration).seconds) ?? 0
+        let generator = AVAssetImageGenerator(asset: asset)
+        generator.appliesPreferredTrackTransform = true
+        generator.maximumSize = CGSize(width: 1080, height: 1080)
+        let cgImage = try? await generator.image(at: CMTime(seconds: min(0.5, max(seconds / 2, 0)), preferredTimescale: 600)).image
+        guard let cgImage else { return nil }
+        let size = CGSize(width: cgImage.width, height: cgImage.height)
+        let bytes = (try? file.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+        let megabytes = String(format: "%.1f", Double(bytes) / 1_000_000)
+        return PendingShot(kind: .recording, png: nil, image: NSImage(cgImage: cgImage, size: size), shareURL: file,
+                           detail: "MP4 · \(megabytes) MB", pixelSize: size, duration: seconds.isFinite ? seconds : 0, note: nil, cleanupFile: nil)
     }
 }
 
@@ -34,9 +85,8 @@ extension AppModel {
         Task {
             do {
                 let png = try await Task.detached { try adb.run(["-s", serial, "exec-out", "screencap", "-p"], timeout: 15) }.value
-                if pendingShot != nil { savePendingShot() }
-                if settings.previewScreenshots, let shot = PendingShot.make(png: png) {
-                    pendingShot = shot
+                if settings.previewScreenshots, let shot = PendingShot.screenshot(png: png, settings: settings) {
+                    present(shot)
                 } else {
                     await deliverScreenshot(png: png)
                 }
@@ -46,23 +96,84 @@ extension AppModel {
         }
     }
 
-    public func savePendingShot() {
+    func present(_ shot: PendingShot) {
+        if let old = pendingShot {
+            if old.kind == .screenshot, old.phase == .ready {
+                savePendingShot(closing: true)
+            } else {
+                closePendingShot()
+            }
+        }
+        pendingShot = shot
+    }
+
+    public func closePendingShot() {
         guard let shot = pendingShot else { return }
         pendingShot = nil
-        try? FileManager.default.removeItem(at: shot.shareURL)
-        Task { await deliverScreenshot(png: shot.png) }
+        if let file = shot.cleanupFile { try? FileManager.default.removeItem(at: file) }
+    }
+
+    public func savePendingShot(closing: Bool = false) {
+        guard let shot = pendingShot, shot.phase == .ready else { return }
+        switch shot.kind {
+        case .screenshot:
+            guard let png = shot.png else { return }
+            if closing {
+                pendingShot = nil
+                Task { await deliverScreenshot(png: png) }
+            } else {
+                pendingShot?.phase = .working
+                Task { await deliverScreenshot(png: png, shotID: shot.id) }
+            }
+        case .recording:
+            if closing {
+                closePendingShot()
+                return
+            }
+            let name = shot.shareURL.lastPathComponent
+            let folder = Self.shortPath(shot.shareURL.deletingLastPathComponent())
+            let onMac = shot.cleanupFile == nil
+            let text = onMac ? String(localized: "Saved \(name) to \(folder)") : (shot.note ?? "")
+            pendingShot?.phase = .result(.init(style: .saved, text: text, file: onMac ? shot.shareURL : nil))
+        }
     }
 
     public func copyPendingShot() {
-        guard let shot = pendingShot else { return }
-        pendingShot = nil
-        try? FileManager.default.removeItem(at: shot.shareURL)
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.writeObjects([shot.image])
-        notice = String(localized: "Copied to the Mac's clipboard")
+        guard let shot = pendingShot, shot.phase == .ready else { return }
+        let target = settings.copyTarget
+        var lines: [String] = []
+        if target.copiesToMac {
+            NSPasteboard.general.clearContents()
+            switch shot.kind {
+            case .screenshot:
+                NSPasteboard.general.writeObjects([shot.image])
+                lines.append(String(localized: "Copied to the Mac's clipboard"))
+            case .recording:
+                NSPasteboard.general.writeObjects([shot.shareURL as NSURL])
+                lines.append(String(localized: "Copied the recording to the Mac’s clipboard"))
+            }
+        }
+        guard target.copiesToPhone else {
+            pendingShot?.phase = .result(.init(style: .copied, text: lines.joined(separator: "\n"), file: nil))
+            return
+        }
+        guard let adb, let serial = targetSerial, let dex = Bundle.main.url(forResource: "ClipHelper", withExtension: "dex") else {
+            lines.append(String(localized: "Could not use the phone's clipboard"))
+            pendingShot?.phase = .result(.init(style: .warning, text: lines.joined(separator: "\n"), file: nil))
+            return
+        }
+        pendingShot?.phase = .working
+        let id = shot.id
+        let file = shot.shareURL
+        Task {
+            let copied = await Task.detached { PhoneClipboardCopy.copy(files: [file], adb: adb, serial: serial, dex: dex) }.value
+            lines.append(copied > 0 ? String(localized: "Copied to the phone's clipboard") : String(localized: "Could not use the phone's clipboard"))
+            guard pendingShot?.id == id else { return }
+            pendingShot?.phase = .result(.init(style: copied > 0 ? .copied : .warning, text: lines.joined(separator: "\n"), file: nil))
+        }
     }
 
-    func deliverScreenshot(png: Data) async {
+    func deliverScreenshot(png: Data, shotID: UUID? = nil) async {
         guard let adb, let serial = targetSerial else { return }
         let settings = self.settings
         var data = png
@@ -73,6 +184,7 @@ extension AppModel {
         }
 
         var messages: [String] = []
+        var hasWarning = false
         var macFile: URL?
         var workFile: URL
         do {
@@ -90,7 +202,12 @@ extension AppModel {
                 workFile = url
             }
         } catch {
-            notice = String(localized: "Screenshot failed: \(error.localizedDescription)")
+            let text = String(localized: "Screenshot failed: \(error.localizedDescription)")
+            if let shotID, pendingShot?.id == shotID {
+                pendingShot?.phase = .result(.init(style: .warning, text: text, file: nil))
+            } else {
+                notice = text
+            }
             return
         }
         let file = workFile
@@ -104,6 +221,7 @@ extension AppModel {
         if settings.captureDestination.savesToPhone {
             let outcome = await Task.detached { Self.saveToPhone(adb: adb, serial: serial, file: file, kind: .screenshot) }.value
             messages.append(Self.message(for: outcome))
+            if case .saved = outcome {} else { hasWarning = true }
         }
 
         if settings.screenshotClipboard == .phone {
@@ -116,8 +234,13 @@ extension AppModel {
         }
 
         if macFile == nil { try? FileManager.default.removeItem(at: file) }
-        notice = messages.joined(separator: "\n")
-        noticeFile = macFile
+        let text = messages.joined(separator: "\n")
+        if let shotID, pendingShot?.id == shotID {
+            pendingShot?.phase = .result(.init(style: hasWarning ? .warning : .saved, text: text, file: macFile))
+        } else {
+            notice = text
+            noticeFile = macFile
+        }
     }
 
     // MARK: Recording
@@ -138,27 +261,40 @@ extension AppModel {
             }
         }
         let keptOnMac = !local.path.hasPrefix(OutputFiles.temporaryFolder.path)
-        if keptOnMac {
-            let savedName = local.lastPathComponent
-            let savedFolder = Self.shortPath(local.deletingLastPathComponent())
-            messages.append(String(localized: "Saved \(savedName) to \(savedFolder)"))
-            noticeFile = local
-        }
-        guard settings.captureDestination.savesToPhone else {
-            notice = messages.joined(separator: "\n")
-            return
-        }
-        notice = String(localized: "Copying the recording to the phone")
+        let toPhone = settings.captureDestination.savesToPhone
         let file = local
+        let errors = messages
         Task {
-            let outcome = await Task.detached { Self.saveToPhone(adb: adb, serial: serial, file: file, kind: .recording) }.value
-            if !keptOnMac, outcome != .failed { try? FileManager.default.removeItem(at: file) }
-            if !keptOnMac, outcome == .failed {
-                let kept = Self.shortPath(file.deletingLastPathComponent())
-                messages.append(String(localized: "The recording stays on the Mac in \(kept)"))
+            let fileName = file.lastPathComponent
+            let folderName = Self.shortPath(file.deletingLastPathComponent())
+            guard var card = await PendingShot.recording(file: file) else {
+                notice = (errors + [String(localized: "Saved \(fileName) to \(folderName)")]).joined(separator: "\n")
+                noticeFile = keptOnMac ? file : nil
+                return
             }
-            messages.append(Self.message(for: outcome))
-            notice = messages.joined(separator: "\n")
+            card.note = keptOnMac ? String(localized: "Already saved on this Mac") : nil
+            card.cleanupFile = keptOnMac ? nil : file
+            if toPhone { card.phase = .copyingToPhone; card.note = String(localized: "Copying the recording to the phone") }
+            present(card)
+            guard toPhone else { return }
+            let id = card.id
+            let outcome = await Task.detached { Self.saveToPhone(adb: adb, serial: serial, file: file, kind: .recording) }.value
+            guard pendingShot?.id == id else {
+                if !keptOnMac, outcome != .failed { try? FileManager.default.removeItem(at: file) }
+                return
+            }
+            switch outcome {
+            case .saved:
+                pendingShot?.note = keptOnMac ? String(localized: "Saved on this Mac and the phone") : String(localized: "Saved on the phone")
+                pendingShot?.phase = .ready
+            case .savedInFallback, .failed:
+                var text = Self.message(for: outcome)
+                if !keptOnMac, outcome == .failed {
+                    text = String(localized: "The recording stays on the Mac in \(folderName)") + "\n" + text
+                    pendingShot?.cleanupFile = nil
+                }
+                pendingShot?.phase = .result(.init(style: .warning, text: text, file: keptOnMac || outcome == .failed ? file : nil))
+            }
         }
     }
 

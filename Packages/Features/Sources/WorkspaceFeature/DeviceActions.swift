@@ -27,6 +27,12 @@ public enum OutputFiles {
         FileManager.default.temporaryDirectory.appendingPathComponent("benzmirror-captures", isDirectory: true)
     }
 
+    public static func dragURL(prefix: String, pathExtension: String) throws -> URL {
+        let folder = temporaryFolder.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder.appendingPathComponent(fileName(prefix: prefix, pathExtension: pathExtension))
+    }
+
     public static func temporaryURL(prefix: String, pathExtension: String) throws -> URL {
         try FileManager.default.createDirectory(at: temporaryFolder, withIntermediateDirectories: true)
         return temporaryFolder.appendingPathComponent(fileName(prefix: prefix, pathExtension: pathExtension))

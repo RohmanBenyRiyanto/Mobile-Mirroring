@@ -17,6 +17,12 @@ public enum CaptureClipboard: String, Codable, CaseIterable, Equatable {
     case none, mac, phone
 }
 
+public enum CopyTarget: String, Codable, CaseIterable, Equatable {
+    case mac, phone, both
+    public var copiesToMac: Bool { self != .phone }
+    public var copiesToPhone: Bool { self != .mac }
+}
+
 public enum PhoneCapturePlan {
     public enum Kind: Equatable { case screenshot, recording }
 

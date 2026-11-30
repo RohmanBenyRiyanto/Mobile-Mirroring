@@ -30,11 +30,11 @@ final class AppearanceTests: XCTestCase {
         XCTAssertEqual(applied.count, 1, "the saved choice is applied once at launch")
 
         store.settings.mode = .dark
-        store.settings.accent = .benzBlue
+        store.settings.accent = .custom
         store.settings.surface = .glass
         store.settings.dockIcon = .clearBlue
         XCTAssertEqual(applied.count, 5)
-        XCTAssertEqual(applied.last, AppearanceSettings(mode: .dark, accent: .benzBlue, surface: .glass, dockIcon: .clearBlue))
+        XCTAssertEqual(applied.last, AppearanceSettings(mode: .dark, accent: .custom, surface: .glass, dockIcon: .clearBlue))
 
         let again = AppearanceStore(defaults: suite, apply: { _ in })
         XCTAssertEqual(again.settings, store.settings, "a new launch starts where the last one ended")
@@ -49,13 +49,13 @@ final class AppearanceTests: XCTestCase {
 
     func testResetFollowsTheSystemAgain() {
         let store = AppearanceStore(defaults: defaults(), apply: { _ in })
-        store.settings = AppearanceSettings(mode: .light, accent: .benzBlue, surface: .solid, dockIcon: .darkBlue)
+        store.settings = AppearanceSettings(mode: .light, accent: .custom, surface: .solid, dockIcon: .darkBlue)
         store.reset()
         XCTAssertEqual(store.settings, AppearanceSettings())
     }
 
     func testBrandAccentAndSchemes() {
-        XCTAssertNotNil(AppearanceSettings(accent: .benzBlue).accentColor)
+        XCTAssertNotNil(AppearanceSettings(accent: .custom).accentColor)
         XCTAssertEqual(AppearanceSettings(mode: .dark).colorScheme, .dark)
         XCTAssertEqual(AppearanceSettings(mode: .light).colorScheme, .light)
     }
@@ -68,6 +68,19 @@ final class AppearanceTests: XCTestCase {
 
         let unknown = Data(#"{"mode":"sepia","surface":"holographic","dockIcon":"gold"}"#.utf8)
         XCTAssertEqual(try JSONDecoder().decode(AppearanceSettings.self, from: unknown), AppearanceSettings())
+    }
+
+    func testSavedBenzBlueBecomesTheCustomAccent() throws {
+        let old = Data(#"{"accent":"benzBlue"}"#.utf8)
+        let decoded = try JSONDecoder().decode(AppearanceSettings.self, from: old)
+        XCTAssertEqual(decoded.accent, .custom)
+        XCTAssertEqual(decoded.customAccentHex, "#1e6ef4")
+    }
+
+    func testCustomAccentRoundTripsThroughHex() {
+        var settings = AppearanceSettings(accent: .custom)
+        settings.customAccent = Color(.sRGB, red: 1, green: 0, blue: 0.5, opacity: 1)
+        XCTAssertEqual(settings.customAccentHex, "#ff0080")
     }
 
     func testDockIconsMapToBrandVariants() {

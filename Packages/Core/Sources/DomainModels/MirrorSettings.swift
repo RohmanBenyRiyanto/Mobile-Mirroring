@@ -150,6 +150,7 @@ public struct MirrorSettings: Equatable, Codable {
     public var screenshotJPEGQuality = 0.9
     public var previewScreenshots = true
     public var screenshotClipboard = CaptureClipboard.none
+    public var copyTarget = CopyTarget.both
 
     private enum LegacyKeys: String, CodingKey { case scrollSpeed, reverseScroll }
 
@@ -203,6 +204,7 @@ public struct MirrorSettings: Equatable, Codable {
         screenshotJPEGQuality = min(max(try values.decodeIfPresent(Double.self, forKey: .screenshotJPEGQuality) ?? defaults.screenshotJPEGQuality, PhoneCapturePlan.jpegQualityRange.lowerBound), PhoneCapturePlan.jpegQualityRange.upperBound)
         previewScreenshots = try values.decodeIfPresent(Bool.self, forKey: .previewScreenshots) ?? defaults.previewScreenshots
         screenshotClipboard = (try? values.decodeIfPresent(CaptureClipboard.self, forKey: .screenshotClipboard)).flatMap { $0 } ?? defaults.screenshotClipboard
+        copyTarget = (try? values.decodeIfPresent(CopyTarget.self, forKey: .copyTarget)).flatMap { $0 } ?? defaults.copyTarget
     }
 
     public func serverArguments(scid: UInt32, phoneAspect: Double? = nil, phoneShortEdgeDP: Double? = nil) -> [String] {

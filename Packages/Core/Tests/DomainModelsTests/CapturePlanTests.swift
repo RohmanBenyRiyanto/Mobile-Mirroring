@@ -108,4 +108,16 @@ final class CapturePlanTests: XCTestCase {
         XCTAssertEqual(again.captureDestination, .both)
         XCTAssertEqual(again.screenshotFormat, .jpeg)
     }
+
+    func testCopyButtonCopiesToMacAndPhoneByDefault() throws {
+        XCTAssertEqual(MirrorSettings().copyTarget, .both)
+        let old = try JSONDecoder().decode(MirrorSettings.self, from: Data("{}".utf8))
+        XCTAssertEqual(old.copyTarget, .both)
+        XCTAssertTrue(CopyTarget.both.copiesToMac && CopyTarget.both.copiesToPhone)
+        XCTAssertTrue(CopyTarget.mac.copiesToMac && !CopyTarget.mac.copiesToPhone)
+        XCTAssertTrue(!CopyTarget.phone.copiesToMac && CopyTarget.phone.copiesToPhone)
+        var set = MirrorSettings()
+        set.copyTarget = .phone
+        XCTAssertEqual(try JSONDecoder().decode(MirrorSettings.self, from: JSONEncoder().encode(set)).copyTarget, .phone)
+    }
 }
