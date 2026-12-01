@@ -56,5 +56,7 @@ struct BenzMirrorApp: App {
         Settings {
             SettingsView(model: model, appearance: model.appearance)
         }
+        .defaultSize(width: 900, height: 640)
+        .windowResizability(.contentMinSize)
     }
 }

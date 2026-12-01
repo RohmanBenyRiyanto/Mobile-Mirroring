@@ -102,9 +102,15 @@ public struct SettingsRow<Trailing: View>: View {
                         trailing
                     }
                 } else {
-                    HStack(spacing: Theme.Space.s4) {
-                        label.frame(maxWidth: .infinity, alignment: .leading)
-                        trailing.fixedSize()
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: Theme.Space.s4) {
+                            label.frame(maxWidth: .infinity, alignment: .leading)
+                            trailing.fixedSize()
+                        }
+                        VStack(alignment: .leading, spacing: Theme.Space.s2) {
+                            label
+                            trailing
+                        }
                     }
                 }
             }

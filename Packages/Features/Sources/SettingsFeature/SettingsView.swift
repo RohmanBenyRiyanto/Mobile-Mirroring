@@ -107,12 +107,21 @@ private struct SettingsWindowConfigurator: NSViewRepresentable {
             window.titlebarSeparatorStyle = .none
             window.isMovableByWindowBackground = true
             window.minSize = NSSize(width: 640, height: 520)
+            window.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
+            window.contentMaxSize = window.maxSize
             Self.alignTrafficLights(in: window)
             let names: [Notification.Name] = [NSWindow.didResizeNotification, NSWindow.didBecomeKeyNotification, NSWindow.didResignKeyNotification, NSWindow.didExitFullScreenNotification, NSWindow.didUpdateNotification]
             context.coordinator.observers = names.map { name in
                 NotificationCenter.default.addObserver(forName: name, object: window, queue: .main) { note in
                     guard let window = note.object as? NSWindow else { return }
-                    MainActor.assumeIsolated { Self.alignTrafficLights(in: window) }
+                    MainActor.assumeIsolated {
+                        Self.alignTrafficLights(in: window)
+                        if !window.styleMask.contains(.resizable) { window.styleMask.insert(.resizable) }
+                        if window.maxSize.width < 10_000 {
+                            window.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
+                            window.contentMaxSize = window.maxSize
+                        }
+                    }
                 }
             }
         }
