@@ -67,7 +67,7 @@ targets:
         CFBundleName: Benz Mirror
         CFBundleDisplayName: Benz Mirror
         CFBundleShortVersionString: "0.1.0"
-        CFBundleVersion: "1"
+        CFBundleVersion: "2"
         BenzReleaseChannel: "beta 2"
         NSHumanReadableCopyright: "© 2026 Rohman Beny Riyanto"
         LSApplicationCategoryType: public.app-category.developer-tools

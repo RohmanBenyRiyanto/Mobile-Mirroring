@@ -30,9 +30,21 @@ final class SecurityTests: XCTestCase {
 
         settings.quality.bitRateMbps = 9_999
         XCTAssertTrue(settings.serverArguments(scid: 1).contains("video_bit_rate=200000000"))
-        XCTAssertTrue(arguments.contains("clipboard_autosync=false"))
+        XCTAssertTrue(arguments.contains("clipboard_autosync=true"))
         XCTAssertTrue(arguments.contains("scid=00000abc"))
         XCTAssertTrue(arguments.allSatisfy { $0.allSatisfy { $0.isASCII && !$0.isWhitespace && !"$;&|`\"'<>()".contains($0) } })
+    }
+
+    func testClipboardSyncCanBeTurnedOff() throws {
+        var settings = MirrorSettings()
+        XCTAssertTrue(settings.syncPhoneClipboard)
+        XCTAssertTrue(settings.serverArguments(scid: 1).contains("clipboard_autosync=true"))
+        settings.syncPhoneClipboard = false
+        XCTAssertTrue(settings.serverArguments(scid: 1).contains("clipboard_autosync=false"))
+        let restored = try JSONDecoder().decode(MirrorSettings.self, from: JSONEncoder().encode(settings))
+        XCTAssertFalse(restored.syncPhoneClipboard)
+        let old = try JSONDecoder().decode(MirrorSettings.self, from: Data(#"{"audioEnabled":false}"#.utf8))
+        XCTAssertTrue(old.syncPhoneClipboard)
     }
 
     func testBundledServerMatchesPinnedChecksum() throws {

@@ -68973,6 +68973,255 @@
           }
         }
       }
+    },
+    "Clipboard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clipboard"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clipboard"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portapapeles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presse-papiers"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Área de transferência"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剪贴板"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリップボード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클립보드"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Буфер обмена"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pano"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appunti"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bộ nhớ tạm"
+          }
+        }
+      }
+    },
+    "Sync phone clipboard to Mac": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync phone clipboard to Mac"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinkronkan clipboard ponsel ke Mac"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizar el portapapeles del teléfono con el Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniser le presse-papiers du téléphone vers le Mac"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischenablage des Telefons mit dem Mac synchronisieren"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizar a área de transferência do celular com o Mac"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将手机剪贴板同步到 Mac"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スマートフォンのクリップボードを Mac に同期"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴대폰 클립보드를 Mac으로 동기화"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Синхронизировать буфер обмена телефона с Mac"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonun panosunu Mac’e eşitle"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizza gli appunti del telefono con il Mac"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đồng bộ bộ nhớ tạm của điện thoại sang Mac"
+          }
+        }
+      }
+    },
+    "Anything you copy on the phone is also copied to the Mac clipboard. This includes passwords copied from a password manager. Paste from the Mac to the phone still works with ⌘V.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anything you copy on the phone is also copied to the Mac clipboard. This includes passwords copied from a password manager. Paste from the Mac to the phone still works with ⌘V."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apa pun yang kamu salin di ponsel ikut tersalin ke clipboard Mac, termasuk kata sandi dari pengelola kata sandi. Menempel dari Mac ke ponsel tetap bisa dengan ⌘V."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo lo que copies en el teléfono se copia también al portapapeles del Mac, incluidas las contraseñas de un gestor de contraseñas. Pegar del Mac al teléfono sigue funcionando con ⌘V."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout ce que vous copiez sur le téléphone est aussi copié dans le presse-papiers du Mac, y compris les mots de passe d’un gestionnaire de mots de passe. Coller du Mac vers le téléphone fonctionne toujours avec ⌘V."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles, was du auf dem Telefon kopierst, landet auch in der Zwischenablage des Mac, auch Passwörter aus einem Passwortmanager. Einfügen vom Mac auf das Telefon funktioniert weiterhin mit ⌘V."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tudo o que você copia no celular também é copiado para a área de transferência do Mac, inclusive senhas de um gerenciador de senhas. Colar do Mac no celular continua funcionando com ⌘V."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你在手机上复制的任何内容也会复制到 Mac 的剪贴板，包括从密码管理器复制的密码。从 Mac 粘贴到手机仍可使用 ⌘V。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スマートフォンでコピーした内容はすべて Mac のクリップボードにもコピーされます。パスワードマネージャからコピーしたパスワードも含まれます。Mac からスマートフォンへの貼り付けは引き続き ⌘V で行えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴대폰에서 복사한 모든 내용이 Mac 클립보드에도 복사됩니다. 비밀번호 관리자에서 복사한 비밀번호도 포함됩니다. Mac에서 휴대폰으로 붙여넣기는 계속 ⌘V로 할 수 있습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всё, что вы копируете на телефоне, также копируется в буфер обмена Mac, включая пароли из менеджера паролей. Вставка с Mac на телефон по-прежнему работает через ⌘V."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonda kopyaladığın her şey Mac panosuna da kopyalanır; parola yöneticisinden kopyalanan parolalar da buna dahildir. Mac’ten telefona yapıştırma yine ⌘V ile çalışır."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto ciò che copi sul telefono viene copiato anche negli appunti del Mac, comprese le password copiate da un gestore di password. Incollare dal Mac al telefono funziona ancora con ⌘V."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mọi thứ bạn sao chép trên điện thoại cũng được sao chép vào bộ nhớ tạm của Mac, kể cả mật khẩu sao chép từ trình quản lý mật khẩu. Dán từ Mac sang điện thoại vẫn dùng ⌘V."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

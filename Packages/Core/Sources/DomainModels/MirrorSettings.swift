@@ -152,6 +152,7 @@ public struct MirrorSettings: Equatable, Codable {
     public var previewScreenshots = true
     public var screenshotClipboard = CaptureClipboard.none
     public var copyTarget = CopyTarget.both
+    public var syncPhoneClipboard = true
 
     private enum LegacyKeys: String, CodingKey { case scrollSpeed, reverseScroll }
 
@@ -207,6 +208,7 @@ public struct MirrorSettings: Equatable, Codable {
         previewScreenshots = try values.decodeIfPresent(Bool.self, forKey: .previewScreenshots) ?? defaults.previewScreenshots
         screenshotClipboard = (try? values.decodeIfPresent(CaptureClipboard.self, forKey: .screenshotClipboard)).flatMap { $0 } ?? defaults.screenshotClipboard
         copyTarget = (try? values.decodeIfPresent(CopyTarget.self, forKey: .copyTarget)).flatMap { $0 } ?? defaults.copyTarget
+        syncPhoneClipboard = try values.decodeIfPresent(Bool.self, forKey: .syncPhoneClipboard) ?? defaults.syncPhoneClipboard
     }
 
     public func serverArguments(scid: UInt32, phoneAspect: Double? = nil, phoneShortEdgeDP: Double? = nil) -> [String] {
@@ -222,7 +224,7 @@ public struct MirrorSettings: Equatable, Codable {
             "audio_source=\(audioSource.rawValue)",
             "audio_codec=raw",
             "control=true",
-            "clipboard_autosync=false",
+            "clipboard_autosync=\(syncPhoneClipboard)",
             "video_codec=\(quality.codec.rawValue)",
             "max_size=\(Self.clamp(quality.maxSize, VideoQuality.maxSizeRange))",
             "video_bit_rate=\(Self.clamp(quality.bitRateMbps, VideoQuality.bitRateRange) * 1_000_000)",

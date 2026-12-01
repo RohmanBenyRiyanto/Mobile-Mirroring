@@ -291,6 +291,9 @@ struct InputPage: View {
                 Button("Reset") { model.settings.pointer = PointerTuning() }.buttonStyle(PillButtonStyle())
             }
         }
+        SettingsGroup("Clipboard") {
+            ToggleRow(.clipboardSync, isOn: $model.settings.syncPhoneClipboard)
+        }
     }
 }
 

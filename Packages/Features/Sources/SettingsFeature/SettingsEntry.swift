@@ -71,6 +71,7 @@ struct SettingsEntry: Identifiable, Hashable {
     static let tapTolerance = SettingsEntry("tapTolerance", .input, "Tap tolerance", "How far the pointer can wobble during a click before it counts as a drag. Raise it if taps turn into tiny drags.")
     static let pinchSensitivity = SettingsEntry("pinchSensitivity", .input, "Pinch sensitivity", "How much a trackpad pinch zooms the phone")
     static let wheelSpeed = SettingsEntry("wheelSpeed", .input, "Mouse wheel speed", "On top of the scroll profile. Trackpads are not affected.")
+    static let clipboardSync = SettingsEntry("clipboardSync", .input, "Sync phone clipboard to Mac", "Anything you copy on the phone is also copied to the Mac clipboard. This includes passwords copied from a password manager. Paste from the Mac to the phone still works with ⌘V.")
     static let resetPointer = SettingsEntry("resetPointer", .input, "Reset touchpad and mouse")
 
     // MARK: Gaming
@@ -96,7 +97,7 @@ struct SettingsEntry: Identifiable, Hashable {
         preset, codec, maxResolution, bitrate, frameRate, keyFrame, constantBitrate,
         playAudio, audioSource, audioOutput, volume, audioBuffer,
         saveTo, screenshotFolder, recordingFolder, screenshotFormat, jpegQuality, previewScreenshot, copyScreenshot, copyButton, recordAudio,
-        scrollProfile, scrollSpeed, scrollAcceleration, reverseScroll, resetScroll, tapTolerance, pinchSensitivity, wheelSpeed, resetPointer,
+        scrollProfile, scrollSpeed, scrollAcceleration, reverseScroll, resetScroll, tapTolerance, pinchSensitivity, wheelSpeed, resetPointer, clipboardSync,
         autoGaming, pauseKeymap, gameScroll, keyLabels, labelOpacity, panelOpacity,
         railResetMode, railResetAll, shortcutsReset, adbPath, adbServer, resetAll,
     ]
