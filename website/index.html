@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Benz Mirror: cerminkan dan kendalikan Android dari Mac</title>
-<meta name="description" content="Benz Mirror, aplikasi macOS native untuk mencerminkan dan mengendalikan ponsel Android. Dibuat oleh Rohman Beny Riyanto. Unduh DMG dan ikuti cara install.">
+<title>Benz Mirror: Mirror Android ke Mac, Kontrol HP, Main Game, Stream OBS</title>
+<meta name="description" content="Benz Mirror: aplikasi macOS native untuk mirror HP Android ke Mac dan kontrol dengan mouse dan keyboard. Keymap game, stream OBS, Logcat. Gratis, open source.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rohman Beny Riyanto">
 <meta name="google-site-verification" content="JVsYvd0L9hS7_3myfyOq71XihtL49C9YUTtPxPBPfqA">
 <meta name="msvalidate.01" content="5BAEF7D6BB7F55DB2D821A11F6D90175">
 <meta name="theme-color" content="#020a1c">
 <link rel="canonical" href="https://rohmanbenyriyanto.github.io/Mobile-Mirroring/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Benz Mirror">
-<meta property="og:description" content="Android Anda, di Mac. Aplikasi macOS native oleh Rohman Beny Riyanto.">
+<meta property="og:title" content="Benz Mirror: Mirror Android ke Mac, Kontrol HP, Main Game, Stream OBS">
+<meta property="og:description" content="Mirror layar HP Android ke Mac dan kontrol dengan mouse dan keyboard. Keymap game, stream ke OBS, alat developer. Gratis dan open source.">
 <meta property="og:url" content="https://rohmanbenyriyanto.github.io/Mobile-Mirroring/">
 <meta property="og:image" content="https://rohmanbenyriyanto.github.io/Mobile-Mirroring/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,6 +23,9 @@
 <meta property="og:locale" content="id_ID">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Benz Mirror: mirror and control Android on your Mac">
+<meta name="twitter:description" content="A native macOS app to mirror an Android phone and control it with your mouse and keyboard. Game keymaps, OBS streaming and developer tools. Free and open source.">
+<meta name="twitter:image" content="https://rohmanbenyriyanto.github.io/Mobile-Mirroring/assets/img/og.jpg">
 <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -35,7 +39,7 @@ d.setAttribute('data-lang',l);d.lang=l;if(s.theme==='light'||s.theme==='dark')d.
 if(s.variant==='b'||s.variant==='c')d.setAttribute('data-variant',s.variant);d.classList.add('js')})();
 </script>
 <link rel="stylesheet" href="assets/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Benz Mirror","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 15 or later","description":"Native macOS app to mirror and control your Android phone, with game keymaps, OBS streaming and developer tools.","url":"https://rohmanbenyriyanto.github.io/Mobile-Mirroring/","author":{"@type":"Person","name":"Rohman Beny Riyanto"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Benz Mirror","alternateName":["Benz Mirror for Mac","Android mirroring for macOS"],"applicationCategory":"DeveloperApplication","applicationSubCategory":"Android screen mirroring","operatingSystem":"macOS 15 or later (Apple Silicon)","description":"Native macOS app to mirror an Android phone to your Mac and control it with the mouse and keyboard, with game keymaps, OBS streaming, screen recording and developer tools such as Logcat and a UI inspector.","featureList":["Mirror and control an Android phone from a Mac","Game keymaps with an editor, macros and controller support","Stream to OBS","Screen recording, screenshots and GIF export","Logcat, UI inspector, database viewer and network log for Android developers"],"url":"https://rohmanbenyriyanto.github.io/Mobile-Mirroring/","image":"https://rohmanbenyriyanto.github.io/Mobile-Mirroring/assets/img/og.jpg","screenshot":"https://rohmanbenyriyanto.github.io/Mobile-Mirroring/assets/img/ui/connect.webp","downloadUrl":"https://github.com/RohmanBenyRiyanto/Mobile-Mirroring/releases/latest","releaseNotes":"https://rohmanbenyriyanto.github.io/Mobile-Mirroring/changelog.html","license":"https://www.apache.org/licenses/LICENSE-2.0","isAccessibleForFree":true,"inLanguage":["id","en","es","fr","de","pt","zh","ja","ko","ru","tr","it","vi"],"sameAs":["https://github.com/RohmanBenyRiyanto/Mobile-Mirroring"],"author":{"@type":"Person","name":"Rohman Beny Riyanto"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <a class="skip" href="#main"><span lang="id">Lompat ke isi</span><span lang="en">Skip to content</span></a>
@@ -252,16 +256,16 @@ if(s.variant==='b'||s.variant==='c')d.setAttribute('data-variant',s.variant);d.c
       <button type="button" role="tab" aria-selected="false" aria-controls="r-log" id="t-rlog">Logcat</button>
     </div>
     <div class="shot-panel" role="tabpanel" id="r-connect" aria-labelledby="t-rconnect">
-      <figure class="shot win tall"><div class="bar"><i></i><i></i><i></i><span>Benz Mirror</span></div><img src="assets/img/ui/connect.webp" width="1120" height="1800" alt="" loading="lazy" decoding="async"><figcaption><span lang="id">Pilih preset kualitas dan nyalakan OBS.</span><span lang="en">Choose a quality preset and turn on OBS.</span></figcaption></figure>
+      <figure class="shot win tall"><div class="bar"><i></i><i></i><i></i><span>Benz Mirror</span></div><img src="assets/img/ui/connect.webp" width="1120" height="1800" alt="Benz Mirror connect screen with quality presets and OBS streaming for an Android phone on a Mac" loading="lazy" decoding="async"><figcaption><span lang="id">Pilih preset kualitas dan nyalakan OBS.</span><span lang="en">Choose a quality preset and turn on OBS.</span></figcaption></figure>
     </div>
     <div class="shot-panel" role="tabpanel" id="r-keymap" aria-labelledby="t-rkeymap" hidden>
-      <figure class="shot win wide"><div class="bar"><i></i><i></i><i></i><span>Keymap</span></div><img src="assets/img/ui/keymap.webp" width="1600" height="582" alt="" loading="lazy" decoding="async"><figcaption><span lang="id">Editor keymap untuk game landscape: seret tiap kontrol, lalu pilih tombolnya.</span><span lang="en">The keymap editor on a landscape game: drag each control, then choose its key.</span></figcaption></figure>
+      <figure class="shot win wide"><div class="bar"><i></i><i></i><i></i><span>Keymap</span></div><img src="assets/img/ui/keymap.webp" width="1600" height="582" alt="Benz Mirror game keymap editor with draggable controls on a landscape Android game" loading="lazy" decoding="async"><figcaption><span lang="id">Editor keymap untuk game landscape: seret tiap kontrol, lalu pilih tombolnya.</span><span lang="en">The keymap editor on a landscape game: drag each control, then choose its key.</span></figcaption></figure>
     </div>
     <div class="shot-panel" role="tabpanel" id="r-keys" aria-labelledby="t-rkeys" hidden>
-      <figure class="shot win"><div class="bar"><i></i><i></i><i></i><span><span lang="id">Pengaturan › Pintasan</span><span lang="en">Settings › Shortcuts</span></span></div><img src="assets/img/ui/shortcuts.webp" width="1100" height="766" alt="" loading="lazy" decoding="async"><figcaption><span lang="id">Setiap pintasan menu bisa diubah.</span><span lang="en">Every menu shortcut can be changed.</span></figcaption></figure>
+      <figure class="shot win"><div class="bar"><i></i><i></i><i></i><span><span lang="id">Pengaturan › Pintasan</span><span lang="en">Settings › Shortcuts</span></span></div><img src="assets/img/ui/shortcuts.webp" width="1100" height="766" alt="Benz Mirror settings page where every menu shortcut can be changed" loading="lazy" decoding="async"><figcaption><span lang="id">Setiap pintasan menu bisa diubah.</span><span lang="en">Every menu shortcut can be changed.</span></figcaption></figure>
     </div>
     <div class="shot-panel" role="tabpanel" id="r-log" aria-labelledby="t-rlog" hidden>
-      <figure class="shot win wide"><div class="bar"><i></i><i></i><i></i><span>Logcat</span></div><img src="assets/img/ui/logcat.webp" width="1400" height="404" alt="" loading="lazy" decoding="async"><figcaption><span lang="id">Crash ditandai sebagai blok yang mudah dikenali.</span><span lang="en">Crashes are marked as blocks that are easy to spot.</span></figcaption></figure>
+      <figure class="shot win wide"><div class="bar"><i></i><i></i><i></i><span>Logcat</span></div><img src="assets/img/ui/logcat.webp" width="1400" height="404" alt="Benz Mirror Logcat viewer on a Mac with Android crashes marked as blocks" loading="lazy" decoding="async"><figcaption><span lang="id">Crash ditandai sebagai blok yang mudah dikenali.</span><span lang="en">Crashes are marked as blocks that are easy to spot.</span></figcaption></figure>
     </div>
   </div>
 </section>
