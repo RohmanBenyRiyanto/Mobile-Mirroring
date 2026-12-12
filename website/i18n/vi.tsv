@@ -131,7 +131,7 @@
 131	Có gì được cài lên điện thoại không?
 132	Không có ứng dụng nào được cài. Benz Mirror đẩy máy chủ scrcpy lên và chạy tạm thời qua adb. Mã kiểm tra của máy chủ được cố định và kiểm tra trước mỗi lần đẩy. Một số tệp phụ nhỏ cũng được đưa vào /data/local/tmp (trình hỗ trợ bộ nhớ tạm và, chỉ khi bạn dùng chế độ xem ứng dụng debug, các tệp profiler của Android Studio).
 133	Dữ liệu của tôi có rời khỏi máy tính không?
-134	Kết nối với điện thoại và luồng OBS chỉ lắng nghe trên <code>127.0.0.1</code>. Bộ nhớ tạm không bao giờ tự đồng bộ, chỉ khi bạn yêu cầu.
+134	Kết nối với điện thoại và luồng OBS chỉ lắng nghe trên <code>127.0.0.1</code>. Những gì bạn sao chép trên điện thoại cũng được sao chép vào bộ nhớ tạm của Mac, và bạn có thể tắt trong Cài đặt. Khi mở, ứng dụng hỏi GitHub xem có phiên bản mới hơn không; GitHub chỉ thấy yêu cầu đó.
 135	Vì sao macOS hiện cảnh báo?
 136	Ứng dụng được ký ad-hoc thay vì bằng Developer ID và chưa được công chứng. Nghĩa là Apple chưa kiểm tra nó.
 137	Sau khi cập nhật có phải cho phép lại không?

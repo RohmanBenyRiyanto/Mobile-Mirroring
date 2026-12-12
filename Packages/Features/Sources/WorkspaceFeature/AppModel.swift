@@ -282,6 +282,7 @@ public final class AppModel: ObservableObject {
             return self.loadKeymap(id: id, for: session, announce: false)
         }
         session.onEnded = { [weak self] session, reason in self?.remove(session, reason: reason) }
+        Task { await loadInstalledApps() }
 
         launch = .launching
         pendingSession = session
@@ -457,6 +458,7 @@ public final class AppModel: ObservableObject {
     public var videoSize: CGSize { active?.videoSize ?? CGSize(width: 9, height: 16) }
     public var stats: StreamStatistics.Snapshot { active?.stats ?? StreamStatistics.Snapshot() }
     public var streamViewerCount: Int { active?.streamViewerCount ?? 0 }
+    public var looksProtected: Bool { active?.looksProtected ?? false }
     public var deviceInfo: DeviceInfo? { active?.deviceInfo }
     public var isRecording: Bool { active?.isRecording ?? false }
     public var recordingStartedAt: Date? { active?.recordingStartedAt }

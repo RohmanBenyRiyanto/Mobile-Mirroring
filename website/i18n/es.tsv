@@ -131,7 +131,7 @@
 131	¿Se instala algo en el teléfono?
 132	No se instala ninguna app. Benz Mirror envía el servidor scrcpy y lo ejecuta temporalmente con adb. La suma de verificación del servidor está fijada y se comprueba antes de cada envío. También se copian pequeños archivos auxiliares a /data/local/tmp (un asistente del portapapeles y, solo si usas la vista de app de depuración, archivos del profiler de Android Studio).
 133	¿Salen mis datos de mi ordenador?
-134	El enlace con el teléfono y la transmisión a OBS escuchan solo en <code>127.0.0.1</code>. El portapapeles nunca se sincroniza solo, únicamente cuando lo pides.
+134	El enlace con el teléfono y la transmisión a OBS escuchan solo en <code>127.0.0.1</code>. Lo que copias en el teléfono también se copia al portapapeles del Mac, y puedes desactivarlo en Ajustes. Cuando la app se abre, pregunta a GitHub si hay una versión más reciente; GitHub solo ve esa petición.
 135	¿Por qué macOS muestra un aviso?
 136	La app está firmada ad-hoc en lugar de con un Developer ID y no está notarizada. Eso significa que Apple no la ha revisado.
 137	¿Debo permitirla de nuevo tras una actualización?

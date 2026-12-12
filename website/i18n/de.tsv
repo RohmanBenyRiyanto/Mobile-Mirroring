@@ -131,7 +131,7 @@
 131	Wird etwas auf dem Handy installiert?
 132	Es wird keine App installiert. Benz Mirror überträgt den scrcpy-Server und führt ihn vorübergehend über adb aus. Die Prüfsumme des Servers ist fest hinterlegt und wird vor jeder Übertragung geprüft. Kleine Hilfsdateien landen außerdem in /data/local/tmp (ein Zwischenablage-Helfer und, nur wenn du die Debug-App-Ansicht nutzt, Profiler-Dateien von Android Studio).
 133	Verlassen meine Daten meinen Rechner?
-134	Die Handy-Verbindung und der OBS-Stream hören nur auf <code>127.0.0.1</code>. Die Zwischenablage wird nie von selbst synchronisiert, nur auf deinen Wunsch.
+134	Die Handy-Verbindung und der OBS-Stream hören nur auf <code>127.0.0.1</code>. Was du auf dem Handy kopierst, wird auch in die Zwischenablage des Mac kopiert, und du kannst das in den Einstellungen ausschalten. Beim Öffnen fragt die App bei GitHub nach, ob es eine neuere Version gibt; GitHub sieht nur diese Anfrage.
 135	Warum zeigt macOS eine Warnung?
 136	Die App ist ad hoc statt mit einer Developer ID signiert und nicht notarisiert. Das heißt, Apple hat sie nicht geprüft.
 137	Muss ich sie nach einem Update erneut erlauben?

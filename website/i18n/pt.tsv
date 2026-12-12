@@ -131,7 +131,7 @@
 131	Algo é instalado no celular?
 132	Nenhum app é instalado. O Benz Mirror envia o servidor scrcpy e o executa temporariamente via adb. A soma de verificação do servidor é fixa e conferida antes de cada envio. Pequenos arquivos auxiliares também vão para /data/local/tmp (um auxiliar da área de transferência e, só se você usar a visão de app de debug, arquivos do profiler do Android Studio).
 133	Meus dados saem do meu computador?
-134	A ligação com o celular e a transmissão para o OBS escutam apenas em <code>127.0.0.1</code>. A área de transferência nunca sincroniza sozinha, só quando você pede.
+134	A ligação com o celular e a transmissão para o OBS escutam apenas em <code>127.0.0.1</code>. O que você copia no celular também é copiado para a área de transferência do Mac, e você pode desativar isso nos Ajustes. Quando o app abre, ele pergunta ao GitHub se existe uma versão mais recente; o GitHub vê apenas essa solicitação.
 135	Por que o macOS mostra um aviso?
 136	O app é assinado ad-hoc em vez de com um Developer ID e não é notarizado. Isso significa que a Apple não o verificou.
 137	Preciso permitir de novo após uma atualização?

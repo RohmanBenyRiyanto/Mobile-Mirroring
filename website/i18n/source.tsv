@@ -132,7 +132,7 @@
 131	Is anything installed on the phone?
 132	No app is installed. Benz Mirror pushes the scrcpy server and runs it temporarily through adb. The server's checksum is pinned and checked before each push. Small helper files also go to /data/local/tmp (a clipboard helper, and Android Studio's profiler files only if you use the debug-app view).
 133	Does my data leave my computer?
-134	The phone link and the OBS stream listen only on <code>127.0.0.1</code>. The clipboard never syncs by itself, only when you ask.
+134	The phone link and the OBS stream listen only on <code>127.0.0.1</code>. What you copy on the phone is also copied to the Mac clipboard, and you can turn that off in Settings. When the app opens, it asks GitHub whether a newer version exists; GitHub sees only that request.
 135	Why does macOS show a warning?
 136	The app is signed ad-hoc rather than with a Developer ID, and is not notarized. That means Apple has not checked it.
 137	Do I need to allow it again after an update?

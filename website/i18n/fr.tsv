@@ -131,7 +131,7 @@
 131	Quelque chose est-il installé sur le téléphone ?
 132	Aucune app n'est installée. Benz Mirror envoie le serveur scrcpy et l'exécute temporairement via adb. La somme de contrôle du serveur est épinglée et vérifiée avant chaque envoi. De petits fichiers auxiliaires vont aussi dans /data/local/tmp (un assistant de presse-papiers et, seulement si vous utilisez la vue d'app de débogage, des fichiers du profileur d'Android Studio).
 133	Mes données quittent-elles mon ordinateur ?
-134	Le lien avec le téléphone et le flux OBS n'écoutent que sur <code>127.0.0.1</code>. Le presse-papiers ne se synchronise jamais tout seul, seulement à votre demande.
+134	Le lien avec le téléphone et le flux OBS n'écoutent que sur <code>127.0.0.1</code>. Ce que vous copiez sur le téléphone est aussi copié dans le presse-papiers du Mac, et vous pouvez le désactiver dans Réglages. À l'ouverture, l'app demande à GitHub s'il existe une version plus récente ; GitHub ne voit que cette requête.
 135	Pourquoi macOS affiche-t-il un avertissement ?
 136	L'app est signée ad hoc plutôt qu'avec un Developer ID, et n'est pas notariée. Apple ne l'a donc pas vérifiée.
 137	Dois-je l'autoriser de nouveau après une mise à jour ?

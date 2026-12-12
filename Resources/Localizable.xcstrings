@@ -70384,6 +70384,89 @@
           }
         }
       }
+    },
+    "The picture has been black for a while. Some apps, such as Netflix, block mirroring to protect their video. If the phone's screen is off, wake it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The picture has been black for a while. Some apps, such as Netflix, block mirroring to protect their video. If the phone's screen is off, wake it."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gambarnya hitam cukup lama. Beberapa aplikasi, seperti Netflix, memblokir mirroring untuk melindungi videonya. Kalau layar ponsel mati, nyalakan dulu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La imagen lleva un rato en negro. Algunas apps, como Netflix, bloquean el mirroring para proteger su vídeo. Si la pantalla del teléfono está apagada, enciéndela."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’image est noire depuis un moment. Certaines apps, comme Netflix, bloquent la recopie pour protéger leur vidéo. Si l’écran du téléphone est éteint, allumez-le."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Bild ist schon eine Weile schwarz. Manche Apps wie Netflix blockieren die Spiegelung, um ihr Video zu schützen. Ist der Telefonbildschirm aus, schalte ihn ein."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A imagem está preta há algum tempo. Alguns apps, como a Netflix, bloqueiam o espelhamento para proteger o vídeo. Se a tela do celular estiver apagada, acenda-a."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面已经黑了一段时间。部分应用（例如 Netflix）会为了保护视频而阻止镜像。如果手机屏幕已关闭，请先唤醒它。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "しばらく画面が真っ黒です。Netflix などの一部のアプリは、映像を保護するためミラーリングをブロックします。スマートフォンの画面がオフなら、点灯してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면이 한동안 검게 나옵니다. Netflix 같은 일부 앱은 영상을 보호하기 위해 미러링을 차단합니다. 휴대폰 화면이 꺼져 있다면 켜 주세요."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изображение уже некоторое время чёрное. Некоторые приложения, например Netflix, блокируют зеркалирование, чтобы защитить своё видео. Если экран телефона выключен, включите его."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntü bir süredir siyah. Netflix gibi bazı uygulamalar videolarını korumak için yansıtmayı engeller. Telefonun ekranı kapalıysa aç."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’immagine è nera da un po’. Alcune app, come Netflix, bloccano la duplicazione per proteggere i propri video. Se lo schermo del telefono è spento, accendilo."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hình ảnh đã đen một lúc. Một số ứng dụng, như Netflix, chặn việc phản chiếu để bảo vệ video của họ. Nếu màn hình điện thoại đang tắt, hãy bật nó lên."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

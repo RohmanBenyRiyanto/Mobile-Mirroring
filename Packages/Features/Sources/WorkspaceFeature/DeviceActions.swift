@@ -155,6 +155,12 @@ extension AppModel {
         guard let adb, let serial = targetSerial else { return }
         isLoadingApps = true
         defer { isLoadingApps = false }
+        await Task.detached {
+            guard let jar = try? ServerBundle.verifiedURL(),
+                  (try? adb.run(["-s", serial, "push", jar.path, InstalledApps.labelsRemotePath], timeout: 60)) != nil,
+                  let output = try? adb.run(["-s", serial, "shell"] + InstalledApps.labelsCommand(version: ServerBundle.version), timeout: 30) else { return }
+            AppLabels.learn(InstalledApps.parseLabels(String(decoding: output, as: UTF8.self)))
+        }.value
         let apps = await Task.detached { () -> [AppChoice] in
             func run(_ command: String) -> String { (try? String(decoding: adb.run(["-s", serial, "shell", command + "; true"], timeout: 15), as: UTF8.self)) ?? "" }
             return InstalledApps.parse(launchableOutput: run(InstalledApps.launchableCommand), recentsOutput: run(InstalledApps.recentsCommand))

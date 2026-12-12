@@ -131,7 +131,7 @@
 131	Telefona bir şey kuruluyor mu?
 132	Hiçbir uygulama kurulmaz. Benz Mirror scrcpy sunucusunu gönderir ve adb ile geçici olarak çalıştırır. Sunucunun sağlama toplamı sabitlenmiştir ve her gönderimden önce denetlenir. /data/local/tmp'ye küçük yardımcı dosyalar da konur (bir pano yardımcısı ve yalnızca hata ayıklama uygulaması görünümünü kullanırsanız Android Studio profil oluşturucu dosyaları).
 133	Verilerim bilgisayarımdan çıkıyor mu?
-134	Telefon bağlantısı ve OBS akışı yalnızca <code>127.0.0.1</code> üzerinde dinler. Pano kendiliğinden eşitlenmez, yalnızca siz isteyince.
+134	Telefon bağlantısı ve OBS akışı yalnızca <code>127.0.0.1</code> üzerinde dinler. Telefonda kopyaladığınız şey Mac panosuna da kopyalanır; bunu Ayarlar'dan kapatabilirsiniz. Uygulama açıldığında GitHub'a daha yeni bir sürüm olup olmadığını sorar; GitHub yalnızca bu isteği görür.
 135	macOS neden uyarı gösteriyor?
 136	Uygulama bir Developer ID yerine ad-hoc imzalıdır ve noter onaylı değildir. Yani Apple onu denetlememiştir.
 137	Güncellemeden sonra yeniden izin vermem gerekir mi?

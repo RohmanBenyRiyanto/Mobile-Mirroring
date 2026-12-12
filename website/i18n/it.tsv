@@ -131,7 +131,7 @@
 131	Viene installato qualcosa sul telefono?
 132	Non viene installata nessuna app. Benz Mirror invia il server scrcpy e lo esegue temporaneamente tramite adb. Il checksum del server è fissato e verificato prima di ogni invio. Piccoli file di supporto vanno anche in /data/local/tmp (un helper per gli appunti e, solo se usi la vista dell'app di debug, i file del profiler di Android Studio).
 133	I miei dati escono dal mio computer?
-134	Il collegamento al telefono e il flusso OBS ascoltano solo su <code>127.0.0.1</code>. Gli appunti non si sincronizzano mai da soli, solo quando lo chiedi.
+134	Il collegamento al telefono e il flusso OBS ascoltano solo su <code>127.0.0.1</code>. Ciò che copi sul telefono viene copiato anche negli appunti del Mac, e puoi disattivarlo in Impostazioni. All'apertura l'app chiede a GitHub se esiste una versione più recente; GitHub vede solo quella richiesta.
 135	Perché macOS mostra un avviso?
 136	L'app è firmata ad-hoc invece che con un Developer ID e non è notarizzata. Significa che Apple non l'ha controllata.
 137	Devo consentirla di nuovo dopo un aggiornamento?

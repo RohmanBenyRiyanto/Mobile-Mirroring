@@ -22,6 +22,8 @@ public final class DeviceSession: ObservableObject {
     @Published public private(set) var deviceName = ""
     @Published public private(set) var videoSize = CGSize(width: 9, height: 16)
     public var wantsStats = false
+    @Published public private(set) var looksProtected = false
+    private var blackWatch = BlackScreenWatch()
     @Published public private(set) var stats = StreamStatistics.Snapshot()
     @Published public private(set) var streamViewerCount = 0
     @Published public private(set) var deviceInfo: DeviceInfo?
@@ -270,11 +272,17 @@ public final class DeviceSession: ObservableObject {
             if !hasEnded { deviceInfo = info }
         }
 
+        scrcpy.decoder.setBlackFrameHandler { [weak self] black in
+            Task { @MainActor in self?.blackWatch.record(isBlack: black, at: Date()) }
+        }
+
         statsTask?.cancel()
         statsTask = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
                 guard let self else { return }
+                let protected = !settings.turnScreenOffOnStart && blackWatch.isFlagged(at: Date())
+                if protected != looksProtected { looksProtected = protected }
                 guard wantsStats else { continue }
                 stats = scrcpy.statistics.snapshot()
                 streamViewerCount = scrcpy.streamViewerCount
@@ -288,6 +296,9 @@ public final class DeviceSession: ObservableObject {
         keymap.isEnabled = false
         inspector.setOn(false)
         design.reset()
+        scrcpy.decoder.setBlackFrameHandler(nil)
+        blackWatch.reset()
+        looksProtected = false
         statsTask?.cancel()
         keyboardTask?.cancel()
         keyboardTask = nil
