@@ -1,0 +1,101 @@
+{
+  "format": "benzmirror.profile",
+  "id": "efootball",
+  "kind": "keymap",
+  "modified": "2026-11-30T16:02:23Z",
+  "name": "eFootball (draft)",
+  "payload": {
+    "elements": [
+      {
+        "action": {
+          "joystick": {
+            "down": 1,
+            "left": 0,
+            "radius": 0.16,
+            "response": 0.0,
+            "right": 2,
+            "up": 13
+          }
+        },
+        "id": "57EF4172-8D27-4578-A5E6-EC88FA2C510A",
+        "label": "Move",
+        "position": {
+          "x": 0.14,
+          "y": 0.72
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 38,
+            "mode": "tap"
+          }
+        },
+        "id": "6C7FBA69-9C94-4801-A17E-291DB91444D9",
+        "label": "Pass",
+        "position": {
+          "x": 0.8,
+          "y": 0.72
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 40,
+            "mode": "tap"
+          }
+        },
+        "id": "7FC67ACE-BE59-4B01-B45C-4036D10016A1",
+        "label": "Through pass",
+        "position": {
+          "x": 0.88,
+          "y": 0.58
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 37,
+            "mode": "tap"
+          }
+        },
+        "id": "CB1DCA0E-34AE-4F63-8955-98ACD6B599D9",
+        "label": "Shoot",
+        "position": {
+          "x": 0.95,
+          "y": 0.76
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 34,
+            "mode": "tap"
+          }
+        },
+        "id": "ABD5FA2D-AA2B-4B31-8192-58E0B654A10B",
+        "label": "Cross / lob",
+        "position": {
+          "x": 0.87,
+          "y": 0.88
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 56,
+            "mode": "hold"
+          }
+        },
+        "id": "D424F487-E9C5-4E1D-89CB-F400B1DB840F",
+        "label": "Sprint",
+        "position": {
+          "x": 0.7,
+          "y": 0.86
+        }
+      }
+    ],
+    "package": "jp.konami.pesam"
+  },
+  "version": 1
+}

@@ -1,7 +1,5 @@
 # Benz Mirror
 
-> **Beta.** This is a beta (0.1.0 beta 2). It has been tried mostly on one phone, so expect rough edges, and please report what you find.
-
 Benz Mirror shows your Android phone on your Mac and lets you control it with the mouse and keyboard. You can play games with keyboard mappings, record the screen, stream to OBS, and (for app developers) look at logs, databases and network calls. Nothing is installed as an app on the phone.
 
 Website: <https://rohmanbenyriyanto.github.io/Mobile-Mirroring/>
@@ -18,10 +16,10 @@ Website: <https://rohmanbenyriyanto.github.io/Mobile-Mirroring/>
 
 1. Download `Benz-Mirror-<version>.dmg` from the Releases page, open it and drag **Benz Mirror** to Applications.
 2. Install `adb` once: `brew install android-platform-tools`.
-3. The first time, macOS blocks the app because it is not notarized. Try to open it once, then go to System Settings → Privacy & Security and choose **Open Anyway** (on macOS 14 you can also right-click the app → **Open**). This is needed only once.
+3. The first time, macOS blocks the app because it is not notarized. Try to open it once, then go to System Settings → Privacy & Security and choose **Open Anyway**. This is needed only once.
 4. Turn on USB debugging on the phone and plug it in. The welcome screen walks you through it.
 
-Needs a Mac with Apple Silicon (M1 or later) running macOS 14 or later (the full Liquid Glass look needs macOS 26 or later) and an Android phone with Android 5.0 or later (sound needs Android 11 or later).
+Needs a Mac with Apple Silicon (M1 or later) running macOS 15 or later (the full Liquid Glass look needs macOS 26 or later) and an Android phone with Android 5.0 or later (sound needs Android 11 or later).
 
 ## What it does
 
@@ -86,11 +84,11 @@ Keymaps are shared as `.benzkeymap` files: export one, send it, and import it wi
 ## Privacy and safety
 
 - The app collects nothing and sends nothing to anyone. It talks to your phone through `adb`.
-- Streams and links stay on your own Mac (`127.0.0.1`). The clipboard is never copied by itself, only when you ask.
+- Streams and links stay on your own Mac (`127.0.0.1`). When it opens, and when you choose Check for Updates, the app asks GitHub whether there is a newer release. A new version is downloaded only when you click, checked against the published SHA-256, and installed by you. What you copy on the phone is also copied to the Mac clipboard (turn this off in Settings > Input > Clipboard if you copy passwords). Pasting from the Mac to the phone only happens when you press ⌘V in the mirror window.
 - Small helper files are placed in `/data/local/tmp` on the phone while you use the app. Files you paste wait in `Download/Benz Mirror Paste` until the session ends.
 - The phone's own settings that the app changes (proxy, Do Not Disturb, quick toggles) are put back when you disconnect, or the next time you connect if the app was closed unexpectedly.
 
-## Beta notes
+## Tested on
 
 - Tested so far on a Samsung Galaxy S23 (Android 17). Other phones and Android versions are not verified yet.
 - Third-party licences are in Settings › About › Licenses.

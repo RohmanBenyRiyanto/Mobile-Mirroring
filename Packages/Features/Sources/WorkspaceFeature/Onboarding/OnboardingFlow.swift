@@ -9,7 +9,13 @@ struct OnboardingFlow: Equatable {
         case ready(name: String, serial: String)
     }
 
+    enum Dot: Equatable { case done, current, upcoming }
+
     var step = Step.developerOptions
+
+    var dots: [Dot] {
+        Step.allCases.map { $0.rawValue < step.rawValue ? .done : ($0 == step ? .current : .upcoming) }
+    }
 
     var isFirst: Bool { step == .developerOptions }
     var isLast: Bool { step == .allowMac }

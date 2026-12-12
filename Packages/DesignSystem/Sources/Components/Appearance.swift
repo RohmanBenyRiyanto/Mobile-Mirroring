@@ -10,7 +10,7 @@ public struct AppearanceSettings: Codable, Equatable {
 
     public enum Accent: String, Codable, CaseIterable, Identifiable {
         case system
-        case benzBlue
+        case custom
         public var id: String { rawValue }
     }
 
@@ -30,12 +30,16 @@ public struct AppearanceSettings: Codable, Equatable {
 
     public var mode = Mode.system
     public var accent = Accent.system
+    public var customAccentHex = AppearanceSettings.defaultAccentHex
     public var surface = SurfaceMode.automatic
     public var dockIcon = DockIcon.standard
 
-    public init(mode: Mode = .system, accent: Accent = .system, surface: SurfaceMode = .automatic, dockIcon: DockIcon = .standard) {
+    public static let defaultAccentHex = "#1e6ef4"
+
+    public init(mode: Mode = .system, accent: Accent = .system, customAccentHex: String = AppearanceSettings.defaultAccentHex, surface: SurfaceMode = .automatic, dockIcon: DockIcon = .standard) {
         self.mode = mode
         self.accent = accent
+        self.customAccentHex = customAccentHex
         self.surface = surface
         self.dockIcon = dockIcon
     }
@@ -43,13 +47,26 @@ public struct AppearanceSettings: Codable, Equatable {
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         mode = (try? values.decodeIfPresent(Mode.self, forKey: .mode)) ?? .system
-        accent = (try? values.decodeIfPresent(Accent.self, forKey: .accent)) ?? .system
+        let storedAccent = (try? values.decodeIfPresent(String.self, forKey: .accent)) ?? nil
+        accent = storedAccent == "benzBlue" ? .custom : (storedAccent.flatMap(Accent.init(rawValue:)) ?? .system)
+        customAccentHex = ((try? values.decodeIfPresent(String.self, forKey: .customAccentHex)) ?? nil) ?? Self.defaultAccentHex
         surface = (try? values.decodeIfPresent(SurfaceMode.self, forKey: .surface)) ?? .automatic
         dockIcon = (try? values.decodeIfPresent(DockIcon.self, forKey: .dockIcon)) ?? .standard
     }
 
     public var accentColor: Color? {
-        accent == .benzBlue ? Color(hex: "#1e6ef4") : nil
+        accent == .custom ? Color(hex: customAccentHex) : nil
+    }
+
+    public var customAccent: Color {
+        get { Color(hex: customAccentHex) }
+        set { customAccentHex = Self.hex(of: newValue) }
+    }
+
+    static func hex(of color: Color) -> String {
+        let value = NSColor(color).usingColorSpace(.sRGB) ?? NSColor(srgbRed: 0.118, green: 0.431, blue: 0.957, alpha: 1)
+        func byte(_ component: CGFloat) -> Int { Int((min(max(component, 0), 1) * 255).rounded()) }
+        return String(format: "#%02x%02x%02x", byte(value.redComponent), byte(value.greenComponent), byte(value.blueComponent))
     }
 
     public var colorScheme: ColorScheme? {

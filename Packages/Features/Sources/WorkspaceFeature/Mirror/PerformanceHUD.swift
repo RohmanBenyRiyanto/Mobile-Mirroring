@@ -97,7 +97,7 @@ struct PerformancePanel: View {
                     PlainRow {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Performance").font(Theme.Font.headline)
-                            Text(monitor.package ?? String(localized: "Waiting for an app")).font(Theme.Font.monoCaption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+                            Text(monitor.package.map { InstalledApps.displayName(for: $0) } ?? String(localized: "Waiting for an app")).font(Theme.Font.monoCaption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                         }
                     }
                 }

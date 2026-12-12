@@ -77,7 +77,7 @@
 77	Suche nach der neuesten Version…
 78	Release-Seite öffnen
 79	Andere Versionen
-80	macOS 14 oder neuer, auf einem Apple-Silicon-Mac (M1 oder neuer). Der volle Liquid-Glass-Look braucht macOS 26 oder neuer.
+80	macOS 15 oder neuer, auf einem Apple-Silicon-Mac (M1 oder neuer). Der volle Liquid-Glass-Look braucht macOS 26 oder neuer.
 81	Handy
 82	Android 5.0 oder neuer mit USB-Debugging. Ton braucht Android 11+.
 83	Android platform-tools auf dem Mac installiert.
@@ -131,7 +131,7 @@
 131	Wird etwas auf dem Handy installiert?
 132	Es wird keine App installiert. Benz Mirror überträgt den scrcpy-Server und führt ihn vorübergehend über adb aus. Die Prüfsumme des Servers ist fest hinterlegt und wird vor jeder Übertragung geprüft. Kleine Hilfsdateien landen außerdem in /data/local/tmp (ein Zwischenablage-Helfer und, nur wenn du die Debug-App-Ansicht nutzt, Profiler-Dateien von Android Studio).
 133	Verlassen meine Daten meinen Rechner?
-134	Die Handy-Verbindung und der OBS-Stream hören nur auf <code>127.0.0.1</code>. Die Zwischenablage wird nie von selbst synchronisiert, nur auf deinen Wunsch.
+134	Die Handy-Verbindung und der OBS-Stream hören nur auf <code>127.0.0.1</code>. Was du auf dem Handy kopierst, wird auch in die Zwischenablage des Mac kopiert, und du kannst das in den Einstellungen ausschalten. Beim Öffnen fragt die App bei GitHub nach, ob es eine neuere Version gibt; GitHub sieht nur diese Anfrage.
 135	Warum zeigt macOS eine Warnung?
 136	Die App ist ad hoc statt mit einer Developer ID signiert und nicht notarisiert. Das heißt, Apple hat sie nicht geprüft.
 137	Muss ich sie nach einem Update erneut erlauben?

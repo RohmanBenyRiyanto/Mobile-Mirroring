@@ -9,6 +9,18 @@ The website reads this file. One section per version, newest first:
 The number must match the release tag without "v" (tag v0.2.0 -> 0.2.0). Add the date when you release.
 -->
 
+## [1.0.0] - 2026-12-12
+
+First stable release.
+
+- Check for updates when the app opens and from Benz Mirror > Check for Updates. A new version is downloaded only when you click, and it is checked against the published SHA-256.
+- A warning when the picture stays black because an app such as Netflix blocks mirroring.
+- Every app list (Separate Display, Keymap, Database, Logcat, Traffic) now shows the app names you read on the phone instead of package names.
+- Phone clipboard sync to the Mac is on by default, and can be turned off in Settings > Input > Clipboard.
+- Back, Home and Recents sit at the bottom of the control rail in every mode.
+- The Settings window can be resized, and long rows wrap.
+- The website FAQ now describes the clipboard sync and the update check, in all 13 languages.
+
 ## [0.1.0-beta.2] - 2026-11-30
 
 - Gaming mode: Armoury-style HUD with real frame rate, CPU temperature and per-game memory, opacity setting, and a keymap that pauses while the phone keyboard is open.

@@ -1,0 +1,172 @@
+{
+  "format": "benzmirror.profile",
+  "id": "genshin-impact",
+  "kind": "keymap",
+  "modified": "2026-11-30T16:02:23Z",
+  "name": "Genshin Impact (draft)",
+  "payload": {
+    "elements": [
+      {
+        "action": {
+          "joystick": {
+            "down": 1,
+            "left": 0,
+            "radius": 0.16,
+            "response": 0.0,
+            "right": 2,
+            "up": 13
+          }
+        },
+        "id": "92F1E0F3-B255-4B0D-9769-F0F2044C80F7",
+        "label": "Move",
+        "position": {
+          "x": 0.14,
+          "y": 0.72
+        }
+      },
+      {
+        "action": {
+          "aim": {
+            "radius": 0.4,
+            "sensitivity": 4.0,
+            "toggleKey": 50
+          }
+        },
+        "id": "579C5DC8-FCFD-4A0C-BE08-298F95FE5508",
+        "label": "Look around",
+        "position": {
+          "x": 0.72,
+          "y": 0.45
+        }
+      },
+      {
+        "action": {
+          "mouseButton": {
+            "button": 0,
+            "mode": "tap"
+          }
+        },
+        "id": "71744644-93E4-4820-A6A5-B3E42D0642D4",
+        "label": "Attack",
+        "position": {
+          "x": 0.88,
+          "y": 0.76
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 14,
+            "mode": "tap"
+          }
+        },
+        "id": "065EF64E-510C-4BBB-B007-B1C5D94CD8F6",
+        "label": "Elemental skill",
+        "position": {
+          "x": 0.77,
+          "y": 0.84
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 12,
+            "mode": "tap"
+          }
+        },
+        "id": "5D2128AA-F0F8-4FB1-BDFB-F3149D5095A6",
+        "label": "Elemental burst",
+        "position": {
+          "x": 0.93,
+          "y": 0.56
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 49,
+            "mode": "tap"
+          }
+        },
+        "id": "6F3A7586-8422-4EFE-8C72-19A7B60991F5",
+        "label": "Jump",
+        "position": {
+          "x": 0.94,
+          "y": 0.88
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 56,
+            "mode": "hold"
+          }
+        },
+        "id": "C20C7D25-9A00-4E80-BD5C-57D89BD54AAB",
+        "label": "Sprint",
+        "position": {
+          "x": 0.8,
+          "y": 0.64
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 18,
+            "mode": "tap"
+          }
+        },
+        "id": "9DB1B7F6-4E32-4CF4-AEE9-F039518CC1D7",
+        "label": "Character 1",
+        "position": {
+          "x": 0.97,
+          "y": 0.26
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 19,
+            "mode": "tap"
+          }
+        },
+        "id": "DD1AEC20-F0A9-42B0-BDBA-B715C48FC579",
+        "label": "Character 2",
+        "position": {
+          "x": 0.97,
+          "y": 0.36
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 20,
+            "mode": "tap"
+          }
+        },
+        "id": "46D51221-B32E-4B9A-A5FB-E6B19A800C54",
+        "label": "Character 3",
+        "position": {
+          "x": 0.97,
+          "y": 0.46
+        }
+      },
+      {
+        "action": {
+          "button": {
+            "key": 21,
+            "mode": "tap"
+          }
+        },
+        "id": "84933AD6-30DB-4ABF-B508-1950AE12FB06",
+        "label": "Character 4",
+        "position": {
+          "x": 0.97,
+          "y": 0.56
+        }
+      }
+    ],
+    "package": "com.miHoYo.GenshinImpact"
+  },
+  "version": 1
+}

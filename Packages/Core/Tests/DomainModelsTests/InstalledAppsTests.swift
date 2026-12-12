@@ -42,4 +42,25 @@ final class InstalledAppsTests: XCTestCase {
     func testGarbageLinesAreIgnored() {
         XCTAssertTrue(InstalledApps.parse(launchableOutput: "Error: nothing\nbad line with spaces/x", recentsOutput: "").isEmpty)
     }
+
+    func testParsesTheRealAppNamesTheServerPrints() {
+        let output = """
+        [server] INFO: Device: [samsung] samsung SM-S911B (Android 17)
+        [server] INFO: List of apps:
+         * Google Play Store              com.android.vending
+         - Spotify                        com.spotify.music
+         * Koneksi ke Windows             com.microsoft.appmanager
+        """
+        let labels = InstalledApps.parseLabels(output)
+        XCTAssertEqual(labels["com.android.vending"], "Google Play Store")
+        XCTAssertEqual(labels["com.spotify.music"], "Spotify")
+        XCTAssertEqual(labels["com.microsoft.appmanager"], "Koneksi ke Windows")
+        XCTAssertEqual(labels.count, 3)
+    }
+
+    func testALearnedNameBeatsTheGuessFromThePackage() {
+        XCTAssertEqual(InstalledApps.displayName(for: "com.labeltest.music"), "Music")
+        AppLabels.learn(["com.labeltest.music": "Spotify"])
+        XCTAssertEqual(InstalledApps.displayName(for: "com.labeltest.music"), "Spotify")
+    }
 }

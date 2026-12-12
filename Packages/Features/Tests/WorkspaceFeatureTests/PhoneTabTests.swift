@@ -45,6 +45,34 @@ final class ExampleKeymapTests: XCTestCase {
     }
 }
 
+final class DraftGameKeymapTests: XCTestCase {
+    private static let ids = ["mobile-legends", "honor-of-kings", "pubg-mobile", "free-fire", "free-fire-max", "cod-mobile", "efootball", "genshin-impact"]
+
+    func testEveryDraftHasAGamePackageUniqueKeysAndSaysItIsADraft() throws {
+        let store = try ProfileStore<Keymap>(kind: "keymap", root: FileManager.default.temporaryDirectory.appendingPathComponent("drafts-\(UUID().uuidString)"))
+        var packages = Set<String>()
+        for id in Self.ids {
+            let profile = try store.inspect(Data(contentsOf: projectFile("Resources/DefaultKeymaps/\(id).benzkeymap")))
+            let keymap = try profile.payload.validated()
+            let package = try XCTUnwrap(keymap.package, id)
+            XCTAssertTrue(packages.insert(package).inserted, "\(id) shares a package with another keymap")
+            XCTAssertTrue(profile.name.hasSuffix("(draft)"), "\(id) must say it is not measured")
+            let keys = keymap.elements.flatMap { $0.keys }
+            XCTAssertEqual(keys.count, Set(keys).count, "\(id) uses a key twice")
+            XCTAssertTrue(keymap.elements.allSatisfy { (0...1).contains($0.position.x) && (0...1).contains($0.position.y) }, id)
+        }
+    }
+
+    func testMobasMoveWithWASDAndAimSkillsWithTheMouse() throws {
+        let store = try ProfileStore<Keymap>(kind: "keymap", root: FileManager.default.temporaryDirectory.appendingPathComponent("moba-\(UUID().uuidString)"))
+        for id in ["mobile-legends", "honor-of-kings"] {
+            let keymap = try store.inspect(Data(contentsOf: projectFile("Resources/DefaultKeymaps/\(id).benzkeymap"))).payload
+            XCTAssertEqual(keymap.elements.filter { if case .joystick = $0.action { return true } else { return false } }.count, 1, id)
+            XCTAssertEqual(keymap.elements.filter { if case .skillShot = $0.action { return true } else { return false } }.count, 3, id)
+        }
+    }
+}
+
 @MainActor
 final class BundledKeymapSeedTests: XCTestCase {
     func testSeededOnceAndNeverRestoredAfterDeletion() throws {

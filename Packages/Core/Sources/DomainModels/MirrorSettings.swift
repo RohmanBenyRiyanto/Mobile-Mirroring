@@ -129,6 +129,7 @@ public struct MirrorSettings: Equatable, Codable {
     public var showTouches = false
     public var stayAwake = false
     public var turnScreenOffOnStart = false
+    public var encoderOptions: [String] = []
     public var autoKeymap = true
     public var autoEnableKeymap = true
     public var obsStreamEnabled = false
@@ -145,6 +146,13 @@ public struct MirrorSettings: Equatable, Codable {
     public var pauseKeymapForKeyboard = true
     public var screenshotFolder: String?
     public var recordingFolder: String?
+    public var captureDestination = CaptureDestination.mac
+    public var screenshotFormat = ScreenshotFormat.png
+    public var screenshotJPEGQuality = 0.9
+    public var previewScreenshots = true
+    public var screenshotClipboard = CaptureClipboard.none
+    public var copyTarget = CopyTarget.both
+    public var syncPhoneClipboard = true
 
     private enum LegacyKeys: String, CodingKey { case scrollSpeed, reverseScroll }
 
@@ -171,6 +179,7 @@ public struct MirrorSettings: Equatable, Codable {
         showTouches = try values.decodeIfPresent(Bool.self, forKey: .showTouches) ?? defaults.showTouches
         stayAwake = try values.decodeIfPresent(Bool.self, forKey: .stayAwake) ?? defaults.stayAwake
         turnScreenOffOnStart = try values.decodeIfPresent(Bool.self, forKey: .turnScreenOffOnStart) ?? defaults.turnScreenOffOnStart
+        encoderOptions = (try values.decodeIfPresent([String].self, forKey: .encoderOptions) ?? defaults.encoderOptions).filter(Self.isValidEncoderOption)
         autoKeymap = try values.decodeIfPresent(Bool.self, forKey: .autoKeymap) ?? defaults.autoKeymap
         autoEnableKeymap = try values.decodeIfPresent(Bool.self, forKey: .autoEnableKeymap) ?? defaults.autoEnableKeymap
         obsStreamEnabled = try values.decodeIfPresent(Bool.self, forKey: .obsStreamEnabled) ?? defaults.obsStreamEnabled
@@ -193,12 +202,20 @@ public struct MirrorSettings: Equatable, Codable {
         gameHudOpacity = min(max(try values.decodeIfPresent(Double.self, forKey: .gameHudOpacity) ?? defaults.gameHudOpacity, Self.gameHudOpacityRange.lowerBound), Self.gameHudOpacityRange.upperBound)
         screenshotFolder = try values.decodeIfPresent(String.self, forKey: .screenshotFolder)
         recordingFolder = try values.decodeIfPresent(String.self, forKey: .recordingFolder)
+        captureDestination = (try? values.decodeIfPresent(CaptureDestination.self, forKey: .captureDestination)).flatMap { $0 } ?? defaults.captureDestination
+        screenshotFormat = (try? values.decodeIfPresent(ScreenshotFormat.self, forKey: .screenshotFormat)).flatMap { $0 } ?? defaults.screenshotFormat
+        screenshotJPEGQuality = min(max(try values.decodeIfPresent(Double.self, forKey: .screenshotJPEGQuality) ?? defaults.screenshotJPEGQuality, PhoneCapturePlan.jpegQualityRange.lowerBound), PhoneCapturePlan.jpegQualityRange.upperBound)
+        previewScreenshots = try values.decodeIfPresent(Bool.self, forKey: .previewScreenshots) ?? defaults.previewScreenshots
+        screenshotClipboard = (try? values.decodeIfPresent(CaptureClipboard.self, forKey: .screenshotClipboard)).flatMap { $0 } ?? defaults.screenshotClipboard
+        copyTarget = (try? values.decodeIfPresent(CopyTarget.self, forKey: .copyTarget)).flatMap { $0 } ?? defaults.copyTarget
+        syncPhoneClipboard = try values.decodeIfPresent(Bool.self, forKey: .syncPhoneClipboard) ?? defaults.syncPhoneClipboard
     }
 
-    public func serverArguments(scid: UInt32) -> [String] {
+    public func serverArguments(scid: UInt32, phoneAspect: Double? = nil, phoneShortEdgeDP: Double? = nil) -> [String] {
         let quality = self.quality
         var codecOptions = ["i-frame-interval:int=\(Self.clamp(quality.keyFrameIntervalSeconds, VideoQuality.keyFrameIntervalRange))"]
         if quality.constantBitRate { codecOptions.append("bitrate-mode:int=2") }
+        codecOptions += encoderOptions.filter(Self.isValidEncoderOption)
 
         var arguments = [
             "scid=" + String(format: "%08x", scid),
@@ -207,7 +224,7 @@ public struct MirrorSettings: Equatable, Codable {
             "audio_source=\(audioSource.rawValue)",
             "audio_codec=raw",
             "control=true",
-            "clipboard_autosync=false",
+            "clipboard_autosync=\(syncPhoneClipboard)",
             "video_codec=\(quality.codec.rawValue)",
             "max_size=\(Self.clamp(quality.maxSize, VideoQuality.maxSizeRange))",
             "video_bit_rate=\(Self.clamp(quality.bitRateMbps, VideoQuality.bitRateRange) * 1_000_000)",
@@ -216,7 +233,7 @@ public struct MirrorSettings: Equatable, Codable {
             "show_touches=\(showTouches)",
             "stay_awake=\(stayAwake)",
         ]
-        if virtualDisplay.isEnabled { arguments += virtualDisplayArguments() }
+        if virtualDisplay.isEnabled { arguments += virtualDisplayArguments(phoneAspect: phoneAspect, phoneShortEdgeDP: phoneShortEdgeDP) }
         return arguments
     }
 
@@ -225,15 +242,19 @@ public struct MirrorSettings: Equatable, Codable {
         return app
     }
 
-    private func virtualDisplayArguments() -> [String] {
-        let size = VirtualDisplayMath.initialSize(landscape: virtualDisplay.initialLandscape)
+    private func virtualDisplayArguments(phoneAspect: Double?, phoneShortEdgeDP: Double?) -> [String] {
+        let size = VirtualDisplayMath.initialSize(landscape: virtualDisplay.initialLandscape, phoneAspect: phoneAspect)
         var arguments = [
-            "new_display=\(size.width)x\(size.height)/\(VirtualDisplayMath.density(shortEdge: min(size.width, size.height)))",
+            "new_display=\(size.width)x\(size.height)/\(VirtualDisplayMath.density(shortEdge: min(size.width, size.height), targetShortEdgeDP: phoneShortEdgeDP))",
             "flex_display=true",
             "vd_system_decorations=false",
             "vd_destroy_content=false",
         ]
         return arguments
+    }
+
+    public static func isValidEncoderOption(_ option: String) -> Bool {
+        option.range(of: #"^[A-Za-z0-9._-]{1,64}(:(int|long|float|string))?=[A-Za-z0-9._-]{1,32}$"#, options: .regularExpression) != nil
     }
 
     public static func clamp(_ value: Int, _ range: ClosedRange<Int>) -> Int {

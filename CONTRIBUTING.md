@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Benz Mirror is a beta, so bug reports with clear steps are the most useful contribution.
+Thanks for helping. Bug reports with clear steps are the most useful contribution.
 
 ## Build and test
 

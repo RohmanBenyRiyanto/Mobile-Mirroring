@@ -57,6 +57,7 @@ public final class AppModel: ObservableObject {
     }
     private var deviceSettings = DeviceSettingsBook()
     private lazy var phoneLedger = PhoneLedgerStore(defaults: defaults)
+    public let updater = AppUpdater()
     public private(set) lazy var gamepad = GamepadBridge { [weak self] input, down in self?.active?.keymap.gamepad(input, isDown: down) }
     private var displayShapes: [String: Bool] {
         get { defaults.dictionary(forKey: "displayShapes.v1") as? [String: Bool] ?? [:] }
@@ -98,6 +99,12 @@ public final class AppModel: ObservableObject {
         didSet { if notice == nil { noticeFile = nil } }
     }
     @Published public var noticeFile: URL?
+    @Published public var pendingShot: PendingShot? {
+        didSet {
+            guard pendingShot?.id != oldValue?.id else { return }
+            ShotPanelController.shared.present(pendingShot, model: self)
+        }
+    }
 
     @Published public var editor: KeymapEditorModel?
     @Published public var editorMessage: String?
@@ -147,6 +154,10 @@ public final class AppModel: ObservableObject {
         gamepad.onConnected = { [weak self] name in self?.notice = String(localized: "Controller connected: \(name)") }
         gamepad.onDisconnected = { [weak self] in self?.notice = String(localized: "Controller disconnected") }
         gamepad.start()
+        updater.onFound = { [weak self] release in
+            let version = release.version.title
+            self?.notice = String(localized: "Version \(version) is available. Open Settings > About to download it.")
+        }
         statusObserver = objectWillChange.receive(on: RunLoop.main).sink { [weak self] _ in self?.refreshRecordingStatusItem() }
     }
 
@@ -264,13 +275,14 @@ public final class AppModel: ObservableObject {
         session.stopAskingAboutNetworkOff = { [weak self] in self?.settings.confirmNetworkOff = false }
         session.onNotice = { [weak self] in self?.notice = $0 }
         session.onVirtualDisplayShape = { [weak self] app, landscape in self?.rememberDisplayShape(app, landscape: landscape) }
-        session.onSavedFile = { [weak self] in self?.noticeFile = $0 }
+        session.onSavedFile = { [weak self, serial = device.serial] in self?.deliverRecording($0, serial: serial) }
         session.keymapIndex = { [weak self] in self?.keymapPackageIndex ?? [:] }
         session.loadKeymapProfile = { [weak self, weak session] id in
             guard let self, let session else { return false }
             return self.loadKeymap(id: id, for: session, announce: false)
         }
         session.onEnded = { [weak self] session, reason in self?.remove(session, reason: reason) }
+        Task { await loadInstalledApps() }
 
         launch = .launching
         pendingSession = session
@@ -446,6 +458,7 @@ public final class AppModel: ObservableObject {
     public var videoSize: CGSize { active?.videoSize ?? CGSize(width: 9, height: 16) }
     public var stats: StreamStatistics.Snapshot { active?.stats ?? StreamStatistics.Snapshot() }
     public var streamViewerCount: Int { active?.streamViewerCount ?? 0 }
+    public var looksProtected: Bool { active?.looksProtected ?? false }
     public var deviceInfo: DeviceInfo? { active?.deviceInfo }
     public var isRecording: Bool { active?.isRecording ?? false }
     public var recordingStartedAt: Date? { active?.recordingStartedAt }
