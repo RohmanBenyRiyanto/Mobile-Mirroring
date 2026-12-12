@@ -43,7 +43,7 @@
     data.changelog.forEach(function (e) { merged[e.version] = { date: e.date, body: e.body }; order.push(e.version); });
     data.versions.forEach(function (v) {
       if (!merged[v.version]) { merged[v.version] = { body: '' }; order.push(v.version); }
-      merged[v.version].date = v.date || merged[v.version].date;
+      merged[v.version].date = merged[v.version].date || v.date;
       merged[v.version].body = v.notes || merged[v.version].body;
     });
     order.sort(function (a, b) { return /unreleased/i.test(a) ? -1 : /unreleased/i.test(b) ? 1 : R.compare(b, a); });
