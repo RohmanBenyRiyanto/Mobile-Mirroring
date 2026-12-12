@@ -28,6 +28,10 @@ public final class VideoDecoder: @unchecked Sendable {
     private let renderer: AVSampleBufferVideoRenderer
     private let format = LockedValue<CMVideoFormatDescription?>(nil)
     private let frameTap = LockedValue<FrameTap?>(nil)
+    private let blackness = LockedValue<(@Sendable (Bool) -> Void)?>(nil)
+    private let blackProbe = BlackFrameProbe()
+    private let blackQueue = DispatchQueue(label: "benzmirror.black-frame-probe", qos: .utility)
+    private let nextBlackProbe = LockedValue<UInt64>(0)
     private var parameterSets: [Data] = []
     private var waitingForKeyFrame = true
 
@@ -43,6 +47,22 @@ public final class VideoDecoder: @unchecked Sendable {
     public var hasDisplayError: Bool { renderer.status == .failed }
 
     public func setFrameTap(_ tap: FrameTap?) { frameTap.set(tap) }
+
+    public func setBlackFrameHandler(_ handler: (@Sendable (Bool) -> Void)?) { blackness.set(handler) }
+
+    private func probeBlackness(of copy: CMSampleBuffer) {
+        guard let handler = blackness.get() else { return }
+        let now = DispatchTime.now().uptimeNanoseconds
+        let due = nextBlackProbe.withLock { next -> Bool in
+            guard now >= next else { return false }
+            next = now + 1_000_000_000
+            return true
+        }
+        guard due else { return }
+        blackQueue.async { [blackProbe] in
+            if let black = blackProbe.isBlack(copy) { handler(black) }
+        }
+    }
 
     public func beginSession() {
         waitingForKeyFrame = true
@@ -70,6 +90,10 @@ public final class VideoDecoder: @unchecked Sendable {
 
         if let tap = frameTap.get(), let copy = SampleBuffers.video(frame, presentationTime: presentationTime, format: format) {
             tap(copy, isKeyFrame)
+        }
+
+        if isKeyFrame, blackness.get() != nil, let copy = SampleBuffers.video(frame, presentationTime: presentationTime, format: format) {
+            probeBlackness(of: copy)
         }
 
         SampleBuffers.markDisplayImmediately(sample)

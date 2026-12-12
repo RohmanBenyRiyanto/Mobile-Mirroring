@@ -112,6 +112,27 @@ final class RailLayoutTests: XCTestCase {
         }
     }
 
+    func testBackHomeAndRecentsSitAtTheBottomInEveryMode() {
+        for mode in WorkspaceMode.allCases {
+            let items = RailLayout.standard.items(for: mode)
+            let navigation = items.filter { $0.group == .navigation }
+            XCTAssertEqual(items.suffix(navigation.count), navigation[...], "\(mode) keeps navigation last")
+            XCTAssertEqual(navigation, [.back, .home, .recents].filter(navigation.contains), "\(mode) keeps Back, Home, Recents in that order")
+        }
+    }
+
+    func testASavedUntouchedNormalListMovesToTheNewDefaultButACustomOneStays() throws {
+        let earlier = RailLayout.earlierDefaults[.normal]![0].map(\.rawValue)
+        let custom = ["back", "home", "power"]
+        let json = try JSONSerialization.data(withJSONObject: ["lists": ["normal": earlier, "gaming": custom, "developer": ["power"]]])
+        let layout = try XCTUnwrap(RailLayout.decode(json))
+        XCTAssertEqual(layout.items(for: .normal), RailLayout.defaultItems(for: .normal))
+        XCTAssertEqual(layout.items(for: .gaming), [.back, .home, .power])
+        XCTAssertEqual(layout.items(for: .developer), [.power])
+        let edited = try JSONSerialization.data(withJSONObject: ["lists": ["normal": Array(earlier.dropLast())]])
+        XCTAssertEqual(try XCTUnwrap(RailLayout.decode(edited)).items(for: .normal).first, .back, "a list the user changed is kept as it is")
+    }
+
     func testALineIsDrawnWhereTheGroupChanges() {
         let rows = RailLayout(lists: [.normal: [.back, .home, .volumeUp, .power, .screenshot]]).rows(for: .normal)
         XCTAssertEqual(rows, [.item(.back), .item(.home), .separator, .item(.volumeUp), .item(.power), .separator, .item(.screenshot)])

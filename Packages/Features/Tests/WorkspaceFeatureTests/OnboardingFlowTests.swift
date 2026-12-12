@@ -16,6 +16,15 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertEqual(flow.step, .usbDebugging)
     }
 
+    func testProgressDots() {
+        var flow = OnboardingFlow()
+        XCTAssertEqual(flow.dots, [.current, .upcoming, .upcoming])
+        flow.next()
+        XCTAssertEqual(flow.dots, [.done, .current, .upcoming])
+        flow.next()
+        XCTAssertEqual(flow.dots, [.done, .done, .current])
+    }
+
     func testPhoneState() {
         XCTAssertEqual(OnboardingFlow.phone(in: []), .waiting)
         let unauthorized = AndroidDevice(serial: "A", state: .unauthorized, model: nil)

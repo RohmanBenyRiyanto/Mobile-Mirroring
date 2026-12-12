@@ -87,6 +87,7 @@ private struct MirrorScreen: View {
     let design: DesignModel
     @State private var dropSummary: DropSummary?
     @State private var showsStreamHint = false
+    @State private var protectedHintDismissed = false
     @State private var showsExitPill = false
     @State private var exitPillHovered = false
     @State private var exitPillTask: Task<Void, Never>?
@@ -147,9 +148,16 @@ private struct MirrorScreen: View {
                 .aspectRatio(model.videoSize, contentMode: .fit)
                 .overlay(alignment: .topLeading) { if model.showsStats { StatsOverlay(foreground: model.foreground) } }
                 .overlay(alignment: .top) {
-                    if let started = model.recordingStartedAt, !model.isStreamMode { RecordingPill(startedAt: started).transition(.opacity.combined(with: .move(edge: .top))) }
+                    VStack(spacing: 0) {
+                        if let started = model.recordingStartedAt, !model.isStreamMode { RecordingPill(startedAt: started).transition(.opacity.combined(with: .move(edge: .top))) }
+                        if model.looksProtected, !protectedHintDismissed {
+                            ProtectedScreenHint { protectedHintDismissed = true }.transition(.opacity.combined(with: .move(edge: .top)))
+                        }
+                    }
                 }
                 .animated(value: model.recordingStartedAt != nil)
+                .animated(value: model.looksProtected && !protectedHintDismissed)
+                .onChange(of: model.looksProtected) { _, on in if !on { protectedHintDismissed = false } }
                 .animated(value: dropSummary)
                 .overlay {
                     if design.grid != .off || design.tool != .off {
@@ -242,6 +250,27 @@ private struct PhoneTabs: View {
     }
 }
 
+private struct ProtectedScreenHint: View {
+    let dismiss: () -> Void
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Theme.Space.s3) {
+            Image(systemName: "lock.shield").font(.system(size: 14))
+            Text("The picture has been black for a while. Some apps, such as Netflix, block mirroring to protect their video. If the phone's screen is off, wake it.")
+                .font(Theme.Font.caption)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(action: dismiss) { Image(systemName: "xmark").font(.system(size: 10, weight: .semibold)) }
+                .buttonStyle(.plain)
+                .help("Dismiss")
+                .accessibilityLabel("Dismiss")
+        }
+        .padding(Theme.Space.s3)
+        .frame(maxWidth: 360)
+        .overVideo(in: RoundedRectangle(cornerRadius: Theme.Radius.field))
+        .padding(Theme.Space.s4)
+    }
+}
+
 private struct StatsOverlay: View {
     @EnvironmentObject private var model: AppModel
     @ObservedObject private var foreground: ForegroundAppDetector
@@ -253,7 +282,7 @@ private struct StatsOverlay: View {
             Text(String(format: "%.0f fps  ·  %.1f Mbps  ·  %.1f ms jitter", model.stats.framesPerSecond, model.stats.megabitsPerSecond, model.stats.jitterMillis))
             Text("\(Int(model.videoSize.width))×\(Int(model.videoSize.height))  ·  \(model.settings.quality.codec.rawValue.uppercased())")
             if let info = model.deviceInfo { Text("\(info.density) dpi  ·  Android \(info.androidRelease)") }
-            if let app = foreground.current { Text(app.package).lineLimit(1) }
+            if let app = foreground.current { Text(verbatim: InstalledApps.displayName(for: app.package)).lineLimit(1) }
             if model.streamURL != nil {
                 Text("OBS viewers: \(model.streamViewerCount)")
             }

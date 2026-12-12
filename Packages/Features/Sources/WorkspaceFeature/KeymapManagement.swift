@@ -52,7 +52,8 @@ public enum ImportPrompt {
             let duration = String(format: "%.1f", seconds)
             return String(localized: "Macros (\(steps) recorded touches, \(duration) s) replay on your phone when you press their key.")
         case let .switchesOnItsOwn(package):
-            return String(localized: "It switches on by itself whenever \(package) is open on the phone, and then takes over its keys.")
+            let app = InstalledApps.displayName(for: package)
+            return String(localized: "It switches on by itself whenever \(app) is open on the phone, and then takes over its keys.")
         case .freeLook:
             return String(localized: "Free-look captures and hides your mouse pointer while it is on.")
         case let .savedAsCopy(name):

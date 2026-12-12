@@ -33,7 +33,7 @@ d.setAttribute('data-lang',l);d.lang=l;if(s.theme==='light'||s.theme==='dark')d.
 if(s.variant==='b'||s.variant==='c')d.setAttribute('data-variant',s.variant);d.classList.add('js')})();
 </script>
 <link rel="stylesheet" href="assets/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Benz Mirror","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 14 or later","description":"Native macOS app to mirror and control your Android phone, with game keymaps, OBS streaming and developer tools.","url":"https://rohmanbenyriyanto.github.io/Mobile-Mirroring/","author":{"@type":"Person","name":"Rohman Beny Riyanto"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Benz Mirror","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 15 or later","description":"Native macOS app to mirror and control your Android phone, with game keymaps, OBS streaming and developer tools.","url":"https://rohmanbenyriyanto.github.io/Mobile-Mirroring/","author":{"@type":"Person","name":"Rohman Beny Riyanto"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <a class="skip" href="#main"><span lang="id">Lompat ke isi</span><span lang="en">Skip to content</span></a>
@@ -82,7 +82,7 @@ if(s.variant==='b'||s.variant==='c')d.setAttribute('data-variant',s.variant);d.c
     <a class="btn big" data-dl href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-dl-label><span lang="id">Unduh untuk Mac</span><span lang="en">Download for Mac</span></span></a>
     <a class="btn big ghost" href="#install"><span lang="id">Cara install</span><span lang="en">How to install</span></a>
   </div>
-  <p class="meta" aria-live="polite"><span data-dl-meta></span><span>macOS 14+</span><span>Apple Silicon</span><span>Android 5.0+</span></p>
+  <p class="meta" aria-live="polite"><span data-dl-meta></span><span>macOS 15+</span><span>Apple Silicon</span><span>Android 5.0+</span></p>
   <div class="variants" role="radiogroup" data-label-id="Warna ikon" data-label-en="Icon colour">
     <button type="button" role="radio" aria-checked="true" data-v="a"><img src="assets/img/icon-a-256.webp" alt="" width="34" height="34"><span>Dark Blue</span></button>
     <button type="button" role="radio" aria-checked="false" data-v="b"><img src="assets/img/icon-b-256.webp" alt="" width="34" height="34"><span>Clear Blue</span></button>
@@ -351,7 +351,7 @@ if(s.variant==='b'||s.variant==='c')d.setAttribute('data-variant',s.variant);d.c
     <noscript><p><a class="btn big" href="https://github.com/RohmanBenyRiyanto/Mobile-Mirroring/releases">Download from GitHub Releases</a></p></noscript>
     <details class="older reveal" id="older" hidden><summary><span lang="id">Versi lainnya</span><span lang="en">Other versions</span></summary><ul id="olderList"></ul></details>
     <ul class="req reveal">
-      <li><b>Mac</b><span><span lang="id">macOS 14 atau lebih baru, di Mac Apple Silicon (M1 atau lebih baru). Tampilan Liquid Glass penuh di macOS 26 ke atas.</span><span lang="en">macOS 14 or later, on an Apple Silicon Mac (M1 or later). The full Liquid Glass look needs macOS 26 or later.</span></span></li>
+      <li><b>Mac</b><span><span lang="id">macOS 15 atau lebih baru, di Mac Apple Silicon (M1 atau lebih baru). Tampilan Liquid Glass penuh di macOS 26 ke atas.</span><span lang="en">macOS 15 or later, on an Apple Silicon Mac (M1 or later). The full Liquid Glass look needs macOS 26 or later.</span></span></li>
       <li><b><span lang="id">Ponsel</span><span lang="en">Phone</span></b><span><span lang="id">Android 5.0 atau lebih baru dengan USB debugging. Suara perlu Android 11+.</span><span lang="en">Android 5.0 or later with USB debugging. Audio needs Android 11+.</span></span></li>
       <li><b>adb</b><span><span lang="id">Android platform-tools terpasang di Mac.</span><span lang="en">Android platform-tools installed on the Mac.</span></span></li>
     </ul>
@@ -372,7 +372,7 @@ if(s.variant==='b'||s.variant==='c')d.setAttribute('data-variant',s.variant);d.c
     <h3 class="part"><span lang="id">A. Pasang aplikasinya</span><span lang="en">A. Install the app</span></h3>
     <div class="seg reveal" role="tablist" data-tabs id="osTabs">
       <button type="button" role="tab" aria-selected="true" aria-controls="os-new" id="t-new"><span lang="id">macOS 15 sampai 27 dan terbaru</span><span lang="en">macOS 15 up to 27 and newer</span></button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="os-old" id="t-old">macOS 14</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="os-old" id="t-old" hidden>macOS 14</button>
     </div>
 
     <div role="tabpanel" id="os-new" aria-labelledby="t-new">
@@ -454,7 +454,7 @@ if(s.variant==='b'||s.variant==='c')d.setAttribute('data-variant',s.variant);d.c
     <h2 class="head reveal"><span lang="id">Pertanyaan umum.</span><span lang="en">Questions.</span></h2>
     <div class="acc reveal">
       <details><summary><span lang="id">Apakah ada yang dipasang di ponsel?</span><span lang="en">Is anything installed on the phone?</span></summary><div><p><span lang="id">Tidak ada aplikasi yang dipasang. Benz Mirror mengirim server scrcpy dan menjalankannya sementara lewat adb. Checksum server dikunci dan diperiksa sebelum dikirim. Beberapa berkas bantu kecil juga masuk ke /data/local/tmp (pembantu clipboard, dan berkas profiler Android Studio hanya jika Anda memakai tampilan aplikasi debug).</span><span lang="en">No app is installed. Benz Mirror pushes the scrcpy server and runs it temporarily through adb. The server's checksum is pinned and checked before each push. Small helper files also go to /data/local/tmp (a clipboard helper, and Android Studio's profiler files only if you use the debug-app view).</span></p></div></details>
-      <details><summary><span lang="id">Apakah data saya keluar dari komputer?</span><span lang="en">Does my data leave my computer?</span></summary><div><p><span lang="id">Sambungan ke ponsel dan stream OBS hanya mendengarkan di <code>127.0.0.1</code>. Clipboard tidak disinkronkan otomatis, hanya saat Anda memintanya.</span><span lang="en">The phone link and the OBS stream listen only on <code>127.0.0.1</code>. The clipboard never syncs by itself, only when you ask.</span></p></div></details>
+      <details><summary><span lang="id">Apakah data saya keluar dari komputer?</span><span lang="en">Does my data leave my computer?</span></summary><div><p><span lang="id">Sambungan ke ponsel dan stream OBS hanya mendengarkan di <code>127.0.0.1</code>. Apa yang Anda salin di ponsel ikut tersalin ke clipboard Mac, dan ini bisa dimatikan di Pengaturan. Saat aplikasi dibuka, aplikasi bertanya ke GitHub apakah ada versi yang lebih baru; GitHub hanya melihat permintaan itu.</span><span lang="en">The phone link and the OBS stream listen only on <code>127.0.0.1</code>. What you copy on the phone is also copied to the Mac clipboard, and you can turn that off in Settings. When the app opens, it asks GitHub whether a newer version exists; GitHub sees only that request.</span></p></div></details>
       <details><summary><span lang="id">Mengapa macOS menampilkan peringatan?</span><span lang="en">Why does macOS show a warning?</span></summary><div><p><span lang="id">Aplikasi ditandatangani ad-hoc, bukan dengan Developer ID, dan tidak dinotarisasi Apple. Artinya Apple belum memeriksanya.</span><span lang="en">The app is signed ad-hoc rather than with a Developer ID, and is not notarized. That means Apple has not checked it.</span></p></div></details>
       <details><summary><span lang="id">Apakah perlu diizinkan lagi setelah update?</span><span lang="en">Do I need to allow it again after an update?</span></summary><div><p><span lang="id">Kemungkinan ya. Versi baru yang diunduh diperiksa lagi oleh macOS, jadi ulangi langkah Open Anyway.</span><span lang="en">Probably. macOS checks a newly downloaded version again, so repeat the Open Anyway step.</span></p></div></details>
       <details><summary><span lang="id">USB atau Wi-Fi?</span><span lang="en">USB or Wi-Fi?</span></summary><div><p><span lang="id">USB untuk preset tinggi. Wi-Fi cukup untuk Balanced dan High quality. Mac dan ponsel harus di jaringan yang sama.</span><span lang="en">USB for the higher presets. Wi-Fi is fine for Balanced and High quality. Mac and phone must share a network.</span></p></div></details>

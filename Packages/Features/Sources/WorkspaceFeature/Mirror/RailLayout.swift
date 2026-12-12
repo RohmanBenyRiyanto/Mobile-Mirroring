@@ -171,14 +171,19 @@ public struct RailLayout: Codable, Equatable {
     public static func defaultItems(for mode: WorkspaceMode) -> [RailItemID] {
         switch mode {
         case .normal:
-            return [.back, .home, .recents, .volumeUp, .volumeDown, .power, .notifications, .quickSettings, .rotate,
-                    .screenshot, .record, .mute, .streamMode, .statistics]
+            return [.volumeUp, .volumeDown, .power, .notifications, .quickSettings, .rotate,
+                    .screenshot, .record, .mute, .streamMode, .statistics, .back, .home, .recents]
         case .gaming:
             return [.keymapToggle, .keymapProfile, .editKeymap, .recordMacro, .doNotDisturb, .streamMode, .statistics, .screenshot, .record, .mute, .back, .home]
         case .developer:
             return [.inspector, .designOverlay, .colourPicker, .grid, .logcat, .performanceHUD, .quickToggles, .statistics, .screenshot, .record, .mute, .back, .home, .recents]
         }
     }
+
+    static let earlierDefaults: [WorkspaceMode: [[RailItemID]]] = [
+        .normal: [[.back, .home, .recents, .volumeUp, .volumeDown, .power, .notifications, .quickSettings, .rotate,
+                   .screenshot, .record, .mute, .streamMode, .statistics]],
+    ]
 
     public func items(for mode: WorkspaceMode) -> [RailItemID] { lists[mode.rawValue] ?? Self.defaultItems(for: mode) }
 
@@ -251,7 +256,9 @@ public struct RailLayout: Codable, Equatable {
         let raw = (try? container.decode([String: [String]].self, forKey: .lists)) ?? [:]
         var lists: [String: [RailItemID]] = [:]
         for mode in WorkspaceMode.allCases {
-            lists[mode.rawValue] = raw[mode.rawValue].map { Self.cleaned($0.compactMap(RailItemID.init(rawValue:))) } ?? Self.defaultItems(for: mode)
+            let saved = raw[mode.rawValue].map { Self.cleaned($0.compactMap(RailItemID.init(rawValue:))) }
+            let untouched = saved.map { list in Self.earlierDefaults[mode]?.contains(list) == true } ?? false
+            lists[mode.rawValue] = untouched ? Self.defaultItems(for: mode) : saved ?? Self.defaultItems(for: mode)
         }
         self.lists = lists
     }

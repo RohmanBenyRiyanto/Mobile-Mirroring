@@ -40,6 +40,7 @@ public final class ScrcpySession: @unchecked Sendable {
     public let statistics = StreamStatistics()
     public var onEvent: (@Sendable (Event) -> Void)?
     public var messageObserver: (@Sendable (ControlMessage) -> Void)?
+    public var videoPacketObserver: (@Sendable (VideoPacketSample) -> Void)?
 
     private let adb: ADB
     private let serial: String
@@ -177,9 +178,18 @@ public final class ScrcpySession: @unchecked Sendable {
         onEvent?(.started(deviceName: deviceName))
     }
 
+    private func phoneShape() -> (aspect: Double, shortEdgeDP: Double)? {
+        guard settings.virtualDisplay.isEnabled, let info = try? DeviceInfo.fetch(adb: adb, serial: serial) else { return nil }
+        let size = info.physicalSize
+        let short = Double(min(size.width, size.height)), long = Double(max(size.width, size.height))
+        guard short > 0, info.physicalDensity > 0 else { return nil }
+        return (long / short, short * 160 / Double(info.physicalDensity))
+    }
+
     private func launchServer() throws -> Process {
+        let shape = phoneShape()
         let arguments = ["-s", serial, "shell", "CLASSPATH=\(ServerBundle.remotePath)", "app_process", "/",
-                         "com.genymobile.scrcpy.Server", ServerBundle.version] + settings.serverArguments(scid: scid)
+                         "com.genymobile.scrcpy.Server", ServerBundle.version] + settings.serverArguments(scid: scid, phoneAspect: shape?.aspect, phoneShortEdgeDP: shape?.shortEdgeDP)
         let process = adb.makeProcess(arguments)
         let output = Pipe()
         process.standardOutput = output
@@ -211,10 +221,11 @@ public final class ScrcpySession: @unchecked Sendable {
         guard let video = lock.withLock({ self.video }) else { return }
         while true {
             let header = try video.readExactly(12)
+            let headerArrived = DispatchTime.now().uptimeNanoseconds
             if header[header.startIndex] & 0x80 != 0 {
                 try handleSessionPacket(header)
             } else {
-                try handleVideoPacket(header, from: video)
+                try handleVideoPacket(header, from: video, headerArrivedNanos: headerArrived)
             }
         }
     }
@@ -239,7 +250,7 @@ public final class ScrcpySession: @unchecked Sendable {
         }
     }
 
-    private func handleVideoPacket(_ header: Data, from video: TCPStream) throws {
+    private func handleVideoPacket(_ header: Data, from video: TCPStream, headerArrivedNanos: UInt64) throws {
         let flagsAndTime = header.readBigEndian(UInt64.self, at: 0)
         let size = Int(header.readBigEndian(UInt32.self, at: 8))
         guard size <= Limit.videoPacketBytes else { throw SessionError.protocolViolation("video packet of \(size) bytes") }
@@ -248,6 +259,10 @@ public final class ScrcpySession: @unchecked Sendable {
         let isConfig = flagsAndTime & (1 << 62) != 0
         let isKeyFrame = flagsAndTime & (1 << 61) != 0
         let presentationTime = Int64(flagsAndTime & ((1 << 61) - 1))
+        if let observer = videoPacketObserver {
+            observer(VideoPacketSample(headerArrivedNanos: headerArrivedNanos, completeNanos: DispatchTime.now().uptimeNanoseconds,
+                                       presentationMicros: presentationTime, bytes: size, isKeyFrame: isKeyFrame, isConfig: isConfig))
+        }
         statistics.recordVideoPacket(bytes: size, isFrame: !isConfig, presentationMicros: isConfig ? nil : presentationTime)
 
         if isConfig {
