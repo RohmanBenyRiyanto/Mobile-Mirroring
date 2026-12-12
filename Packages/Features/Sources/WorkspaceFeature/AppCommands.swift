@@ -67,6 +67,11 @@ public struct AppCommands: Commands {
                 credits.append(NSAttributedString(string: String(localized: "Built on the scrcpy server (Apache License 2.0)."), attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor]))
                 NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
             }
+            Button("Check for Updates…") {
+                model.showSettingsPane("about")
+                openSettings()
+                Task { await model.updater.check() }
+            }
         }
         CommandGroup(replacing: .help) {
             Button("Setup Guide") { model.showsOnboarding = true }

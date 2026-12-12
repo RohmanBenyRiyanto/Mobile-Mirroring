@@ -380,7 +380,7 @@ private struct SettingsDetail: View {
         case .rail: RailTab(model: model)
         case .shortcuts: ShortcutsTab(model: model)
         case .advanced: AdvancedTab(model: model, appearance: appearance)
-        case .about: AboutTab()
+        case .about: AboutTab(updater: model.updater)
         }
     }
 }

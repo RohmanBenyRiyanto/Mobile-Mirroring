@@ -86,7 +86,7 @@ Keymaps are shared as `.benzkeymap` files: export one, send it, and import it wi
 ## Privacy and safety
 
 - The app collects nothing and sends nothing to anyone. It talks to your phone through `adb`.
-- Streams and links stay on your own Mac (`127.0.0.1`). What you copy on the phone is also copied to the Mac clipboard (turn this off in Settings > Input > Clipboard if you copy passwords). Pasting from the Mac to the phone only happens when you press ⌘V in the mirror window.
+- Streams and links stay on your own Mac (`127.0.0.1`). When it opens, and when you choose Check for Updates, the app asks GitHub whether there is a newer release. A new version is downloaded only when you click, checked against the published SHA-256, and installed by you. What you copy on the phone is also copied to the Mac clipboard (turn this off in Settings > Input > Clipboard if you copy passwords). Pasting from the Mac to the phone only happens when you press ⌘V in the mirror window.
 - Small helper files are placed in `/data/local/tmp` on the phone while you use the app. Files you paste wait in `Download/Benz Mirror Paste` until the session ends.
 - The phone's own settings that the app changes (proxy, Do Not Disturb, quick toggles) are put back when you disconnect, or the next time you connect if the app was closed unexpectedly.
 

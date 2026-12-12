@@ -232,7 +232,7 @@ final class SettingsRenderTests: XCTestCase {
             ("rail", AnyView(GroupedForm { RailTab(model: model) })),
             ("shortcuts", AnyView(GroupedForm { ShortcutsTab(model: model) })),
             ("advanced", AnyView(GroupedForm { AdvancedTab(model: model, appearance: appearance) })),
-            ("about", AnyView(GroupedForm { AboutTab() })),
+            ("about", AnyView(GroupedForm { AboutTab(updater: model.updater) })),
         ]
         for (name, view) in tabs {
             for appearanceName in [NSAppearance.Name.aqua, .darkAqua] {

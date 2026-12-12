@@ -18,6 +18,7 @@ struct BenzMirrorApp: App {
                 .themed(model.appearance)
                 .onAppear {
                     delegate.model = model
+                    Task { await model.updater.checkOnLaunch() }
                     delegate.fileInbox.handler = { urls in
                         for url in urls where url.pathExtension.lowercased() == KeymapFile.fileExtension { model.importKeymap(from: url) }
                     }

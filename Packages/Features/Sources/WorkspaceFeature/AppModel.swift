@@ -57,6 +57,7 @@ public final class AppModel: ObservableObject {
     }
     private var deviceSettings = DeviceSettingsBook()
     private lazy var phoneLedger = PhoneLedgerStore(defaults: defaults)
+    public let updater = AppUpdater()
     public private(set) lazy var gamepad = GamepadBridge { [weak self] input, down in self?.active?.keymap.gamepad(input, isDown: down) }
     private var displayShapes: [String: Bool] {
         get { defaults.dictionary(forKey: "displayShapes.v1") as? [String: Bool] ?? [:] }
@@ -153,6 +154,10 @@ public final class AppModel: ObservableObject {
         gamepad.onConnected = { [weak self] name in self?.notice = String(localized: "Controller connected: \(name)") }
         gamepad.onDisconnected = { [weak self] in self?.notice = String(localized: "Controller disconnected") }
         gamepad.start()
+        updater.onFound = { [weak self] release in
+            let version = release.version.title
+            self?.notice = String(localized: "Version \(version) is available. Open Settings > About to download it.")
+        }
         statusObserver = objectWillChange.receive(on: RunLoop.main).sink { [weak self] _ in self?.refreshRecordingStatusItem() }
     }
 
