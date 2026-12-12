@@ -29,7 +29,9 @@
     doc.lang = l;
     $$('[data-label-' + l + ']').forEach(function (n) { n.setAttribute('aria-label', n.getAttribute('data-label-' + l)); });
     $$('[data-ph-' + l + ']').forEach(function (n) { n.placeholder = n.getAttribute('data-ph-' + l); });
-    document.title = t('Benz Mirror: cerminkan dan kendalikan Android dari Mac', 'Benz Mirror: mirror and control Android from your Mac');
+    document.title = t('Benz Mirror: Mirror Android ke Mac, Kontrol HP, Main Game, Stream OBS', 'Benz Mirror: Mirror and Control Android on Mac, Play Games, Stream to OBS');
+    var desc = $('meta[name=description]');
+    if (desc) desc.content = t('Benz Mirror: aplikasi macOS native untuk mirror HP Android ke Mac dan kontrol dengan mouse dan keyboard. Keymap game, stream OBS, Logcat. Gratis, open source.', 'Benz Mirror: a native macOS app to mirror your Android phone to your Mac and control it with mouse and keyboard. Game keymaps, OBS, Logcat. Free, open source.');
     langHooks.forEach(function (f) { f(); });
   }
   $('#langBtn').addEventListener('click', function () {
