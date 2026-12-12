@@ -1,7 +1,5 @@
 # Benz Mirror
 
-> **Beta.** This is a beta (0.1.0 beta 2). It has been tried mostly on one phone, so expect rough edges, and please report what you find.
-
 Benz Mirror shows your Android phone on your Mac and lets you control it with the mouse and keyboard. You can play games with keyboard mappings, record the screen, stream to OBS, and (for app developers) look at logs, databases and network calls. Nothing is installed as an app on the phone.
 
 Website: <https://rohmanbenyriyanto.github.io/Mobile-Mirroring/>
@@ -90,7 +88,7 @@ Keymaps are shared as `.benzkeymap` files: export one, send it, and import it wi
 - Small helper files are placed in `/data/local/tmp` on the phone while you use the app. Files you paste wait in `Download/Benz Mirror Paste` until the session ends.
 - The phone's own settings that the app changes (proxy, Do Not Disturb, quick toggles) are put back when you disconnect, or the next time you connect if the app was closed unexpectedly.
 
-## Beta notes
+## Tested on
 
 - Tested so far on a Samsung Galaxy S23 (Android 17). Other phones and Android versions are not verified yet.
 - Third-party licences are in Settings › About › Licenses.

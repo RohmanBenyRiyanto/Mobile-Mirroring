@@ -66,9 +66,8 @@ targets:
         CFBundleLocalizations: [en, id, es, fr, de, pt-BR, zh-Hans, ja, ko, ru, tr, it, vi]
         CFBundleName: Benz Mirror
         CFBundleDisplayName: Benz Mirror
-        CFBundleShortVersionString: "0.1.0"
-        CFBundleVersion: "2"
-        BenzReleaseChannel: "beta 2"
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "3"
         NSHumanReadableCopyright: "© 2026 Rohman Beny Riyanto"
         LSApplicationCategoryType: public.app-category.developer-tools
         NSLocalNetworkUsageDescription: "Benz Mirror connects to your phone over your local network for wireless debugging, and streams to OBS on this Mac."
