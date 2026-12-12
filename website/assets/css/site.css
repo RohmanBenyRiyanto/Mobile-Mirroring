@@ -425,7 +425,7 @@ input[type=search]{font:15px var(--font);color:var(--text);background:var(--surf
 .timeline ul{padding-left:19px;color:var(--muted)}
 .timeline p{color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
 
-.timeline-scroll{max-height:640px;overflow-y:auto;overscroll-behavior:contain;padding:6px 4px 6px 0;margin-top:36px;scrollbar-gutter:stable}
+.timeline-scroll{padding:6px 4px 6px 0;margin-top:36px}
 .timeline-scroll .timeline{margin-top:0}
 .all-versions{margin-top:22px;font-weight:600}
 .all-versions a{color:var(--bright)}
