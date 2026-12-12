@@ -634,7 +634,7 @@
       data.versions.forEach(function (v) {
         if (!merged[v.version]) { merged[v.version] = { version: v.version, body: '' }; order.push(v.version); }
         var m = merged[v.version];
-        m.released = true; m.date = v.date || m.date; m.body = v.notes || m.body;
+        m.released = true; m.date = m.date || v.date; m.body = v.notes || m.body;
       });
       order.sort(function (a, b) {
         if (/unreleased/i.test(a)) return -1;
